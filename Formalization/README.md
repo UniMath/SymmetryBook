@@ -16,6 +16,8 @@ Deviations from Book HoTT and the Coq-HoTT library include:
 - path composition uses the same order as function composition
 - pointing paths and fibers use y = f(x), e.g. f : (X,x) →* (Y,y) has
   pointing path y = f(x)
+- identities in a type T that is known to be a set are denoted using = or \eq,
+  all other identities use \eqto
 
 Size issues: when a construction lands in a larger universe than the book
 intends, the replacement principle ([Replacement], Section 2.19) and
