@@ -7,7 +7,7 @@
     mixed ring, and [USym R] of a mixed ring as an abstract ring), pointed
     homotopies, the functor [O] with [O = e ∘ Ω], the pointed equivalence
     [swap] ([con:swap-ptd-doms]), fields over abstract rings, and the
-    questions [TBD1] and [TBD2] of Example [exa:allS1*-swap]: the 2-loop
+    questions [TBD1] and [TBD2] of Example [exa:BZ-BZ-BBZ]: the 2-loop
     of a square of loops is bilinear, and swapping the arguments of a
     function of two variables inverts it, so [swap(m_k) = m_{-k}], also
     as an identification in [M] ([swap_m_k], with [swap] on [M] defined

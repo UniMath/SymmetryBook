@@ -70,7 +70,7 @@
       [pmap_conn_set_isContr]) and construction [con:swap-on-paths]
       ([con_swap_on_paths]).
 
-    Example [exa:allS1*-swap]: the questions [TBD1] and [TBD2] and the
+    Example [exa:BZ-BZ-BBZ]: the questions [TBD1] and [TBD2] and the
     claim [M ≃ ℤ] of that example, with [m_k ↦ k] and the reading of
     [m_k] being [kγ] (the direct [swapM] there is not related to
     [swap_fun] yet).
@@ -162,7 +162,7 @@
     (read off at [(loop,loop)]) [m_k = m_1 ∘ (dg_k × id) = m_1 ∘ (id ×
     dg_k)], and [m_k] corresponds to [k].
 
-    The equivalence [M ≃ ℤ] (claimed in [exa:allS1*-swap]), with
+    The equivalence [M ≃ ℤ] (claimed in [exa:BZ-BZ-BBZ]), with
     [B²ℤ :≡ Σ_{X:U} ‖S¹ = X‖₀] pointed at [(S¹,|refl|)] ([B2Z]) and
     [S¹ →* B²ℤ] pointed at the constant map ([pmap_ptd]):
     - [M_eqv_loops]: [M ≃ Ω(S¹ →* B²ℤ)] by evaluation at [loop]
@@ -944,7 +944,7 @@ Proof.
   exact (ap (fun e => e⁻¹ ⋅ (ap (fun z => fst (fst f z) x) loop ⋅ e)) (pw_ap (snd f) x)).
 Defined.
 
-(** *** Example [exa:allS1*-swap], [TBD1] and [TBD2]: bilinearity and
+(** *** Example [exa:BZ-BZ-BBZ], [TBD1] and [TBD2]: bilinearity and
     the sign of [swap] *)
 
 (** A path over [p] in the family [x ↦ (u(x) = v(x))] is a square with
@@ -1664,7 +1664,7 @@ Section PtdReading.
 
 End PtdReading.
 
-(** The equivalence [M ≃ ℤ] of Example [exa:allS1*-swap]. *)
+(** The equivalence [M ≃ ℤ] of Example [exa:BZ-BZ-BBZ]. *)
 Section MEqvZ.
 
   Context `{Univalence}.

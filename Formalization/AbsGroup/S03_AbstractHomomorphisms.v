@@ -23,9 +23,11 @@
       [path_AbsGroup_S]), and [abstr(Binn)(g) = conj^g] ([abstr_Binn],
       by injectivity of [idtoAbsIso]: transport of [USym] along
       [Binn(g)] is conjugation, [trp_loop_conj]).
-    - Exercise [xca:abs-homgroup]: [ptw_mul_hom_of_isAb] and, for the
-      converse, it suffices that [id · id] is a homomorphism
-      ([isAb_of_ptw_mul_hom]).
+    - Exercise [xca:abs-homgroup]: [ptw_mul_hom_of_isAb]; for [H ≡ G],
+      it suffices that [id · id] is a homomorphism
+      ([isAb_of_ptw_mul_hom]); [G] is abelian iff multiplication
+      [G × G → G] is a homomorphism ([mul_hom_of_isAb],
+      [isAb_of_mul_hom]), with the product group [ag_prod].
  *)
 
 From HoTT Require Import
@@ -262,8 +264,8 @@ Section AbstrBinn.
 End AbstrBinn.
 
 (** Exercise [xca:abs-homgroup]: the pointwise product of homomorphisms
-    into [G] is again a homomorphism for all [f, g] (and all [H]) iff [G]
-    is abelian. *)
+    into an abelian [G] is again a homomorphism; for [H ≡ G] the converse
+    holds. *)
 Definition ptw_mul {H G : AbsGroup} (f g : ag_S H -> ag_S G) : ag_S H -> ag_S G
   := fun t => f t · g t.
 
@@ -287,4 +289,43 @@ Proof.
   rewrite <- !ag_assoc in r. apply (ag_cancel_l G s) in r.
   rewrite !ag_assoc in r. apply (ag_cancel_r G t) in r.
   exact r^.
+Defined.
+
+(** Exercise [xca:abs-homgroup], last part: [G] is abelian iff the
+    multiplication [(s, s') ↦ s · s'] is an abstract homomorphism from
+    [G × G] to [G].  The book uses the product of abstract groups
+    without defining it; [ag_prod] is the componentwise structure. *)
+Definition ag_prod `{Funext} (G H : AbsGroup) : AbsGroup
+  := {| ag_S := ag_S G × ag_S H;
+        ag_isSet := prod_ntype 0 (ag_isSet G) (ag_isSet H);
+        ag_e := (ag_e G; ag_e H);
+        ag_mul := fun a b => (fst a · fst b; snd a · snd b);
+        ag_inv := fun a => (ag_inv G (fst a); ag_inv H (snd a));
+        ag_runit := fun a => pathpair_bin (ag_runit G (fst a); ag_runit H (snd a));
+        ag_lunit := fun a => pathpair_bin (ag_lunit G (fst a); ag_lunit H (snd a));
+        ag_assoc := fun a b c =>
+          pathpair_bin (ag_assoc G (fst a) (fst b) (fst c);
+                        ag_assoc H (snd a) (snd b) (snd c));
+        ag_rinv := fun a => pathpair_bin (ag_rinv G (fst a); ag_rinv H (snd a)) |}.
+
+Definition ag_mul_uncurried (G : AbsGroup) : ag_S G × ag_S G -> ag_S G
+  := fun a => fst a · snd a.
+
+Definition mul_hom_of_isAb `{Funext} (G : AbsGroup) (a : ag_isAb G)
+  : isAbsHomFun (ag_prod G G) G (ag_mul_uncurried G).
+Proof.
+  intros [s s'] [t t']. unfold ag_mul_uncurried. cbn.
+  rewrite <- !ag_assoc. apply (ap (ag_mul G s)).
+  rewrite !ag_assoc. apply (ap (fun x => x · t')).
+  exact (a _ _).
+Defined.
+
+Definition isAb_of_mul_hom `{Funext} (G : AbsGroup)
+  (h : isAbsHomFun (ag_prod G G) G (ag_mul_uncurried G))
+  : ag_isAb G.
+Proof.
+  intros s t.
+  pose (r := h (ag_e G; t) (s; ag_e G)). unfold ag_mul_uncurried in r. cbn in r.
+  rewrite ag_lunit, ag_runit, ag_lunit, ag_runit in r.
+  exact r.
 Defined.
