@@ -215,9 +215,10 @@
       [x ↦ ex(x)(loop^k)] ([kloop_pw]), made a 2-loop at [refl_{S¹}]
       by function extensionality and univalence ([kloop_id]) and then
       at [refl_{pt}] in [B²ℤ].
-    - [dg_k' : S¹ →* ΩB²ℤ] with [dg_k'(base) :≡ refl], [dg_k'(loop) :=
-      kloop k], pointed by [refl]; [m_k] with [m_k(base) :≡ pt],
-      [m_k(loop) := ptw_*⁻¹(dg_k')] and [(m_k)_pt :≡ refl].
+    - [dg'_k : S¹ →* ΩB²ℤ] with [dg'_k(base) :≡ refl], [dg'_k(loop) :=
+      kloop k], pointed by [refl]; [dg'_k = dg'_1 ∘ dg_k] as pointed
+      maps ([dg'_comp], via [kloop k = γ^k]); [m_k] with [m_k(base) :≡ pt],
+      [m_k(loop) := ptw_*⁻¹(dg'_k)] and [(m_k)_pt :≡ refl].
     - [M_eqv_Z_m]: [M_eqv_Z(m_k) = k].
 
     The w-outer reading of [m_k]:
@@ -1745,14 +1746,14 @@ Section MEqvZ.
   Definition kloop (k : ℤ) : refl (pt B2Z) = refl (pt B2Z)
     := eqinv (snd sigma_step) (kloop_id k).
 
-  (** [dg_k' : S¹ →* ΩB²ℤ], with [dg_k'(base) :≡ refl_{pt}],
-      [dg_k'(loop) := kloop k], pointed by reflexivity. *)
-  Definition dg_k' (k : ℤ) : S1star →* loops B2Z := evp_inv _ (kloop k).
+  (** [dg'_k : S¹ →* ΩB²ℤ], with [dg'_k(base) :≡ refl_{pt}],
+      [dg'_k(loop) := kloop k], pointed by reflexivity. *)
+  Definition dg'_k (k : ℤ) : S1star →* loops B2Z := evp_inv _ (kloop k).
 
-  (** [m_k(base) :≡ pt], [m_k(loop) := ptw_*⁻¹(dg_k')] (with the
-      pointing condition of [dg_k'] turned around as in
+  (** [m_k(base) :≡ pt], [m_k(loop) := ptw_*⁻¹(dg'_k)] (with the
+      pointing condition of [dg'_k] turned around as in
       [loops_cst_eqv]), [(m_k)_pt :≡ refl]. *)
-  Definition m_k (k : ℤ) : M := evp_inv _ (eqinv (snd loops_cst_eqv) (dg_k' k)).
+  Definition m_k (k : ℤ) : M := evp_inv _ (eqinv (snd loops_cst_eqv) (dg'_k k)).
 
   Definition evp_evp_inv {A : Type} (a : A) (l : a = a) : evp a (evp_inv a l) = l
     := trans_1p _ @ S1_rec_loop A a l.
@@ -1771,7 +1772,7 @@ Section MEqvZ.
   Definition M_eqv_Z_m (k : ℤ) : fst M_eqv_Z (m_k k) = k.
   Proof.
     change (fst omega2_B2Z_eqv (fst omega2_eqv (fst loops_cst_eqv
-              (evp _ (evp_inv _ (eqinv (snd loops_cst_eqv) (dg_k' k)))))) = k).
+              (evp _ (evp_inv _ (eqinv (snd loops_cst_eqv) (dg'_k k)))))) = k).
     refine (ap (fun l => fst omega2_B2Z_eqv (fst omega2_eqv (fst loops_cst_eqv l)))
               (evp_evp_inv _ _) @ _).
     refine (ap (fun d => fst omega2_B2Z_eqv (fst omega2_eqv d))
@@ -1783,16 +1784,16 @@ Section MEqvZ.
   (** The w-outer reading of [m_k] (pointing paths forgotten,
       [F(z,w) :≡ m_k(z)(w)]) at [(loop,loop)] is the [k]-loop around
       [id_S¹], with the sides identified with [refl] by [eP_of] (from
-      the pointing of [dg_k']) and [eQ_of] ([ap] of a constant). *)
+      the pointing of [dg'_k]) and [eQ_of] ([ap] of a constant). *)
   Definition ell_k (k : ℤ) : pt (pmap_ptd S1star B2Z) = pt (pmap_ptd S1star B2Z)
-    := eqinv (snd loops_cst_eqv) (dg_k' k).
+    := eqinv (snd loops_cst_eqv) (dg'_k k).
 
   Definition reading_m_k (k : ℤ)
     : loops_reading (fun z w => fst (fst (m_k k) z) w) loop loop
         (eP_of B2Z (ell_k k)) (eQ_of B2Z (ell_k k))
       = kloop k
     := reading_lc B2Z (ell_k k)
-       @ ap (evp _) (eqinv_r (snd loops_cst_eqv) (dg_k' k))
+       @ ap (evp _) (eqinv_r (snd loops_cst_eqv) (dg'_k k))
        @ evp_evp_inv _ _.
 
   (** Hence it corresponds to [k] under [Ω²B²ℤ ≃ ℤ]. *)
@@ -1865,6 +1866,22 @@ Section MEqvZ.
     refine (Psi_kloop k @ _ @ (ap_loopexp _ gamma (toInt k))^).
     exact (ap (fun p => loopexp p (toInt k))
              (Psi_kloop (iplus 1) @ loopexp_succ_r loop zero @ concat_1p loop))^.
+  Defined.
+
+  (** [dg'_k] is [dg'_1] after the degree [k] map: [dg'_k = dg'_1 ∘ dg_k]
+      as pointed maps, with [dg_k] pointed by [refl]. *)
+  Definition dgZ_ptd (k : ℤ) : S1star →* S1star := (dgZ k; refl).
+
+  Definition dg'_comp (k : ℤ) : dg'_k k = pcomp (dg'_k (iplus 1)) (dgZ_ptd k).
+  Proof.
+    refine (_ @ evp_inv_evp _ (pcomp (dg'_k (iplus 1)) (dgZ_ptd k))).
+    apply (ap (evp_inv _)).
+    refine (kloop_pow k @ _
+              @ (trans_1p (ap (fun z => fst (dg'_k (iplus 1)) (dgZ k z)) loop))^).
+    refine (_ @ (ap_comp (dgZ k) (fst (dg'_k (iplus 1))) loop)^).
+    refine (_ @ ap (ap (fst (dg'_k (iplus 1)))) (dgZ_loop k)^).
+    refine (_ @ (ap_loopexp _ loop (toInt k))^).
+    exact (ap (fun p => loopexp p (toInt k)) (S1_rec_loop _ _ _))^.
   Defined.
 
   (** Integer powers in the library's sense agree with [ppow] on [ℕ]. *)
@@ -2049,7 +2066,7 @@ Section MEqvZ.
     : fst (fst M_eqv_mult (m_k k)) = uncurry (h_k k).
   Proof.
     change (fst (fst uncurry_eqv (post (fst loops_cst_eqv
-              (evp _ (evp_inv _ (eqinv (snd loops_cst_eqv) (dg_k' k))))))) = uncurry (h_k k)).
+              (evp _ (evp_inv _ (eqinv (snd loops_cst_eqv) (dg'_k k))))))) = uncurry (h_k k)).
     refine (ap (fun l => fst (fst uncurry_eqv (post (fst loops_cst_eqv l))))
               (evp_evp_inv _ _) @ _).
     refine (ap (fun d => fst (fst uncurry_eqv (post d))) (eqinv_r (snd loops_cst_eqv) _) @ _).
@@ -2115,7 +2132,7 @@ Section MEqvZ.
     : fst M_eqv_mult (m_k k) = (uncurry (h_k k); refl).
   Proof.
     change (fst uncurry_eqv (post (fst loops_cst_eqv
-              (evp _ (evp_inv _ (eqinv (snd loops_cst_eqv) (dg_k' k))))))
+              (evp _ (evp_inv _ (eqinv (snd loops_cst_eqv) (dg'_k k))))))
             = (uncurry (h_k k); refl)).
     refine (ap (fun l => fst uncurry_eqv (post (fst loops_cst_eqv l)))
               (evp_evp_inv _ _) @ _).
