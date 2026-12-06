@@ -642,39 +642,37 @@ from \cref{sec:abelian-groups}, pointed at
 $\pt\defeq(\Sc,\settrunc{\refl{\Sc}})$. 
 
 There are several ways to see that $\loops(\BB\ZZ) \jdeq (\pt=\pt,\refl{\pt})$
-is equivalent to $\B\ZZ \jdeq \Sc$. One is to use
+can be identified with $\B\ZZ \jdeq (\Sc,\base)$. One is to use
 \cref{thm:abelian-groups-weq-sc2types}, as $\ZZ$ is abelian.
-Another is to
-recall from the proof of
+Another is to recall from the proof of
 \cref{lemma:universal-cover-simply-connected} the equivalence
 between $\pt\eqto\pt$ and the component of $\Sc\eqto\Sc$ at $\id_\Sc$.%
 \footnote{We use $\refl{\pt}$ and $\id_\Sc$ interchangeably.}
-The latter component is equivalent to $\Sc$ by 
-\cref{xca:(S1->S1)_(f)-eqv-S1}. Using $\ev$ from \cref{rem:pointing-ev},
-it follows that $M$ is equivalent to $\loops\loops(\BB\ZZ)$ 
-and hence to $\zet$.
+The latter component is equivalent to $\Sc$ by \cref{xca:(S1->S1)_(f)-eqv-S1}.
+A third way is to prove that the following map, which we will use below,
+is an equivalence, which we point by reflexivity:
+\[
+\dg{\id}: \Sc\ptdto\loops(\BB\ZZ): ~\dg{\id}(\base)\defeq\id_\Sc,
+\quad \dg{\id}(\Sloop)\defis {\Sloop}_{\id},
+\]
+where $\Sloop_{\id} : \prod_{z:\Sc}(z\eqto z)$ is the loop around $\id_\Sc$ 
+given by function extensionality and $\Sloop:\base\eqto\base$ (the loop case is a true proposition).
+Using $\ev$ from \cref{rem:pointing-ev}, it follows that $M$ is 
+equivalent to $\loops\loops(\BB\ZZ)$ and hence to $\zet$.
 
-Via the above equivalence between $\loops(\BB\ZZ)$ and $\Sc$, 
-combined with the equivalence $\ptw_*$ from \cref{con:identity-ptd-maps},
-we get an equivalence between $\loops(\Sc\ptdto\BB\ZZ)$ and $\Sc\ptdto\Sc$.
-This means that we have maps corresponding to the degree $k$ map $\dg{k}$
-in $\loops(\Sc\ptdto\BB\ZZ)$, for any $k>0$. We will need such maps for
-all $k:\zet$ and define them explicitly in the following paragraph.
+We also need the degree $k$ map $\dg{k}$ from \cref{def:dgm-map} for 
+all $k:\zet$ and define $\dg{k}\defeq\ve_\Sc(\base,\Sloop^k)$,
+pointed by reflexivity. Thus $\dg{\id}\dg{k}$ is a pointed map
+$\Sc\ptdto\loops(\BB\ZZ)$.
 
-
-For any $k:\zet$, define $\dg{k}': \Sc\ptdto\loops(\BB\ZZ)$ by 
-$\dg{k}'(\base)\defeq\id_\Sc$, taking for $\dg{k}'(\Sloop)$
-the $k$-loop around $\id_\Sc$ given by function extensionality and
-$\Sloop^k:\base\eqto\base$ (the loop case is a true proposition).
-We point $\dg{k}'$ by reflexivity.
 
 Now let $k:\zet$ and define $m_k:M$ as follows:
 \begin{align*}
 m_k(\base) &\defeq\pt_{\Sc\ptdto\BB\ZZ}\jdeq(\cst{\pt},\refl{\pt}) \\
-m_k(\Sloop) &\defis\ptw_*^{-1} (\dg{k}') :\loops(\Sc\ptdto\BB\ZZ)\\
+m_k(\Sloop) &\defis\ptw_*^{-1} (\dg{\id}\dg{k}) :\loops(\Sc\ptdto\BB\ZZ)\\
 (m_k)_\pt &\defeq\refl{\pt_{\Sc\ptdto\BB\ZZ}}
 \end{align*}
-We see that applying $\ptw_*(m_k(\Sloop))=\dg{k}'$ to $\Sloop^j$ 
+We see that applying $\ptw_*(m_k(\Sloop))=\dg{\id}\dg{k}$ to $\Sloop^j$ 
 gives the $jk$-loop around $\id_\Sc$.
 Also, using \cref{con:ptd-homotopy-compo}, 
 applying $\ptw_*(m_k(\Sloop^i))$ to $\Sloop^j$ 
@@ -682,6 +680,25 @@ gives the $ijk$-loop around $\id_\Sc$.
 
 \MB{TBD1}: clarify the relation between $m_k$ and multiplication of
 its arguments by $k$ ($m_1$ is useful for the concrete ring of the integers).
+
+\begin{figure}[h]
+\[
+\begin{tikzcd}[ampersand replacement=\&]
+  \ar[r,dotted,no head]\ar[d,dotted,no head] 
+  \&z\ar[r,eqr,"{p}"]
+  \&z'\ar[r,dotted,no head]\& \,\\
+  w\ar[d,eql,"{q}"']
+  \&mzw\ar[r,eqr,"{\ap{m\blank w}p}"]\ar[d,eql,"{\ap{mz}q}"']
+  \&mz'w\ar[d,eqr,"{\ap{mz'}q}"]\\
+w'\ar[d,dotted, no head]\&mzw'\ar[r,eql,"{\ap{m\blank w'}p}"']\&mz'w'\\
+\,
+\end{tikzcd}
+\]
+\caption{\label{fig:BZ-BZ-BBZ}
+Axes are $\Sc$, $mxy$ is $\protect\fst(\protect\fst m_1 x) y$, 
+interior is $\protect\BB\ZZ$.}
+\end{figure}
+
 
 \MB{TBD2}: Find out if $\swap(m_k)$ is equal to $m_k$ or to $m_{-k}$.
 \end{example}
