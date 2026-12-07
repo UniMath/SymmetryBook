@@ -70,10 +70,10 @@
       [pmap_conn_set_isContr]) and construction [con:swap-on-paths]
       ([con_swap_on_paths]).
 
-    Example [exa:BZ-BZ-BBZ]: the questions [TBD1] and [TBD2] and the
-    claim [M ≃ ℤ] of that example, with [m_k ↦ k] and the reading of
-    [m_k] being [kγ] (the direct [swapM] there is not related to
-    [swap_fun] yet).
+    Example [exa:BZ-BZ-BBZ]: the claim [M ≃ ℤ] (with [m_k ↦ k]), [TBD1]
+    ([m_j ∘ dg_k = m_{jk} = dg_k^* ∘ m_j]) and [TBD2]
+    ([swap(m_k) = m_{-k}], with a direct [swapM], not related to
+    [swap_fun] yet); see below.
 
     The unlabeled definitions at the end of the section, for abstract
     rings: [isInvertible], [zero_not_invertible] (via
@@ -94,195 +94,81 @@
     [ring:unit-laws], [ring:assoc-law] and [xca:Rconcring->URabstring]
     are [TBD] in the book).
 
-    The example studies [M :≡ S¹ →* (S¹ →* B²ℤ)] and maps
-    [m_k : M] given by [m_k(base) :≡ pt] and [m_k(loop) := ptw_*⁻¹(k')]
-    with [k'(base) :≡ refl_pt] and [k'(loop)] the [k]-loop around
-    [id_S¹].  [TBD1] asks for the relation between [m_k] and
-    multiplication by [k], [TBD2] whether [swap(m_k)] is [m_k] or
-    [m_{-k}].
+    The example studies [M :≡ S¹ →* (S¹ →* B²ℤ)] and maps [m_k : M].
 
-    Forget the pointing paths and write [F(z,w) :≡ m(z)(w)] for
-    [m :≡ m_1].  A pair of paths [p] in [z] and [q] in [w] gives a
-    square [F(p,q)], which can be read in two ways, as a path over [p]
-    or as a path over [q]:
-    - z-outer: [apd] of [z ↦ ap_{F(z,-)}(q)] applied to [p]
-      ([reading_z]);
-    - w-outer: [apd] of [w ↦ ap_{F(-,w)}(p)] applied to [q]
-      ([reading_w]).
-    Both are turned into squares ([Sq t bo l r :≡ (r ⋅ t = bo ⋅ l)]) by
-    the same conversion [po_sq] of paths over a path in a family of
-    identity types [x ↦ (u(x) = v(x))].
-
-    The sign:
-    - [reading_w_z]: for any [F : A → B → C] and any paths [p], [q],
-      [reading_w F p q = (reading_z F p q)⁻¹]: transposing a square
-      inverts it.
-    - [reading_w_swap]: [reading_w (swap2 F) q p ≡ reading_z F p q], so
-      [reading_w (swap2 F) q p = (reading_w F p q)⁻¹].
-
-    Bilinearity:
-    - [hpaste], [vpaste]: horizontal and vertical pasting of squares;
-      [reading_w_hpaste], [reading_w_vpaste]: the reading of
-      [F(p' ⋅ p, q)] is the pasting of those of [F(p,q)] and [F(p',q)],
-      and likewise in [q] (up to [ap_trans] on the sides).
-    - For loops [p], [q] whose sides are identified with [refl]
-      ([eP], [eQ]), [loops_reading F p q eP eQ] is a 2-loop at
-      [F(a,b)] ([sq_2loop]).  [loops_reading_hpaste] and
-      [loops_reading_vpaste]: it is a homomorphism in each variable,
-      with the side identifications of composites given by [ecomp];
-      [loops_reading_swap]: swapping the arguments of [F] inverts it.
-    - [loop3_loop2_reading]: for [F : S¹ → S¹ → C] the 2-loop of
-      [F(loop³,loop²)] is [6γ], written [((γ⋅γ)⋅(γ⋅γ))⋅(γ⋅γ)], where [γ]
-      is the 2-loop of [F(loop,loop)]; [loop3_loop2_reading_z]: the
-      z-outer reading, that is, [apd] of [z ↦ ap_{F(z,-)}(loop²)]
-      applied to [loop³], is [(6γ)⁻¹].
-
-    Precomposition and powers ([TBD1]):
-    - [reading_w_precomp1], [reading_w_precomp2],
-      [loops_reading_precomp1], [loops_reading_precomp2]: the reading
-      of [F ∘ (f × id)] at [(p,q)] is that of [F] at [(ap_f(p),q)], and
-      likewise in the second variable (up to [ap_comp] on the sides).
-    - [loops_reading_pow1], [loops_reading_pow2]: the 2-loop of
-      [F(p^n,q)] and of [F(p,q^n)] is the [n]-th power of that of
-      [F(p,q)] ([ppow], with [p^{n+1} :≡ p ⋅ p^n]).
-    - [loops_reading_dg1], [loops_reading_dg2]: for [F : S¹ → S¹ → C]
-      and the degree [k] map [dg k] of Section 3.6 ([k : ℕ]), the 2-loop
-      of [F ∘ (dg_k × id)] and of [F ∘ (id × dg_k)] at [(loop,loop)] is
-      the [k]-th power of that of [F].
-
-    How this answers [TBD2].  By definition of [m], the w-outer reading
-    is the natural one: [ap_{F(-,w)}(loop) = ptw(m(loop))(w) = k'(w)], so
-    the w-outer reading of [F(loop,loop)] is [ap_{k'}(loop)], the
-    generator [γ] of [Ω²(B²ℤ) ≃ ℤ] (corresponding to [k = 1]); this is
-    also how [M ≃ Ω²(B²ℤ)] reads off [m].  For [swap(m)] the outer
-    variable is [w], so its w-outer reading is the z-outer reading of
-    [m], which is [γ⁻¹] by [loops_reading_swap].  Hence
-    [swap(m_1) = m_{-1}], and likewise [swap(m_k) = m_{-k}]: the twist
-    on [S¹ ∧ S¹ ≃ S²] has degree [-1].
-
-    How this answers [TBD1].  By bilinearity the 2-loop of
-    [F(loop^i,loop^j)] is [ij] times that of [F(loop,loop)]; for [m_k]
-    the latter is [kγ] (the [k]-loop around [id_S¹]).  Precomposing
-    [m_1] with the degree [k] map in either argument multiplies the
-    2-loop at [(loop,loop)] by [k] ([loops_reading_dg1],
-    [loops_reading_dg2]), so under [M ≃ Ω²(B²ℤ) ≃ ℤ]
-    (read off at [(loop,loop)]) [m_k = m_1 ∘ (dg_k × id) = m_1 ∘ (id ×
-    dg_k)], and [m_k] corresponds to [k].
-
-    The equivalence [M ≃ ℤ] (claimed in [exa:BZ-BZ-BBZ]), with
-    [B²ℤ :≡ Σ_{X:U} ‖S¹ = X‖₀] pointed at [(S¹,|refl|)] ([B2Z]) and
-    [S¹ →* B²ℤ] pointed at the constant map ([pmap_ptd]):
-    - [M_eqv_loops]: [M ≃ Ω(S¹ →* B²ℤ)] by evaluation at [loop]
-      ([evp], [cor:circle-loopspace]; this is [ev] of
-      [rem:pointing-ev]).
+    The equivalence [M ≃ ℤ] ([M_eqv_Z]), with [B²ℤ :≡ Σ_{X:U} ‖S¹ = X‖₀]
+    pointed at [(S¹,|refl|)] ([B2Z]) and [S¹ →* B²ℤ] pointed at the
+    constant map [c] ([pmap_ptd]):
+    - [M_eqv_loops]: [M ≃ Ω(S¹ →* B²ℤ)] by evaluation at [loop] ([evp];
+      this is [ev] of [rem:pointing-ev]).
     - [loops_cst_eqv]: [Ω(S¹ →* B²ℤ) ≃ (S¹ →* ΩB²ℤ)], which is [ptw_*]
-      ([con:identity-ptd-maps]) at the constant map, implemented
-      directly ([lc_eqv], for any pointed [B]) so that a loop [ℓ] goes
-      to [(apD10(ap_fst(ℓ)), e)] by definition.
+      at the constant map ([rem:loops-at-ptd-cst]), implemented directly
+      ([lc_eqv], for any pointed [B]) so that a loop [ℓ] goes to
+      [(apD10(ap_fst(ℓ)), e)] by definition.
     - [omega2_eqv]: [(S¹ →* ΩB²ℤ) ≃ Ω²B²ℤ], [evp] again.
-    - [omega2_B2Z_eqv]: [Ω²B²ℤ ≃ ℤ], along the second argument of the
-      example: the second component of [pt = pt] is a path in the set
-      [‖S¹ = S¹‖₀], so [Ω²B²ℤ ≃ (refl_{S¹} = refl_{S¹})] ([sigma_step]);
-      by univalence and function extensionality this is [∏_x (x = x)]
-      ([ua_step]), which is [base = base] by evaluation at [base]
-      ([ev_step], from [xca:(S1->S1)_(f)-eqv-S1]), and that is [ℤ] by
-      [wdg].
-    - [M_eqv_Z]: the composite [M ≃ ℤ].
+    - [omega2_B2Z_eqv]: [Ω²B²ℤ ≃ (refl_{S¹} = refl_{S¹})] ([sigma_step]:
+      the second component lies in the set [‖S¹ = S¹‖₀])
+      [≃ ∏_x (x = x)] ([ua_step]: univalence and function
+      extensionality) [≃ (base = base)] ([ev_step]: evaluation at
+      [base]) [≃ ℤ] ([wdg]).
 
-    The direct equivalence [M_eqv_mult :
-    M ≃ Σ_{h : S¹ × S¹ → S¹} (id_{S¹} = h(base,-))]:
-    - [jmap : ΩB²ℤ → (S¹ → S¹)], [r ↦ ptoe(ap_fst(r))], is an embedding
-      onto the component of [id]; [ap_jmap_eq]: on 2-loops [ap_j] is
-      [ua0_step ∘ sigma_step], hence an equivalence ([ap_jmap_isEquiv]).
-    - [post]: postcomposition with [j], [(S¹ →* ΩB²ℤ) → (S¹ →* (S¹ → S¹,
-      id))] ([IdS1]); [evp_post]: [evp ∘ post = ap_j ∘ evp], so [post] is
-      an equivalence ([post_eqv]; [S¹] being connected is what makes this
-      work, via [evp]).
-    - [uncurry_eqv], and [M_eqv_mult] as the composite with
-      [M_eqv_loops] and [loops_cst_eqv].
-    - [M_eqv_mult_m]: [m_k] goes to the uncurried [h_k], where
-      [h_k(w,-)] goes around [id_S¹] along the [k]-loop
-      [u ↦ ex(u)(loop^k)] as [w] goes around [loop] ([h_k :≡ S1_rec id
-      (funext(kloop_pw k))]); [h_1] is the multiplication of [S¹].  The
-      first variable of [h] is the inner variable [w] of [m] (the outer
-      [z] is used up by evaluation at [loop]), the second is a point of
-      [ΩB²ℤ ≃ S¹]; so the swap of [m] is not the swap of the variables of
-      [h].
-    - [M_eqv_mult_m_sigma]: with both components, [M_eqv_mult(m_k) =
-      (h_k, refl)]; the pointing component is [refl] because the
-      identification of the first components is [refl] at [base]
-      ([S1_fun_path_base], [sigma_uncurry_path]).
-    - [h_k_sigma] ([TBD1] in the Σ-type): [(h_k, refl) = (h_1 ∘ (dg_k × id),
-      refl)], i.e. [h_k(w,u) = h_1(w^k,u)] ([h_dg], [h_k_dg]: on [loop],
-      [ap_{h_1 ∘ dg_k}(loop) = (ap_{h_1}(loop))^k] is [funext] of the
-      [k]-loop, [h_k_loop]; the base component is [refl], [h_k_dg_base]).
-
-    The maps [m_k], for all [k : ℤ], as in the example:
+    The maps [m_k], for all [k : ℤ]:
     - [kloop k]: the [k]-loop around [id_S¹], pointwise
-      [x ↦ ex(x)(loop^k)] ([kloop_pw]), made a 2-loop at [refl_{S¹}]
-      by function extensionality and univalence ([kloop_id]) and then
-      at [refl_{pt}] in [B²ℤ].
+      [x ↦ ex(x)(loop^k)] ([kloop_pw]), made a 2-loop at [refl_{pt}]
+      ([kloop_id], [kloop]); [kloop_pow]: [kloop k = γ^k] with
+      [γ :≡ kloop 1] ([gamma]), via [Psi], the composite
+      [Ω²B²ℤ → (base = base)] as a single [ap] ([Psi_eq], [Psi_inj]).
     - [dg'_k : S¹ →* ΩB²ℤ] with [dg'_k(base) :≡ refl], [dg'_k(loop) :=
-      kloop k], pointed by [refl]; [dg'_k = dg'_1 ∘ dg_k] as pointed
-      maps ([dg'_comp], via [kloop k = γ^k]); [m_k] with [m_k(base) :≡ pt],
-      [m_k(loop) := ptw_*⁻¹(dg'_k)] and [(m_k)_pt :≡ refl].
-    - [M_eqv_Z_m]: [M_eqv_Z(m_k) = k].
+      kloop k], pointed by [refl]; [dg'_k = dg'_1 ∘ dg_k] as pointed maps
+      ([dg'_comp]), with [dg_k :≡ dgZ k] ([dgZ_ptd]) the degree [k] map
+      for [k : ℤ].
+    - [m_k] with [m_k(base) :≡ pt], [m_k(loop) := ptw_*⁻¹(dg'_k)] and
+      [(m_k)_pt :≡ refl]; [M_eqv_Z_m]: [M_eqv_Z(m_k) = k].
 
-    The w-outer reading of [m_k]:
-    - [reading_lc] (any pointed [B]): for [m :≡ evp⁻¹(ℓ)] the w-outer
-      reading of [F(z,w) :≡ m(z)(w)] at [(loop,loop)] is [evp] of
-      [lc_eqv(ℓ)], with the sides identified with [refl] by [eP_of]
-      (from the pointing path [e] of [lc_eqv(ℓ)]) and [eQ_of] ([ap] of
-      a constant).  It rests on [reading_w_fun] (the reading in terms
-      of [apD10] of [ap_G(p)]) and [const_reading] (for a constant
-      function the reading of a homotopy [h] is [ap_h], conjugated).
-    - [reading_m_k]: for [m_k] ([F_k], [eP_k], [eQ_k]) this is
-      [kloop k]; [reading_m_k_Z]: it corresponds to [k] under
-      [Ω²B²ℤ ≃ ℤ].
-    - [Psi]: the composite [Ω²B²ℤ → (base = base)] as a single [ap]
-      ([Psi_eq]), hence injective ([Psi_inj]) and preserving powers;
-      [kloop_pow]: [kloop k = γ^k] with [γ :≡ kloop 1] ([gamma]).
-    - [reading_m_1]: [γ] is the reading of [m_1];
-      [reading_m_k_gamma]: the reading of [m_k] is [γ^k] ([loopexp]).
-    - [reading_m_1_dg1], [reading_m_1_dg2] ([TBD1] for [k : ℕ]): the
-      readings of [m_1 ∘ (dg_k × id)] and [m_1 ∘ (id × dg_k)] equal
-      that of [m_k].
+    [TBD1] (Avenue 1, Section MBilinear): [M] is the type of concrete
+    homomorphisms from [ℤ] to [grpHom(ℤ,ℤ)], and multiplying an
+    argument by [k] is composing with a homomorphism.
+    - [m_k_first]: [m_j ∘ dg_k = m_{jk}]; [m_k_second]:
+      [dg_k^* ∘ m_j = m_{jk}], with [dg_k^* :≡ (f ↦ f ∘ dg_k)]
+      ([pre_dg]).  In terms of functions of two variables:
+      [m_j(z^k)(w) = m_{jk}(z)(w) = m_j(z)(w^k)].
+    - Both are computed under [M_eqv_Z], which is [Ω²B²ℤ ≃ ℤ] after
+      [Θ ∘ evp] ([Theta]).  [Θ] agrees with [grpHom_fun] at [loop]
+      ([Theta_grpHom]), so it preserves composition ([Theta_mult], from
+      the core of [lem:grpHomOK]) and powers ([Theta_pow]).  Precomposing
+      with [dg_k] takes [evp] to its [k]-th power ([evp_pcomp_dg]), and
+      [ptw_*] commutes with precomposition ([ptw_pre], [Theta_pre]);
+      finally [kloop(j)^k = kloop(jk)] ([kloop_mul]).
 
-
-    Negative degrees and independence of the sides:
-    - [loops_reading_indep]: the 2-loop of a square of loops does not
-      depend on the identifications of its sides with [refl] (changing
-      them conjugates it, and 2-loops commute: [eckmann_hilton]).
-    - [loops_reading_inv1], [loops_reading_inv2]: [p⁻¹] gives the
-      inverse 2-loop; [loops_reading_loopexp1], [loops_reading_loopexp2]:
-      the integer power [p^z] ([loopexp], [z : Int]) gives [γ^z].
-    - [dgZ k :≡ S1_rec base loop^k] for [k : ℤ] ([dg n ≡ dgZ(ι₊ n)],
-      [dg_dgZ]); [loops_reading_dgZ1], [loops_reading_dgZ2]: precomposing
-      with [dgZ k] in either argument gives [γ^k].
-    - [reading_m_k_any]: the reading of [m_k] is [γ^k] for any side
-      identifications; [reading_m_1_dgZ1], [reading_m_1_dgZ2] ([TBD1] for
-      all [k : ℤ]): the readings of [m_1 ∘ (dg_k × id)] and
-      [m_1 ∘ (id × dg_k)] equal that of [m_k].  The sign and the bilinearity are independent of all
-    of this: they hold for any [F].
-
-    [TBD2] in [M]: [swap(m_k) = m_{-k}] ([swap_m_k]):
-    - [swapM]: the map [swap] of [con:swap-ptd-doms] for [M], defined
-      directly, with [swap(m)(w) :≡ (z ↦ m(z)(w))] pointed by
-      [ptw(fst(m_pt))(w)], and the outer pointing path with function part
-      [funext(z ↦ m(z)_pt)]; no property claimed in that construction is
-      used.  Its function of two variables is [swap2] of that of [m]
+    [TBD2] (Avenue 2): [swap(m_k) = m_{-k}] ([swap_m_k]), by reading off
+    the square of the function of two variables [F(z,w) :≡ m(z)(w)] at
+    [(loop,loop)].
+    - The square [F(p,q)] can be read in two ways, as a path over [p]
+      ([reading_z], [apd] of [z ↦ ap_{F(z,-)}(q)]) or over [q]
+      ([reading_w], [apd] of [w ↦ ap_{F(-,w)}(p)]), turned into squares
+      ([Sq t bo l r :≡ (r ⋅ t = bo ⋅ l)]) by [po_sq].  The sign
+      ([reading_w_z]): the two readings are inverse; hence
+      ([reading_w_swap]) the reading of [swap2 F] is the inverse of that
+      of [F].
+    - For loops whose sides are identified with [refl] ([eP], [eQ]),
+      [loops_reading] is a 2-loop ([sq_2loop]); [loops_reading_swap]:
+      swapping the arguments inverts it; [loops_reading_indep]: it does
+      not depend on [eP], [eQ] (conjugation, and 2-loops commute by
+      Eckmann-Hilton).
+    - [reading_lc] (any pointed [B]): for [m :≡ evp⁻¹(ℓ)] the reading of
+      [F] at [(loop,loop)] is [evp] of [lc_eqv(ℓ)], i.e. what [M_eqv_Z]
+      reads off ([reading_w_fun], [const_reading]); [reading_m_k]: for
+      [m_k] ([F_k], [eP_k], [eQ_k]) it is [kloop k].
+    - [swapM]: [swap] of [con:swap-ptd-doms] for [M], defined directly;
+      its function of two variables is [swap2] of that of [m]
       ([swapM_fun], by definition).
-    - [M_eqv_Z_swap]: [M_eqv_Z(swap(m_k)) = -k].  [M_eqv_Z] reads off the
-      w-outer reading ([reading_lc]) after the identification
-      [swap(m_k) = evp⁻¹(evp(swap(m_k)))] ([evp_inv_evp]); readings are
-      transported along identifications of functions of two variables
-      ([loops_reading_trp]), here along a loop at [pt] in [B²ℤ], which
-      changes nothing since [B²ℤ] is simply connected
-      ([B2Z_loop_merely_refl], [omega2_trp]); then the sign lemma
-      [loops_reading_swap], [reading_m_k], and [kloop(-k) = (kloop k)⁻¹]
+    - [M_eqv_Z_swap]: [M_eqv_Z(swap(m_k)) = -k].  Readings are transported
+      along identifications of functions ([loops_reading_trp]), here along
+      a loop at [pt] in [B²ℤ], which changes nothing since [B²ℤ] is simply
+      connected ([B2Z_loop_merely_refl], [omega2_trp]); then
+      [loops_reading_swap], [reading_m_k] and [kloop(-k) = (kloop k)⁻¹]
       ([kloop_neg], from [loopexp_neg]).
-    - [swap_m_k]: since [M_eqv_Z] is an equivalence and
-      [M_eqv_Z(m_{-k}) = -k] ([M_eqv_Z_m]). *)
+    - [swap_m_k]: since [M_eqv_Z] is an equivalence ([M_inj]). *)
 
 From HoTT Require Import
   Basics Types.Sigma Types.Prod Types.Equiv Types.Bool Types.Universe
@@ -952,8 +838,7 @@ Proof.
   exact (ap (fun e => e⁻¹ ⋅ (ap (fun z => fst (fst f z) x) loop ⋅ e)) (pw_ap (snd f) x)).
 Defined.
 
-(** *** Example [exa:BZ-BZ-BBZ], [TBD1] and [TBD2]: bilinearity and
-    the sign of [swap] *)
+(** *** Example [exa:BZ-BZ-BBZ], [TBD2]: the sign of [swap] *)
 
 (** A path over [p] in the family [x ↦ (u(x) = v(x))] is a square with
     sides [ap_u(p)] and [ap_v(p)]; defined by induction on [p]. *)
@@ -1016,22 +901,6 @@ Section Squares.
     (l : c00 = c01) (r : c10 = c11) : Type
     := r ⋅ t = bo ⋅ l.
 
-  (** Horizontal pasting. *)
-  Definition hpaste {c00 c10 c20 c01 c11 c21 : C}
-    {t1 : c00 = c10} {b1 : c01 = c11} {l : c00 = c01} {m : c10 = c11}
-    {t2 : c10 = c20} {b2 : c11 = c21} {r : c20 = c21}
-    (s1 : Sq t1 b1 l m) (s2 : Sq t2 b2 m r) : Sq (t2 ⋅ t1) (b2 ⋅ b1) l r
-    := trans_assoc l b1 b2 ⋅ ap (fun x => b2 ⋅ x) s1 ⋅ (trans_assoc t1 m b2)⁻¹
-       ⋅ ap (fun x => x ⋅ t1) s2 ⋅ trans_assoc t1 t2 r.
-
-  (** Vertical pasting. *)
-  Definition vpaste {c00 c10 c01 c11 c02 c12 : C}
-    {t : c00 = c10} {m : c01 = c11} {l1 : c00 = c01} {r1 : c10 = c11}
-    {bo : c02 = c12} {l2 : c01 = c02} {r2 : c11 = c12}
-    (s1 : Sq t m l1 r1) (s2 : Sq m bo l2 r2) : Sq t bo (l2 ⋅ l1) (r2 ⋅ r1)
-    := (trans_assoc l1 l2 bo)⁻¹ ⋅ ap (fun x => x ⋅ l1) s2 ⋅ trans_assoc l1 m r2
-       ⋅ ap (fun x => r2 ⋅ x) s1 ⋅ (trans_assoc t r1 r2)⁻¹.
-
   (** Changing the sides of a square along identifications. *)
   Definition Sq_sides {c00 c10 c01 c11 : C}
     {t t' : c00 = c10} {bo bo' : c01 = c11} {l l' : c00 = c01} {r r' : c10 = c11}
@@ -1061,80 +930,13 @@ Section Squares.
       = sq_2loop et eb el er s.
   Proof. destruct φt, φb, φl, φr. exact refl. Defined.
 
-  (** Composites of loops identified with [refl]. *)
-  Definition eq_trans2 {c : C} {x y : c = c} (ex : refl = x) (ey : refl = y)
-    : refl = y ⋅ x.
-  Proof. destruct ex, ey. exact refl. Defined.
-
-  Local Definition ap_r_refl {c : C} {x y : c = c} (s : x = y)
-    : ap (fun z => z ⋅ refl) s = (trans_1p y)⁻¹ ⋅ s ⋅ trans_1p x.
-  Proof. destruct s, x. exact refl. Defined.
-
-  (** Pasting squares composes their 2-loops. *)
-  Definition sq_2loop_hpaste {c : C} {t1 b1 l m t2 b2 r : c = c}
-    (et1 : refl = t1) (eb1 : refl = b1) (el : refl = l) (em : refl = m)
-    (et2 : refl = t2) (eb2 : refl = b2) (er : refl = r)
-    (s1 : Sq t1 b1 l m) (s2 : Sq t2 b2 m r)
-    : sq_2loop (eq_trans2 et1 et2) (eq_trans2 eb1 eb2) el er (hpaste s1 s2)
-      = sq_2loop et1 eb1 el em s1 ⋅ sq_2loop et2 eb2 em er s2.
-  Proof.
-    destruct et1, eb1, el, em, et2, eb2, er. cbn.
-    unfold hpaste; cbn.
-    exact (ap (fun u => s1 ⋅ u) (trans_1p s2 ⋅ ap_r_refl s2)
-           ⋅ ap (fun u => u ⋅ _) (ap_idmap s1)
-           ⋅ ap (fun u => u ⋅ _) (trans_1p _) ⋅ trans_1p _).
-  Defined.
-
-  Definition sq_2loop_vpaste {c : C} {t m l1 r1 bo l2 r2 : c = c}
-    (et : refl = t) (em : refl = m) (el1 : refl = l1) (er1 : refl = r1)
-    (eb : refl = bo) (el2 : refl = l2) (er2 : refl = r2)
-    (s1 : Sq t m l1 r1) (s2 : Sq m bo l2 r2)
-    : sq_2loop et eb (eq_trans2 el1 el2) (eq_trans2 er1 er2) (vpaste s1 s2)
-      = sq_2loop em eb el2 er2 s2 ⋅ sq_2loop et em el1 er1 s1.
-  Proof.
-    destruct et, em, el1, er1, eb, el2, er2. cbn.
-    unfold vpaste; cbn.
-    exact (ap (fun u => s2 ⋅ u) (ap_idmap s1)
-           ⋅ ap (fun u => u ⋅ _) (trans_1p s2 ⋅ ap_r_refl s2)
-           ⋅ ap (fun u => u ⋅ _) (trans_1p _) ⋅ trans_1p _).
-  Defined.
-
 End Squares.
-
-(** The w-outer reading respects composition in each variable. *)
-Section ReadingPaste.
-
-  Context {A B C : Type} (F : A -> B -> C).
-
-  Definition reading_w_hpaste {a a' a'' : A} (p : a = a') (p' : a' = a'')
-    {b b' : B} (q : b = b')
-    : reading_w F (p' ⋅ p) q
-      = Sq_sides (ap_trans (fun z => F z b) p p')⁻¹
-                 (ap_trans (fun z => F z b') p p')⁻¹ refl refl
-                 (hpaste (reading_w F p q) (reading_w F p' q)).
-  Proof. destruct q, p', p. exact refl. Defined.
-
-  Definition reading_w_vpaste {a a' : A} (p : a = a')
-    {b b' b'' : B} (q : b = b') (q' : b' = b'')
-    : reading_w F p (q' ⋅ q)
-      = Sq_sides refl refl (ap_trans (F a) q q')⁻¹ (ap_trans (F a') q q')⁻¹
-                 (vpaste (reading_w F p q) (reading_w F p q')).
-  Proof. destruct q', q, p. exact refl. Defined.
-
-End ReadingPaste.
 
 (** *** Loops: the readings as 2-loops
 
     For loops [p] at [a] and [q] at [b], with the sides [ap_{F(-,b)}(p)]
     and [ap_{F(a,-)}(q)] identified with [refl], the w-outer reading is
-    a 2-loop at [F(a,b)].  It is bilinear, and swapping the arguments of
-    [F] inverts it. *)
-
-(** Identifications of sides with [refl] for composite loops. *)
-Definition ecomp {X Y : Type} (f : X -> Y) {x : X} {p p' : x = x}
-  (e : refl = ap f p) (e' : refl = ap f p') : refl = ap f (p' ⋅ p)
-  := (ap_trans f p p')⁻¹ ⋅ eq_trans2 e e'.
-
+    a 2-loop at [F(a,b)]; swapping the arguments of [F] inverts it. *)
 Section LoopReadings.
 
   Context {A B C : Type} (F : A -> B -> C) {a : A} {b : B}.
@@ -1143,32 +945,6 @@ Section LoopReadings.
     (eP : refl = ap (fun z => F z b) p) (eQ : refl = ap (F a) q)
     : refl (F a b) = refl (F a b)
     := sq_2loop eP eP eQ eQ (reading_w F p q).
-
-  (** Bilinearity, first variable. *)
-  Definition loops_reading_hpaste (p p' : a = a) (q : b = b)
-    (eP : refl = ap (fun z => F z b) p) (eP' : refl = ap (fun z => F z b) p')
-    (eQ : refl = ap (F a) q)
-    : loops_reading (p' ⋅ p) q (ecomp _ eP eP') eQ
-      = loops_reading p q eP eQ ⋅ loops_reading p' q eP' eQ.
-  Proof.
-    unfold loops_reading.
-    refine (_ ⋅ ap (sq_2loop _ _ _ _) (reading_w_hpaste F p p' q)).
-    refine (_ ⋅ sq_2loop_sides _ _ refl refl _ _ eQ eQ _).
-    exact (sq_2loop_hpaste eP eP eQ eQ eP' eP' eQ _ _).
-  Defined.
-
-  (** Bilinearity, second variable. *)
-  Definition loops_reading_vpaste (p : a = a) (q q' : b = b)
-    (eP : refl = ap (fun z => F z b) p)
-    (eQ : refl = ap (F a) q) (eQ' : refl = ap (F a) q')
-    : loops_reading p (q' ⋅ q) eP (ecomp _ eQ eQ')
-      = loops_reading p q' eP eQ' ⋅ loops_reading p q eP eQ.
-  Proof.
-    unfold loops_reading.
-    refine (_ ⋅ ap (sq_2loop _ _ _ _) (reading_w_vpaste F p q q')).
-    refine (_ ⋅ sq_2loop_sides refl refl _ _ _ _ _ _ _).
-    exact (sq_2loop_vpaste eP eP eQ eQ eP eQ' eQ' _ _).
-  Defined.
 
 End LoopReadings.
 
@@ -1183,217 +959,7 @@ Proof.
   exact (sq_2loop_inv eP eP eQ eQ (reading_w F p q)).
 Defined.
 
-
-(** *** The case of [TBD2]: [loop³] and [loop²]
-
-    Let [F : S¹ → S¹ → C] with the sides [ap_{F(-,base)}(loop)] and
-    [ap_{F(base,-)}(loop)] identified with [refl] (for [F(z,w) :≡ m(z)(w)]
-    these are [ptw(m(loop))(base) = m_loop(base) ≡ refl] and
-    [ap_{cst}(loop) = refl]), and let [γ] be the 2-loop of [F(loop,loop)].
-    Then the w-outer reading of [F(loop³,loop²)] is [6γ], and the
-    z-outer one, which is [apd] of [z ↦ ap_{F(z,-)}(loop²)] applied to
-    [loop³], is its inverse. *)
-Section Loop3Loop2.
-
-  Context {C : Type} (F : S1 -> S1 -> C)
-    (eP : refl = ap (fun z => F z base) loop) (eQ : refl = ap (F base) loop).
-
-  Definition loop2 : base = base := loop ⋅ loop.
-  Definition loop3 : base = base := loop ⋅ loop2.
-
-  Definition eP3 : refl = ap (fun z => F z base) loop3
-    := ecomp _ (ecomp _ eP eP) eP.
-  Definition eQ2 : refl = ap (F base) loop2 := ecomp _ eQ eQ.
-
-  Definition γ : refl (F base base) = refl (F base base)
-    := loops_reading F loop loop eP eQ.
-
-  Definition loop1_loop2_reading
-    : loops_reading F loop loop2 eP eQ2 = γ ⋅ γ
-    := loops_reading_vpaste F loop loop loop eP eQ eQ.
-
-  Definition loop3_loop2_reading
-    : loops_reading F loop3 loop2 eP3 eQ2 = ((γ ⋅ γ) ⋅ (γ ⋅ γ)) ⋅ (γ ⋅ γ).
-  Proof.
-    refine (_ ⋅ loops_reading_hpaste F loop2 loop loop2 (ecomp _ eP eP) eP eQ2).
-    exact (ap (fun u => (u ⋅ u) ⋅ u) loop1_loop2_reading
-           ⋅ ap (fun u => u ⋅ _) (loops_reading_hpaste F loop loop loop2 eP eP eQ2)).
-  Defined.
-
-  (** The z-outer reading: [(6γ)⁻¹]. *)
-  Definition loop3_loop2_reading_z
-    : loops_reading (swap2 F) loop2 loop3 eQ2 eP3
-      = (((γ ⋅ γ) ⋅ (γ ⋅ γ)) ⋅ (γ ⋅ γ))⁻¹
-    := ap symm loop3_loop2_reading ⋅ loops_reading_swap F loop3 loop2 eP3 eQ2.
-
-End Loop3Loop2.
-
-(** *** Precomposition and powers, for [TBD1] *)
-
-Local Definition ap_comp {X Y Z : Type} (f : X -> Y) (h : Y -> Z)
-  {x x' : X} (p : x = x') : ap (fun z => h (f z)) p = ap h (ap f p)
-  := match p with refl => refl end.
-
-Section Precomposition.
-
-  Context {A A' B B' C : Type} (F : A -> B -> C).
-
-  (** Precomposition in the first variable. *)
-  Definition reading_w_precomp1 (f : A' -> A) {a a' : A'} (p : a = a')
-    {b b' : B} (q : b = b')
-    : Sq_sides (ap_comp f (fun x => F x b) p) (ap_comp f (fun x => F x b') p)
-               refl refl (reading_w (fun z w => F (f z) w) p q)
-      = reading_w F (ap f p) q.
-  Proof. destruct p, q. exact refl. Defined.
-
-  (** Precomposition in the second variable. *)
-  Definition reading_w_precomp2 (g : B' -> B) {a a' : A} (p : a = a')
-    {b b' : B'} (q : b = b')
-    : Sq_sides refl refl (ap_comp g (F a) q) (ap_comp g (F a') q)
-               (reading_w (fun z w => F z (g w)) p q)
-      = reading_w F p (ap g q).
-  Proof. destruct p, q. exact refl. Defined.
-
-  Definition loops_reading_precomp1 (f : A' -> A) {a : A'} {b : B}
-    (p : a = a) (q : b = b)
-    (eP : refl = ap (fun z => F (f z) b) p) (eQ : refl = ap (F (f a)) q)
-    : loops_reading (fun z w => F (f z) w) p q eP eQ
-      = loops_reading F (ap f p) q (ap_comp f (fun x => F x b) p ⋅ eP) eQ
-    := ap (sq_2loop _ _ eQ eQ) (reading_w_precomp1 f p q)
-       ⋅ (sq_2loop_sides _ _ refl refl eP eP eQ eQ _)⁻¹.
-
-  Definition loops_reading_precomp2 (g : B' -> B) {a : A} {b : B'}
-    (p : a = a) (q : b = b)
-    (eP : refl = ap (fun z => F z (g b)) p) (eQ : refl = ap (fun w => F a (g w)) q)
-    : loops_reading (fun z w => F z (g w)) p q eP eQ
-      = loops_reading F p (ap g q) eP (ap_comp g (F a) q ⋅ eQ)
-    := ap (sq_2loop eP eP _ _) (reading_w_precomp2 g p q)
-       ⋅ (sq_2loop_sides refl refl _ _ eP eP eQ eQ _)⁻¹.
-
-End Precomposition.
-
-(** Transporting the loops along identifications. *)
-Definition loops_reading_tr1 {A B C : Type} (F : A -> B -> C) {a : A} {b : B}
-  {p p' : a = a} (α : p = p') (q : b = b)
-  (eP : refl = ap (fun z => F z b) p) (eQ : refl = ap (F a) q)
-  : loops_reading F p q eP eQ = loops_reading F p' q (ap (ap _) α ⋅ eP) eQ.
-Proof. destruct α. exact refl. Defined.
-
-Definition loops_reading_tr2 {A B C : Type} (F : A -> B -> C) {a : A} {b : B}
-  (p : a = a) {q q' : b = b} (β : q = q')
-  (eP : refl = ap (fun z => F z b) p) (eQ : refl = ap (F a) q)
-  : loops_reading F p q eP eQ = loops_reading F p q' eP (ap (ap _) β ⋅ eQ).
-Proof. destruct β. exact refl. Defined.
-
-(** Powers [p^n] of a loop, with [p^{n+1} :≡ p ⋅ p^n], and of 2-loops. *)
-Fixpoint ppow {X : Type} {x : X} (p : x = x) (n : nat) : x = x
-  := match n with O => refl | S n => p ⋅ ppow p n end.
-
-Fixpoint eppow {X Y : Type} (f : X -> Y) {x : X} {p : x = x}
-  (e : refl = ap f p) (n : nat) : refl = ap f (ppow p n)
-  := match n with O => refl | S n => ecomp f (eppow f e n) e end.
-
-Definition gpow_comm {X : Type} {x : X} {y : x = x} (γ : y = y) (n : nat)
-  : ppow γ n ⋅ γ = γ ⋅ ppow γ n.
-Proof.
-  induction n as [|n IH]; cbn.
-  - exact (trans_1p γ)⁻¹.
-  - exact (ap (fun u => γ ⋅ u) IH ⋅ (trans_assoc _ _ _)⁻¹).
-Defined.
-
-Section Powers.
-
-  Context {A B C : Type} (F : A -> B -> C) {a : A} {b : B}.
-
-  Local Definition sq_2loop_l {c : C} {l : c = c} (e : refl = l)
-    : sq_2loop refl refl e e (trans_1p l) = refl.
-  Proof. destruct e. exact refl. Defined.
-
-  Local Definition sq_2loop_t {c : C} {t : c = c} (e : refl = t)
-    : sq_2loop e e refl refl ((trans_1p t)⁻¹ ⋅ refl) = refl.
-  Proof. destruct e. exact refl. Defined.
-
-  Local Definition reading_w_refl1 {b' : B} (q : b = b')
-    : reading_w F (refl a) q = trans_1p (ap (F a) q).
-  Proof. destruct q. exact refl. Defined.
-
-  (** [F(p^n,q)] has [n] times the 2-loop of [F(p,q)]. *)
-  Definition loops_reading_pow1 (p : a = a) (q : b = b)
-    (eP : refl = ap (fun z => F z b) p) (eQ : refl = ap (F a) q) (n : nat)
-    : loops_reading F (ppow p n) q (eppow _ eP n) eQ
-      = ppow (loops_reading F p q eP eQ) n.
-  Proof.
-    induction n as [|n IH].
-    - exact (sq_2loop_l eQ ⋅ ap (sq_2loop refl refl eQ eQ) (reading_w_refl1 q)).
-    - exact (gpow_comm _ n ⋅ ap (fun u => u ⋅ _) IH
-             ⋅ loops_reading_hpaste F (ppow p n) p q (eppow _ eP n) eP eQ).
-  Defined.
-
-  (** [F(p,q^n)] has [n] times the 2-loop of [F(p,q)]. *)
-  Definition loops_reading_pow2 (p : a = a) (q : b = b)
-    (eP : refl = ap (fun z => F z b) p) (eQ : refl = ap (F a) q) (n : nat)
-    : loops_reading F p (ppow q n) eP (eppow _ eQ n)
-      = ppow (loops_reading F p q eP eQ) n.
-  Proof.
-    induction n as [|n IH].
-    - exact (sq_2loop_t eP).
-    - exact (ap (fun u => _ ⋅ u) IH
-             ⋅ loops_reading_vpaste F p (ppow q n) q eP (eppow _ eQ n) eQ).
-  Defined.
-
-End Powers.
-
-(** [TBD1]: precomposing with the degree [k] map [dg_k] in either
-    variable multiplies the 2-loop of [F(loop,loop)] by [k]. *)
-Section DegreePrecomposition.
-
-  Context `{Univalence} {C : Type} (F : S1 -> S1 -> C)
-    (eP : refl = ap (fun z => F z base) loop) (eQ : refl = ap (F base) loop)
-    (k : nat).
-
-  Definition loopZ_ppow (n : nat) : loopZ (iplus n) = ppow loop n.
-  Proof.
-    induction n as [|n IH].
-    - exact refl.
-    - exact (ap (fun u => loop ⋅ u) IH ⋅ loopZ_zs (iplus n)).
-  Defined.
-
-  Definition dg_loop : ap (dg k) loop = ppow loop k
-    := loopZ_ppow k ⋅ S1_rec_loop S1 base (loopZ (iplus k)).
-
-  Local Definition cancel {Y : Type} {r t0 t1 t2 : Y}
-    (α : t1 = t0) (φ : t2 = t1) (E : r = t0)
-    : α ⋅ (φ ⋅ (φ⁻¹ ⋅ α⁻¹ ⋅ E)) = E.
-  Proof. destruct φ, α. exact refl. Defined.
-
-  (** The sides of [F ∘ (dg_k × id)] and [F ∘ (id × dg_k)]. *)
-  Definition eP_dg1 : refl = ap (fun z => F (dg k z) base) loop
-    := (ap_comp (dg k) (fun x => F x base) loop)⁻¹
-       ⋅ (ap (ap (fun x => F x base)) dg_loop)⁻¹ ⋅ eppow _ eP k.
-
-  Definition eQ_dg2 : refl = ap (fun w => F base (dg k w)) loop
-    := (ap_comp (dg k) (F base) loop)⁻¹
-       ⋅ (ap (ap (F base)) dg_loop)⁻¹ ⋅ eppow _ eQ k.
-
-  Definition loops_reading_dg1
-    : loops_reading (fun z w => F (dg k z) w) loop loop eP_dg1 eQ
-      = ppow (loops_reading F loop loop eP eQ) k
-    := loops_reading_pow1 F loop loop eP eQ k
-       ⋅ ap (fun e => loops_reading F (ppow loop k) loop e eQ) (cancel _ _ _)
-       ⋅ loops_reading_tr1 F dg_loop loop _ eQ
-       ⋅ loops_reading_precomp1 F (dg k) loop loop eP_dg1 eQ.
-
-  Definition loops_reading_dg2
-    : loops_reading (fun z w => F z (dg k w)) loop loop eP eQ_dg2
-      = ppow (loops_reading F loop loop eP eQ) k
-    := loops_reading_pow2 F loop loop eP eQ k
-       ⋅ ap (fun e => loops_reading F loop (ppow loop k) eP e) (cancel _ _ _)
-       ⋅ loops_reading_tr2 F loop dg_loop eP _
-       ⋅ loops_reading_precomp2 F (dg k) loop loop eP eQ_dg2.
-
-End DegreePrecomposition.
-
-(** *** Independence of the side identifications, and negative degrees
+(** *** Independence of the side identifications
 
     The 2-loop of a square of loops does not depend on how its sides are
     identified with [refl]: changing them conjugates it, and 2-loops
@@ -1452,136 +1018,12 @@ Definition loops_reading_indep {A B C : Type} (F : A -> B -> C) {a : A} {b : B}
   : loops_reading F p q eP eQ = loops_reading F p q eP' eQ'
   := sq_2loop_indep _ _ _ _ _.
 
-(** Inverse loops give inverse 2-loops. *)
-Section Inverses.
-
-  Context {A B C : Type} (F : A -> B -> C) {a : A} {b : B}.
-
-  Definition einv {X Y : Type} (f : X -> Y) {x : X} {p : x = x}
-    (e : refl = ap f p) : refl = ap f p⁻¹
-    := (ap_V f p)^ ⋅ ap inverse e.
-
-  Local Definition cancel_r {X : Type} {x : X} {u v : x = x} (h : refl = v @ u)
-    : v = u^
-    := (concat_p1 _)^ @ whiskerL _ (concat_pV u)^ @ concat_p_pp _ _ _
-       @ whiskerR h^ _ @ concat_1p _.
-
-  Local Definition cancel_l {X : Type} {x : X} {u v : x = x} (h : refl = u @ v)
-    : v = u^
-    := (concat_1p _)^ @ whiskerR (concat_Vp u)^ _ @ concat_pp_p _ _ _
-       @ whiskerL _ h^ @ concat_p1 _.
-
-  Definition loops_reading_inv1 (p : a = a) (q : b = b)
-    (eP : refl = ap (fun z => F z b) p) (eQ : refl = ap (F a) q)
-    (eP' : refl = ap (fun z => F z b) p⁻¹)
-    : loops_reading F p⁻¹ q eP' eQ = (loops_reading F p q eP eQ)⁻¹.
-  Proof.
-    apply cancel_r.
-    refine (_ @ trans_is_concat _ _).
-    refine (_ @ loops_reading_hpaste F p p⁻¹ q eP eP' eQ).
-    refine (_ @ (loops_reading_tr1 F (trans_pV p) q _ eQ)^).
-    exact ((loops_reading_pow1 F p q eP eQ 0)^ @ loops_reading_indep F _ q _ _ eQ eQ).
-  Defined.
-
-  Definition loops_reading_inv2 (p : a = a) (q : b = b)
-    (eP : refl = ap (fun z => F z b) p) (eQ : refl = ap (F a) q)
-    (eQ' : refl = ap (F a) q⁻¹)
-    : loops_reading F p q⁻¹ eP eQ' = (loops_reading F p q eP eQ)⁻¹.
-  Proof.
-    apply cancel_l.
-    refine (_ @ trans_is_concat _ _).
-    refine (_ @ loops_reading_vpaste F p q q⁻¹ eP eQ eQ').
-    refine (_ @ (loops_reading_tr2 F p (trans_pV q) eP _)^).
-    exact ((loops_reading_pow2 F p q eP eQ 0)^ @ loops_reading_indep F p _ eP eP _ _).
-  Defined.
-
-End Inverses.
-
-(** Integer powers [p^z] ([loopexp]) multiply the 2-loop by [z]. *)
-Section IntPowers.
-
-  Context {A B C : Type} (F : A -> B -> C) {a : A} {b : B}.
-
-  Definition eloopexp {X Y : Type} (f : X -> Y) {x : X} {p : x = x}
-    (e : refl = ap f p) (z : Int) : refl = ap f (loopexp p z).
-  Proof.
-    induction z as [|n IH|n IH].
-    - exact refl.
-    - exact ((ap (ap f) (loopexp_succ_r p n @ (trans_is_concat _ _)^))⁻¹ ⋅ ecomp f IH e).
-    - exact ((ap (ap f) (loopexp_pred_r p _ @ (trans_is_concat _ _)^))⁻¹
-             ⋅ ecomp f IH (einv f e)).
-  Defined.
-
-  Definition loops_reading_loopexp1 (p : a = a) (q : b = b)
-    (eP : refl = ap (fun z => F z b) p) (eQ : refl = ap (F a) q) (z : Int)
-    (e : refl = ap (fun z => F z b) (loopexp p z))
-    : loops_reading F (loopexp p z) q e eQ = loopexp (loops_reading F p q eP eQ) z.
-  Proof.
-    revert e. induction z as [|n IH|n IH]; intro e.
-    - exact (loops_reading_indep F _ q e refl eQ eQ @ loops_reading_pow1 F p q eP eQ 0).
-    - refine (loops_reading_tr1 F (loopexp_succ_r p n @ (trans_is_concat _ _)^) q e eQ @ _).
-      refine (loops_reading_indep F _ q _ (ecomp _ (eloopexp _ eP n) eP) eQ eQ @ _).
-      refine (loops_reading_hpaste F _ p q _ eP eQ @ trans_is_concat _ _ @ _).
-      exact (ap (fun u => _ @ u) (IH _) @ (loopexp_succ_l _ n)^).
-    - refine (loops_reading_tr1 F (loopexp_pred_r p _ @ (trans_is_concat _ _)^) q e eQ @ _).
-      refine (loops_reading_indep F _ q _
-                (ecomp _ (eloopexp _ eP _) (einv _ eP)) eQ eQ @ _).
-      refine (loops_reading_hpaste F _ p⁻¹ q _ _ eQ @ trans_is_concat _ _ @ _).
-      refine (ap (fun u => u @ _) (loops_reading_inv1 F p q eP eQ _) @ _).
-      exact (ap (fun u => _ @ u) (IH _) @ (loopexp_pred_l _ _)^).
-  Defined.
-
-  Definition loops_reading_loopexp2 (p : a = a) (q : b = b)
-    (eP : refl = ap (fun z => F z b) p) (eQ : refl = ap (F a) q) (z : Int)
-    (e : refl = ap (F a) (loopexp q z))
-    : loops_reading F p (loopexp q z) eP e = loopexp (loops_reading F p q eP eQ) z.
-  Proof.
-    revert e. induction z as [|n IH|n IH]; intro e.
-    - exact (loops_reading_indep F p _ eP eP e refl @ loops_reading_pow2 F p q eP eQ 0).
-    - refine (loops_reading_tr2 F p (loopexp_succ_r q n @ (trans_is_concat _ _)^) eP e @ _).
-      refine (loops_reading_indep F p _ eP eP _ (ecomp _ (eloopexp _ eQ n) eQ) @ _).
-      refine (loops_reading_vpaste F p _ q eP _ eQ @ trans_is_concat _ _ @ _).
-      exact (ap (fun u => u @ _) (IH _) @ (loopexp_succ_r _ n)^).
-    - refine (loops_reading_tr2 F p (loopexp_pred_r q _ @ (trans_is_concat _ _)^) eP e @ _).
-      refine (loops_reading_indep F p _ eP eP _
-                (ecomp _ (eloopexp _ eQ _) (einv _ eQ)) @ _).
-      refine (loops_reading_vpaste F p _ q⁻¹ eP _ _ @ trans_is_concat _ _ @ _).
-      refine (ap (fun u => _ @ u) (loops_reading_inv2 F p q eP eQ _) @ _).
-      exact (ap (fun u => u @ _) (IH _) @ (loopexp_pred_r _ _)^).
-  Defined.
-
-End IntPowers.
-
 (** The degree [k] map for all [k : ℤ] ([dg] of [def:dgm-map] is
-    [dgZ ∘ ι₊] by definition), and precomposition with it. *)
+    [dgZ ∘ ι₊] by definition). *)
 Definition dgZ `{Univalence} (k : ℤ) : S1 -> S1 := S1_rec S1 base (loopZ k).
 
-Definition dg_dgZ `{Univalence} (n : nat) : dg n = dgZ (iplus n) := refl.
-
-Section IntDegrees.
-
-  Context `{Univalence} {C : Type} (F : S1 -> S1 -> C)
-    (eP : refl = ap (fun z => F z base) loop) (eQ : refl = ap (F base) loop)
-    (k : ℤ).
-
-  Definition dgZ_loop : ap (dgZ k) loop = loopexp loop (toInt k)
-    := S1_rec_loop S1 base (loopZ k).
-
-  Definition loops_reading_dgZ1 (eP' : refl = ap (fun z => F (dgZ k z) base) loop)
-    : loops_reading (fun z w => F (dgZ k z) w) loop loop eP' eQ
-      = loopexp (loops_reading F loop loop eP eQ) (toInt k)
-    := loops_reading_precomp1 F (dgZ k) loop loop eP' eQ
-       @ loops_reading_tr1 F dgZ_loop loop _ eQ
-       @ loops_reading_loopexp1 F loop loop eP eQ (toInt k) _.
-
-  Definition loops_reading_dgZ2 (eQ' : refl = ap (fun w => F base (dgZ k w)) loop)
-    : loops_reading (fun z w => F z (dgZ k w)) loop loop eP eQ'
-      = loopexp (loops_reading F loop loop eP eQ) (toInt k)
-    := loops_reading_precomp2 F (dgZ k) loop loop eP eQ'
-       @ loops_reading_tr2 F loop dgZ_loop eP _
-       @ loops_reading_loopexp2 F loop loop eP eQ (toInt k) _.
-
-End IntDegrees.
+Definition dgZ_loop `{Univalence} (k : ℤ) : ap (dgZ k) loop = loopexp loop (toInt k)
+  := S1_rec_loop S1 base (loopZ k).
 
 (** *** The w-outer reading of a map [m : S¹ →* (S¹ →* B)]
 
@@ -1803,14 +1245,6 @@ Section MEqvZ.
        @ ap (evp _) (eqinv_r (snd loops_cst_eqv) (dg'_k k))
        @ evp_evp_inv _ _.
 
-  (** Hence it corresponds to [k] under [Ω²B²ℤ ≃ ℤ]. *)
-  Definition reading_m_k_Z (k : ℤ)
-    : fst omega2_B2Z_eqv
-        (loops_reading (fun z w => fst (fst (m_k k) z) w) loop loop
-           (eP_of B2Z (ell_k k)) (eQ_of B2Z (ell_k k)))
-      = k
-    := ap (fst omega2_B2Z_eqv) (reading_m_k k) @ omega2_kloop k.
-
   (** The composite of [sigma_step], [ua_step] and [ev_step] as a
       single [ap]: it sends a 2-loop [x] to [ap] of
       [r ↦ ptoe(ap_fst(r))(base)] at [x]; so it preserves powers. *)
@@ -1885,20 +1319,10 @@ Section MEqvZ.
     apply (ap (evp_inv _)).
     refine (kloop_pow k @ _
               @ (trans_1p (ap (fun z => fst (dg'_k (iplus 1)) (dgZ k z)) loop))^).
-    refine (_ @ (ap_comp (dgZ k) (fst (dg'_k (iplus 1))) loop)^).
+    refine (_ @ (ap_compose (dgZ k) (fst (dg'_k (iplus 1))) loop)^).
     refine (_ @ ap (ap (fst (dg'_k (iplus 1)))) (dgZ_loop k)^).
     refine (_ @ (ap_loopexp _ loop (toInt k))^).
     exact (ap (fun p => loopexp p (toInt k)) (S1_rec_loop _ _ _))^.
-  Defined.
-
-  (** Integer powers in the library's sense agree with [ppow] on [ℕ]. *)
-  Definition loopexp_ppow {X : Type} {x : X} (p : x = x) (n : nat)
-    : loopexp p (toInt (iplus n)) = ppow p n.
-  Proof.
-    induction n as [|n IH].
-    - exact refl.
-    - exact (ap (loopexp p) (toInt_zs (iplus n)) @ loopexp_succ_r p _
-             @ (trans_is_concat _ _)^ @ ap (fun u => p ⋅ u) IH).
   Defined.
 
   (** Write [F_k(z,w) :≡ m_k(z)(w)], with the sides of its square at
@@ -1906,247 +1330,6 @@ Section MEqvZ.
   Definition F_k (k : ℤ) : S1 -> S1 -> utype B2Z := fun z w => fst (fst (m_k k) z) w.
   Definition eP_k (k : ℤ) := eP_of B2Z (ell_k k).
   Definition eQ_k (k : ℤ) := eQ_of B2Z (ell_k k).
-
-  (** The w-outer reading of [m_k] is [kγ], with [γ] that of [m_1]. *)
-  Definition reading_m_1 : loops_reading (F_k (iplus 1)) loop loop (eP_k _) (eQ_k _) = gamma
-    := reading_m_k (iplus 1).
-
-  Definition reading_m_k_gamma (k : ℤ)
-    : loops_reading (F_k k) loop loop (eP_k k) (eQ_k k) = loopexp gamma (toInt k)
-    := reading_m_k k @ kloop_pow k.
-
-  (** [TBD1], for [k : ℕ]: precomposing [m_1] with the degree [k] map in
-      either argument gives the same 2-loop as [m_k]. *)
-  Definition reading_m_1_dg1 (n : nat)
-    : loops_reading (fun z w => F_k (iplus 1) (dg n z) w) loop loop
-        (eP_dg1 (F_k (iplus 1)) (eP_k _) n) (eQ_k _)
-      = loops_reading (F_k (iplus n)) loop loop (eP_k _) (eQ_k _)
-    := loops_reading_dg1 _ _ _ n @ ap (fun g => ppow g n) reading_m_1
-       @ (reading_m_k_gamma (iplus n) @ loopexp_ppow gamma n)^.
-
-  Definition reading_m_1_dg2 (n : nat)
-    : loops_reading (fun z w => F_k (iplus 1) z (dg n w)) loop loop
-        (eP_k _) (eQ_dg2 (F_k (iplus 1)) (eQ_k _) n)
-      = loops_reading (F_k (iplus n)) loop loop (eP_k _) (eQ_k _)
-    := loops_reading_dg2 _ _ _ n @ ap (fun g => ppow g n) reading_m_1
-       @ (reading_m_k_gamma (iplus n) @ loopexp_ppow gamma n)^.
-
-  (** By [loops_reading_indep] the choice of [eP_k], [eQ_k] does not
-      matter. *)
-  Definition reading_m_k_any (k : ℤ)
-    (eP : refl = ap (fun z => F_k k z base) loop) (eQ : refl = ap (F_k k base) loop)
-    : loops_reading (F_k k) loop loop eP eQ = loopexp gamma (toInt k)
-    := loops_reading_indep _ _ _ _ _ _ _ @ reading_m_k_gamma k.
-
-  (** [TBD1] for all [k : ℤ]: precomposing [m_1] with the degree [k]
-      map ([dgZ]) in either argument gives the 2-loop of [m_k], for any
-      identifications of the sides with [refl]. *)
-  Definition reading_m_1_dgZ1 (k : ℤ)
-    (eP' : refl = ap (fun z => F_k (iplus 1) (dgZ k z) base) loop)
-    (eQ' : refl = ap (F_k (iplus 1) base) loop)
-    (eP : refl = ap (fun z => F_k k z base) loop) (eQ : refl = ap (F_k k base) loop)
-    : loops_reading (fun z w => F_k (iplus 1) (dgZ k z) w) loop loop eP' eQ'
-      = loops_reading (F_k k) loop loop eP eQ
-    := loops_reading_indep (fun z w => F_k (iplus 1) (dgZ k z) w) loop loop
-         eP' eP' eQ' (eQ_k _)
-       @ loops_reading_dgZ1 _ (eP_k _) (eQ_k _) k eP'
-       @ ap (fun g => loopexp g (toInt k)) reading_m_1
-       @ (reading_m_k_any k eP eQ)^.
-
-  Definition reading_m_1_dgZ2 (k : ℤ)
-    (eP' : refl = ap (fun z => F_k (iplus 1) z base) loop)
-    (eQ' : refl = ap (fun w => F_k (iplus 1) base (dgZ k w)) loop)
-    (eP : refl = ap (fun z => F_k k z base) loop) (eQ : refl = ap (F_k k base) loop)
-    : loops_reading (fun z w => F_k (iplus 1) z (dgZ k w)) loop loop eP' eQ'
-      = loops_reading (F_k k) loop loop eP eQ
-    := loops_reading_indep (fun z w => F_k (iplus 1) z (dgZ k w)) loop loop
-         eP' (eP_k _) eQ' eQ'
-       @ loops_reading_dgZ2 _ (eP_k _) (eQ_k _) k eQ'
-       @ ap (fun g => loopexp g (toInt k)) reading_m_1
-       @ (reading_m_k_any k eP eQ)^.
-
-  (** *** The direct equivalence [M ≃ Σ_{h : S¹ × S¹ → S¹} (id = h(base,-))]
-
-      [ΩB²ℤ] is the component of [refl] in [S¹ = S¹], which by univalence
-      is the component of [id] in [S¹ → S¹]: the map [j] below is an
-      embedding with that image.  Since [S¹] is connected, postcomposing
-      with [j] is an equivalence [(S¹ →* ΩB²ℤ) ≃ (S¹ →* (S¹ → S¹, id))];
-      we show this via [evp], which turns postcomposition into [ap_j]. *)
-  Definition jmap (r : pt B2Z = pt B2Z) : S1 -> S1 := transport idmap (ap pr1 r).
-
-  Definition IdS1 : Ustar := ((S1 -> S1); (fun x => x)).
-
-  (** Postcomposition with [j] (pointed by [ap_j]). *)
-  Definition post (g : S1star →* loops B2Z) : S1star →* IdS1
-    := ((fun z => jmap (fst g z)); ap jmap (snd g)).
-
-  Local Definition ap4 {A1 A2 A3 A4 A5 : Type} (h1 : A1 -> A2) (h2 : A2 -> A3)
-    (h3 : A3 -> A4) (h4 : A4 -> A5) {a a' : A1} (x : a = a')
-    : ap (fun r => h4 (h3 (h2 (h1 r)))) x = ap h4 (ap h3 (ap h2 (ap h1 x))).
-  Proof. destruct x. exact refl. Defined.
-
-  (** [ap_j] on 2-loops is [ua0_step ∘ sigma_step]. *)
-  Definition ap_jmap_eq (x : refl (pt B2Z) = refl (pt B2Z))
-    : ap jmap x = fst ua0_step (fst sigma_step x).
-  Proof.
-    change (ap jmap x = ap (@equiv_fun S1 S1) (ap (equiv_path S1 S1)
-              ((equiv_path_sigma_hprop
-                (P := fun p : S1 = S1 => transport (fun X => Tr 0 (S1 = X)) p (tr refl) = tr refl)
-                (refl; refl) (refl; refl))^-1
-                 (ap (equiv_path_sigma _ (pt B2Z) (pt B2Z))^-1 x)))).
-    refine (ap4 (equiv_path_sigma _ (pt B2Z) (pt B2Z))^-1 pr1 (equiv_path S1 S1)
-              (@equiv_fun S1 S1) x @ _).
-    apply (ap (ap (@equiv_fun S1 S1))). apply (ap (ap (equiv_path S1 S1))).
-    exact (inv_path_sigma_hprop_pr1 _ _ _)^.
-  Defined.
-
-  Definition ap_jmap_isEquiv
-    : isEquiv (fun x : refl (pt B2Z) = refl (pt B2Z) => ap jmap x).
-  Proof.
-    refine (isEquiv_homotopic (fst (Eqv_comp sigma_step ua0_step)) _ _
-              (snd (Eqv_comp sigma_step ua0_step))).
-    intro x. exact (ap_jmap_eq x)^.
-  Defined.
-
-  Local Definition ap_conj {X Y : Type} (f : X -> Y) {a x : X} (u : a = x) (l : x = x)
-    : (ap f u)⁻¹ ⋅ (ap f l ⋅ ap f u) = ap f (u⁻¹ ⋅ (l ⋅ u)).
-  Proof. destruct u. exact (ap (ap f) (trans_1p l)⁻¹ ⋅ trans_1p (ap f l)). Defined.
-
-  Definition evp_post (g : S1star →* loops B2Z)
-    : evp _ (post g) = ap jmap (evp _ g).
-  Proof.
-    destruct g as [h e].
-    refine (_ ⋅ ap (fun l => (ap jmap e)⁻¹ ⋅ (l ⋅ ap jmap e))
-                   (ap_compose h jmap loop)).
-    exact (ap_conj jmap e (ap h loop)).
-  Defined.
-
-  Definition post_isEquiv : isEquiv post.
-  Proof.
-    pose (ev1 := IsEquiv_of_isEquiv (evp_isEquiv (pt IdS1))).
-    pose (ev0 := IsEquiv_of_isEquiv (evp_isEquiv (refl (pt B2Z)))).
-    pose (aj := IsEquiv_of_isEquiv ap_jmap_isEquiv).
-    assert (c : IsEquiv (fun g => evp (pt IdS1) (post g))).
-    { refine (isequiv_homotopic (fun g => ap jmap (evp _ g)) _).
-      intro g. exact (evp_post g)^. }
-    exact (isEquiv_of_IsEquiv _ (H := @cancelL_isequiv _ _ _ (evp (pt IdS1)) post ev1 c)).
-  Defined.
-
-  Definition post_eqv : (S1star →* loops B2Z) ≃ (S1star →* IdS1) := (post; post_isEquiv).
-
-  (** Uncurrying. *)
-  Definition uncurry_eqv
-    : (S1star →* IdS1) ≃ {h : S1 * S1 -> S1 & (fun x => x) = (fun w => h (base, w))}.
-  Proof.
-    apply Eqv_of_Equiv.
-    exact (equiv_functor_sigma' (equiv_uncurry S1 S1 S1) (fun g => equiv_idmap _)).
-  Defined.
-
-  Definition M_eqv_mult
-    : M ≃ {h : S1 * S1 -> S1 & (fun x => x) = (fun w => h (base, w))}
-    := Eqv_comp M_eqv_loops (Eqv_comp loops_cst_eqv (Eqv_comp post_eqv uncurry_eqv)).
-
-  (** The image of [m_k]: [h_k(z,-)] goes once around [id_S¹] along the
-      [k]-loop [x ↦ ex(x)(loop^k)] as [z] goes around [loop]; for [k = 1]
-      this is the multiplication of [S¹]. *)
-  Definition h_k (k : ℤ) : S1 -> S1 -> S1
-    := S1_rec (S1 -> S1) (fun x => x) (path_forall _ _ (kloop_pw k)).
-
-  Definition ap_jmap_kloop (k : ℤ) : ap jmap (kloop k) = path_forall _ _ (kloop_pw k).
-  Proof.
-    refine (ap_jmap_eq _ @ _).
-    refine (ap (fst ua0_step) (eqinv_r (snd sigma_step) _) @ _).
-    refine ((eta_path_forall _ _ _)^ @ _).
-    exact (ap (path_forall _ _) (eqinv_r (snd ua_step) (kloop_pw k))).
-  Defined.
-
-  Definition jmap_S1_rec (k : ℤ)
-    : (fun z => jmap (S1_rec _ refl (kloop k) z)) = h_k k.
-  Proof.
-    refine (S1_fun_path (f := fun z => jmap (S1_rec _ refl (kloop k) z)) (g := h_k k) refl _).
-    refine ((ap_compose _ jmap loop) @ ap (ap jmap) (S1_rec_loop _ refl (kloop k)) @ _).
-    refine (ap_jmap_kloop k @ _).
-    exact ((S1_rec_loop _ _ _)^ @ (trans_1p _)^).
-  Defined.
-
-  Definition M_eqv_mult_m (k : ℤ)
-    : fst (fst M_eqv_mult (m_k k)) = uncurry (h_k k).
-  Proof.
-    change (fst (fst uncurry_eqv (post (fst loops_cst_eqv
-              (evp _ (evp_inv _ (eqinv (snd loops_cst_eqv) (dg'_k k))))))) = uncurry (h_k k)).
-    refine (ap (fun l => fst (fst uncurry_eqv (post (fst loops_cst_eqv l))))
-              (evp_evp_inv _ _) @ _).
-    refine (ap (fun d => fst (fst uncurry_eqv (post d))) (eqinv_r (snd loops_cst_eqv) _) @ _).
-    exact (ap uncurry (jmap_S1_rec k)).
-  Defined.
-
-
-  (** [TBD1] in the Σ-type: [h_k(w,u) = h_1(w^k,u)], with [w^k :≡ dg_k(w)]
-      ([dgZ]).  Both have [h(base,-) ≡ id], so both are elements
-      [(h, refl)] of [Σ_{h : S¹ × S¹ → S¹} (id = h(base,-))], and they are
-      identified there ([h_k_sigma]).  On [loop]: [ap_{h_1 ∘ dg_k}(loop)
-      = (ap_{h_1}(loop))^k] ([ap_loopexp]), which is [funext] of the
-      [k]-loop by [ap_jmap_kloop] and [kloop k = γ^k] ([kloop_pow]). *)
-  Definition h_dg (k : ℤ) : S1 -> S1 -> S1 := fun w u => h_k (iplus 1) (dgZ k w) u.
-
-  Definition h_k_loop (k : ℤ)
-    : path_forall _ _ (kloop_pw k) = ap (h_dg k) loop.
-  Proof.
-    refine ((ap_jmap_kloop k)^ @ ap (ap jmap) (kloop_pow k) @ ap_loopexp jmap gamma (toInt k) @ _).
-    refine (ap (fun r => loopexp r (toInt k)) (ap_jmap_kloop (iplus 1)) @ _).
-    refine (ap (fun r => loopexp r (toInt k)) (S1_rec_loop _ _ _)^ @ _).
-    refine ((ap_loopexp (h_k (iplus 1)) loop (toInt k))^ @ _).
-    refine (ap (ap (h_k (iplus 1))) (S1_rec_loop S1 base (loopZ k))^ @ _).
-    exact (ap_compose (dgZ k) (h_k (iplus 1)) loop)^.
-  Defined.
-
-  Definition h_k_dg (k : ℤ) : h_k k = h_dg k
-    := S1_fun_path (f := h_k k) (g := h_dg k) refl
-         (S1_rec_loop _ _ _ @ h_k_loop k @ (trans_1p _)^).
-
-  (** An identification made by [S1_fun_path] with [p] at [base] is [p]
-      at [base]. *)
-  Definition S1_fun_path_base {A : Type} {f g : S1 -> A} (p : f base = g base)
-    (q : ap f loop = p⁻¹ ⋅ (ap g loop ⋅ p))
-    : ap (fun F => F base) (S1_fun_path p q) = p.
-  Proof.
-    refine ((apD10_ap_ev _ base)^ @ _).
-    exact (ptw (eqinv_r (funext f g) _) base).
-  Defined.
-
-  Definition h_k_dg_base (k : ℤ) : ap (fun f => f base) (h_k_dg k) = refl
-    := S1_fun_path_base _ _.
-
-  (** Identifications in [Σ_{h : S¹ × S¹ → S¹} (id = h(base,-))] from
-      identifications of the curried maps. *)
-  Definition sigma_uncurry_path {f g : S1 -> S1 -> S1} (e : f = g)
-    (r : (fun x => x) = f base) (r' : (fun x => x) = g base)
-    (q : r' = r @ ap (fun F => F base) e)
-    : ((uncurry f; r) : {h : S1 * S1 -> S1 & (fun x => x) = (fun w => h (base, w))})
-      = (uncurry g; r').
-  Proof. destruct e. exact (ap (fun s => (uncurry f; s)) (q @ concat_p1 r)^). Defined.
-
-  Definition h_k_sigma (k : ℤ)
-    : ((uncurry (h_k k); refl) : {h : S1 * S1 -> S1 & (fun x => x) = (fun w => h (base, w))})
-      = (uncurry (h_dg k); refl)
-    := sigma_uncurry_path (h_k_dg k) refl refl (concat_1p _ @ h_k_dg_base k)^.
-
-  (** [M_eqv_mult] sends [m_k] to [(h_k, refl)], with both components. *)
-  Definition jmap_S1_rec_base (k : ℤ) : ap (fun f => f base) (jmap_S1_rec k) = refl
-    := S1_fun_path_base _ _.
-
-  Definition M_eqv_mult_m_sigma (k : ℤ)
-    : fst M_eqv_mult (m_k k) = (uncurry (h_k k); refl).
-  Proof.
-    change (fst uncurry_eqv (post (fst loops_cst_eqv
-              (evp _ (evp_inv _ (eqinv (snd loops_cst_eqv) (dg'_k k))))))
-            = (uncurry (h_k k); refl)).
-    refine (ap (fun l => fst uncurry_eqv (post (fst loops_cst_eqv l)))
-              (evp_evp_inv _ _) @ _).
-    refine (ap (fun d => fst uncurry_eqv (post d)) (eqinv_r (snd loops_cst_eqv) _) @ _).
-    exact (sigma_uncurry_path (jmap_S1_rec k) refl refl (concat_1p _ @ jmap_S1_rec_base k)^).
-  Defined.
-
 
   (** *** [TBD2] in [M]: [swap(m_k) = m_{-k}]
 
@@ -2266,12 +1449,13 @@ Section MEqvZ.
     exact (ap (fst omega2_B2Z_eqv) (kloop_neg k)^ @ omega2_kloop (zneg k)).
   Defined.
 
-  (** [TBD2]: [swap(m_k) = m_{-k}] in [M], since [M_eqv_Z] is an
-      equivalence. *)
+  (** [M_eqv_Z] is injective. *)
+  Definition M_inj {m m' : M} (e : fst M_eqv_Z m = fst M_eqv_Z m') : m = m'
+    := (eqinv_l (snd M_eqv_Z) m)^ @ ap (eqinv (snd M_eqv_Z)) e @ eqinv_l (snd M_eqv_Z) m'.
+
+  (** [TBD2]: [swap(m_k) = m_{-k}] in [M]. *)
   Definition swap_m_k (k : ℤ) : swapM (m_k k) = m_k (zneg k)
-    := (eqinv_l (snd M_eqv_Z) _)^
-       @ ap (eqinv (snd M_eqv_Z)) (M_eqv_Z_swap k @ (M_eqv_Z_m (zneg k))^)
-       @ eqinv_l (snd M_eqv_Z) _.
+    := M_inj (M_eqv_Z_swap k @ (M_eqv_Z_m (zneg k))^).
 
 End MEqvZ.
 
@@ -2376,6 +1560,173 @@ Section GrpHomOK.
   Defined.
 
 End GrpHomOK.
+
+(** *** [TBD1] in [M] (Avenue 1): [m_j ∘ dg_k = m_{jk} = dg_k^* ∘ m_j]
+
+    [M] is the type of concrete homomorphisms from [ℤ] to [grpHom(ℤ,ℤ)]
+    (with classifying type [S¹ →* B²ℤ]); multiplying an argument by [k]
+    is composition with the homomorphism [dg_k] ([dgZ_ptd]) in the first
+    argument, and with [dg_k^* :≡ (f ↦ f ∘ dg_k)] ([pre_dg]) in the
+    second.  Both identifications are computed under [M_eqv_Z]:
+    - [M_eqv_Z] is [Ω²B²ℤ ≃ ℤ] after [Θ ∘ evp] ([Theta]), and [Θ] is
+      [grpHom_fun] at [loop] ([Theta_grpHom]: the two pointed maps
+      [S¹ →* ΩB²ℤ] have the same function, and the pointing only
+      conjugates, which does nothing on 2-loops by Eckmann-Hilton,
+      [evp_indep]); hence [Θ] is a homomorphism ([Theta_mult], from
+      [grpHom_fun_mult]) and preserves powers ([Theta_pow]).
+    - Precomposition with [dg_k] takes [evp] to its [k]-th power
+      ([evp_pcomp_dg]); this gives the first variable
+      ([M_eqv_Z_first], [m_k_first]).
+    - [ptw_*] commutes with precomposition ([ptw_pre]), so [Θ] of
+      [ap_{dg_k^*}(ℓ)] is the [k]-th power of [Θ(ℓ)] ([Theta_pre]); this
+      gives the second variable ([M_eqv_Z_second], [m_k_second]).
+    - [kloop(j)^k = kloop(jk)] ([kloop_mul], from [kloop_pow]). *)
+Section MBilinear.
+
+  Context `{Univalence}.
+
+  Local Notation c := (pt (pmap_ptd S1star B2Z)).
+  Local Notation Om := (fst omega2_B2Z_eqv).
+
+  (** [Θ :≡ evp ∘ ptw_*], so that [M_eqv_Z(m) ≡ Ω²B²ℤ≃ℤ (Θ(evp(m)))]. *)
+  Definition Theta (l : c = c) : refl (pt B2Z) = refl (pt B2Z)
+    := evp _ (fst loops_cst_eqv l).
+
+  Local Definition evp_indep {A : Type} {a : A} {h h' : S1 -> a = a} (Hh : h = h')
+    (e : refl = h base) (e' : refl = h' base)
+    : e⁻¹ ⋅ (ap h loop ⋅ e) = e'⁻¹ ⋅ (ap h' loop ⋅ e').
+  Proof.
+    destruct Hh. revert e e'. generalize (ap h loop). generalize (h base).
+    intros y α e e'. destruct e.
+    refine (trans_is_concat _ _ @ ap (fun u => u @ _) (trans_is_concat _ _) @ _).
+    refine (_ @ (trans_is_concat _ _ @ ap (fun u => u @ _) (trans_is_concat _ _))^).
+    refine (concat_p1 _ @ concat_1p _ @ _).
+    exact ((concat_pp_V α e')^ @ ap (fun u => u @ e'^) (eckmann_hilton α e')).
+  Defined.
+
+  Local Definition fst_ptw_star_ind {X' Y' : Ustar} {f g : X' →* Y'} (e : f = g)
+    : fst (ptw_star_ind e) = apD10 (ap (fun u : X' →* Y' => fst u) e).
+  Proof. destruct e. exact refl. Defined.
+
+  Definition Theta_grpHom (l : c = c) : Theta l = grpHom_fun S1star B2Z l loop.
+  Proof.
+    unfold Theta, grpHom_fun, loops_fun, evp.
+    apply evp_indep. exact (fst_ptw_star_ind l)^.
+  Defined.
+
+  Definition Theta_mult (p q : c = c) : Theta (q ⋅ p) = Theta q ⋅ Theta p
+    := Theta_grpHom _ @ grpHom_fun_mult S1star B2Z p q loop
+       @ ap011 (fun x y => y ⋅ x) (Theta_grpHom p)^ (Theta_grpHom q)^.
+
+  (** A map of loop types preserving composition preserves powers. *)
+  Local Definition hom_loopexp {A B : Type} {a : A} {b : B} (f : a = a -> b = b)
+    (fm : forall p q, f (q ⋅ p) = f q ⋅ f p) (l : a = a) (n : Int)
+    : f (loopexp l n) = loopexp (f l) n.
+  Proof.
+    pose (f1 := cancelL (f refl) 1 (f refl)
+                  (concat_p1 _ @ fm refl refl @ trans_is_concat _ _)).
+    pose (fs := fun x => ap f (trans_is_concat _ _)^ @ fm (loopexp l x) l
+                         @ trans_is_concat _ _
+               : f (loopexp l x @ l) = f (loopexp l x) @ f l).
+    induction n as [|z IH|z IH] using Int_ind.
+    - exact f1^.
+    - exact (ap f (loopexp_succ_r l z) @ fs z @ ap (fun u => u @ f l) IH
+             @ (loopexp_succ_r _ z)^).
+    - revert IH. generalize (- z)%int. intros w IH.
+      apply (cancelR _ _ (f l)).
+      refine ((fs (int_pred w))^ @ _).
+      refine (ap f ((loopexp_succ_r l (int_pred w))^ @ ap (loopexp l) (int_pred_succ w))
+              @ IH @ _).
+      exact ((ap (loopexp (f l)) (int_pred_succ w))^ @ loopexp_succ_r _ _).
+  Defined.
+
+  Definition Theta_pow (l : c = c) (n : Int) : Theta (loopexp l n) = loopexp (Theta l) n
+    := hom_loopexp Theta Theta_mult l n.
+
+  Definition Theta_m (j : ℤ) : Theta (evp _ (m_k j)) = kloop j.
+  Proof.
+    unfold Theta.
+    refine (ap (fun l => evp _ (fst loops_cst_eqv l)) (evp_evp_inv _ _) @ _).
+    refine (ap (evp _) (eqinv_r (snd loops_cst_eqv) _) @ _).
+    exact (evp_evp_inv _ _).
+  Defined.
+
+  Definition kloop_mul (j k : ℤ) : loopexp (kloop j) (toInt k) = kloop (zmul j k)
+    := ap (fun u => loopexp u (toInt k)) (kloop_pow j) @ loopexp_mul gamma _ _
+       @ ap (loopexp gamma) (toInt_zmul j k)^ @ (kloop_pow (zmul j k))^.
+
+  Local Definition conj_loopexp {A : Type} {a y : A} (e : a = y) (α : y = y) (n : Int)
+    : e⁻¹ ⋅ (loopexp α n ⋅ e) = loopexp (e⁻¹ ⋅ (α ⋅ e)) n.
+  Proof. destruct e. exact (trans_1p _ @ ap (fun u => loopexp u n) (trans_1p α)^). Defined.
+
+  (** Precomposing with [dg_k] takes [evp] to its [k]-th power. *)
+  Definition evp_pcomp_dg {A : Type} {a : A} (g : S1star →* (A; a)) (k : ℤ)
+    : evp a (pcomp g (dgZ_ptd k)) = loopexp (evp a g) (toInt k).
+  Proof.
+    unfold evp.
+    refine (ap (fun r => (snd g)⁻¹ ⋅ (r ⋅ snd g))
+              (ap_compose (dgZ k) (fst g) loop @ ap (ap (fst g)) (dgZ_loop k)
+               @ ap_loopexp (fst g) loop (toInt k)) @ _).
+    exact (conj_loopexp (snd g) _ _).
+  Defined.
+
+  (** First variable: [m_j ∘ dg_k = m_{jk}]. *)
+  Definition M_eqv_Z_first (j k : ℤ) : fst M_eqv_Z (pcomp (m_k j) (dgZ_ptd k)) = zmul j k.
+  Proof.
+    change (Om (Theta (evp _ (pcomp (m_k j) (dgZ_ptd k)))) = zmul j k).
+    refine (ap (fun l => Om (Theta l)) (evp_pcomp_dg (m_k j) k) @ _).
+    refine (ap Om (Theta_pow _ _) @ _).
+    refine (ap (fun x => Om (loopexp x _)) (Theta_m j) @ _).
+    exact (ap Om (kloop_mul j k) @ omega2_kloop _).
+  Defined.
+
+  Definition m_k_first (j k : ℤ) : pcomp (m_k j) (dgZ_ptd k) = m_k (zmul j k)
+    := M_inj (M_eqv_Z_first j k @ (M_eqv_Z_m _)^).
+
+  (** Precomposition [dg_k^* : (S¹ →* B²ℤ) →* (S¹ →* B²ℤ)], pointed by
+      reflexivity. *)
+  Definition pre_dg (k : ℤ) : pmap_ptd S1star B2Z →* pmap_ptd S1star B2Z
+    := ((fun f => pcomp f (dgZ_ptd k)); refl).
+
+  Definition ptw_pre (k : ℤ) {f g : S1star →* B2Z} (l : f = g)
+    : ptw_star_ind (ap (fst (pre_dg k)) l)
+      = ((fun x => fst (ptw_star_ind l) (dgZ k x)); snd (ptw_star_ind l)).
+  Proof. destruct l. exact refl. Defined.
+
+  Definition Theta_pre (k : ℤ) (l : c = c)
+    : Theta (ap (fst (pre_dg k)) l) = loopexp (Theta l) (toInt k).
+  Proof.
+    refine (Theta_grpHom _ @ _).
+    unfold grpHom_fun. rewrite (ptw_pre k l).
+    change (evp _ (pcomp (hpt_loops S1star B2Z (ptw_star_ind l)) (dgZ_ptd k))
+            = loopexp (Theta l) (toInt k)).
+    refine (evp_pcomp_dg _ k @ _).
+    exact (ap (fun x => loopexp x _) (Theta_grpHom l)^).
+  Defined.
+
+  Local Definition evp_pre_m (j k : ℤ)
+    : evp _ (pcomp (pre_dg k) (m_k j)) = ap (fst (pre_dg k)) (evp _ (m_k j)).
+  Proof.
+    unfold evp.
+    exact (trans_1p _ @ ap_compose (fst (m_k j)) (fst (pre_dg k)) loop
+           @ ap (ap (fst (pre_dg k))) (trans_1p _)^).
+  Defined.
+
+  (** Second variable: [dg_k^* ∘ m_j = m_{jk}]. *)
+  Definition M_eqv_Z_second (j k : ℤ)
+    : fst M_eqv_Z (pcomp (pre_dg k) (m_k j)) = zmul j k.
+  Proof.
+    change (Om (Theta (evp _ (pcomp (pre_dg k) (m_k j)))) = zmul j k).
+    refine (ap (fun l => Om (Theta l)) (evp_pre_m j k) @ _).
+    refine (ap Om (Theta_pre k _) @ _).
+    refine (ap (fun x => Om (loopexp x _)) (Theta_m j) @ _).
+    exact (ap Om (kloop_mul j k) @ omega2_kloop _).
+  Defined.
+
+  Definition m_k_second (j k : ℤ) : pcomp (pre_dg k) (m_k j) = m_k (zmul j k)
+    := M_inj (M_eqv_Z_second j k @ (M_eqv_Z_m _)^).
+
+End MBilinear.
 
 (** *** Fields (the unlabeled definitions at the end of Section 13.1),
     for abstract commutative rings *)
