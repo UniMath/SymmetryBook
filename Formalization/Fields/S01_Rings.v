@@ -81,9 +81,16 @@
     [isHeytingField]; "nontrivial commutative ring" is
     [ar_isNontrivial × ar_isComm].
 
+    Lemma [lem:grpHomOK], its core for arbitrary pointed [X], [Y]
+    ([grpHom_fun_mult], Section GrpHomOK): [p ↦ Ω(ptw_*(p))] turns path
+    composition in [c = c] into pointwise composition in [ΩX → Ω²Y],
+    also after postcomposing with a pointed map [ΩY →* B]
+    ([grpHom_fun_post]).  The instance [X :≡ BH], [Y :≡ B²G] needs
+    [B²G] for abelian [G] ([thm:abelian-groups-weq-sc2types]), which is
+    not formalized.
+
     Not formalized: [rem:grpHomOK] (a TODO in the book), [def:O'] (its
-    typing is unclear), [def:AbHomgroup] and [lem:grpHomOK] (the proof
-    is W.i.p. in the book), and 13.1.3 Concrete rings ([def:ring] with
+    typing is unclear), [def:AbHomgroup] (see above), and 13.1.3 Concrete rings ([def:ring] with
     [ring:unit-laws], [ring:assoc-law] and [xca:Rconcring->URabstring]
     are [TBD] in the book).
 
@@ -2267,6 +2274,108 @@ Section MEqvZ.
        @ eqinv_l (snd M_eqv_Z) _.
 
 End MEqvZ.
+
+(** *** Lemma [lem:grpHomOK], the core
+
+    For pointed types [X], [Y], with [c] the constant pointed map, a
+    loop [p : c = c] gives, via [ptw_*] in the variant of
+    [rem:loops-at-ptd-cst], a pointed map [α_p : X →* ΩY], and hence
+    [Ω(α_p) : ΩX → Ω²Y] ([grpHom_fun]).  The core of the lemma is that
+    [p ↦ Ω(α_p)] turns path composition into pointwise composition:
+    [Ω(α_{qp})(ℓ) = Ω(α_q)(ℓ) · Ω(α_p)(ℓ)] ([grpHom_fun_mult]).  For
+    [X :≡ BH] and [Y :≡ B²G] the lemma follows by postcomposing with the
+    pointed equivalence [ΩB²G ≃* BG], since [Ω] of a pointed map
+    preserves composition ([loops_fun_comp]); see [grpHom_fun_post].
+
+    Proof: [ptw_*(qp)] is the pointwise composite of [ptw_*(q)] and
+    [ptw_*(p)] ([con_ptd_homotopy_compo]); [ap] of a pointwise composite
+    [x ↦ b(x)·a(x)] along [ℓ] is the horizontal composite of [ap_b(ℓ)]
+    and [ap_a(ℓ)] ([ap_ptw_mul], by induction on [ℓ] with a free
+    endpoint); and the pointing paths are removed by induction after
+    freeing [a(pt)] and [b(pt)] ([ind_pt], [grpHom_alg]). *)
+Section GrpHomOK.
+
+  Context `{Funext} (X Y : Ustar).
+
+  Local Notation x0 := (pt X).
+  Local Notation y0 := (pt Y).
+  Local Notation c := (pt (pmap_ptd X Y)).
+
+  (** The variant of [rem:loops-at-ptd-cst]: the pointing condition
+      [a ⋅ refl = refl] of [H(c,c)] turned into [refl = a]. *)
+  Definition e_of {a : y0 = y0} (u : a ⋅ refl = refl) : refl = a := trans_1p a ⋅ u⁻¹.
+
+  Definition hpt_loops (k : Hpt c c) : X →* loops Y := (fst k; e_of (snd k)).
+
+  Definition grpHom_fun (p : c = c) (l : x0 = x0) : refl y0 = refl y0
+    := loops_fun (hpt_loops (ptw_star_ind p)) l.
+
+  Local Definition ap_ptw_mul (a b : forall x : utype X, y0 = y0) {x1 : utype X} (l : x0 = x1)
+    : ap (fun x => b x ⋅ a x) l
+      = ap (fun t => t ⋅ a x1) (ap b l) ⋅ ap (fun s => b x0 ⋅ s) (ap a l).
+  Proof. destruct l. exact refl. Defined.
+
+  Local Definition ap_trans_refl_r {s t : y0 = y0} (ψ : s = t)
+    : ap (fun r => r ⋅ refl) ψ = (trans_1p t)⁻¹ ⋅ (ψ ⋅ trans_1p s).
+  Proof. destruct ψ. exact (trans_pV (trans_1p s))⁻¹. Defined.
+
+  Local Definition ap_refl_l {s t : y0 = y0} (φ : s = t) : ap (fun r => refl ⋅ r) φ = φ.
+  Proof. destruct φ. exact refl. Defined.
+
+  Local Definition cancel_r_pt {Z : Type} {a b d : Z} (k : b = a) (u : b = d) : (u ⋅ k⁻¹) ⋅ k = u.
+  Proof. destruct u. exact (trans_pV k). Defined.
+
+  (** Induction on a pointing condition [u : a ⋅ refl = refl] with [a]
+      free: it suffices to treat [a :≡ refl], [u :≡ refl]. *)
+  Local Definition ind_pt (P : forall a : y0 = y0, a ⋅ refl = refl -> Type)
+    (H0 : P refl refl) (a : y0 = y0) (u : a ⋅ refl = refl) : P a u.
+  Proof.
+    refine (transport (P a) (cancel_r_pt (trans_1p a) u) _).
+    generalize (u ⋅ (trans_1p a)⁻¹). clear u. intro r.
+    revert a r. refine (paths_ind_r _ _ _). exact H0.
+  Defined.
+
+  (** The path algebra, with [a(pt)], [b(pt)], [ap_a(ℓ)], [ap_b(ℓ)] and
+      the pointing conditions free. *)
+  Local Definition grpHom_alg (a0 : y0 = y0) (u : a0 ⋅ refl = refl)
+    (b0 : y0 = y0) (v : b0 ⋅ refl = refl) (φ : a0 = a0) (ψ : b0 = b0)
+    : (e_of (v ⋅ (ap (fun t => b0 ⋅ t) u ⋅ (trans_assoc refl a0 b0)⁻¹)))⁻¹
+        ⋅ ((ap (fun t => t ⋅ a0) ψ ⋅ ap (fun s => b0 ⋅ s) φ)
+           ⋅ e_of (v ⋅ (ap (fun t => b0 ⋅ t) u ⋅ (trans_assoc refl a0 b0)⁻¹)))
+      = ((e_of v)⁻¹ ⋅ (ψ ⋅ e_of v)) ⋅ ((e_of u)⁻¹ ⋅ (φ ⋅ e_of u)).
+  Proof.
+    revert a0 u φ. refine (ind_pt _ _).
+    revert b0 v ψ. refine (ind_pt _ _).
+    intros ψ φ.
+    exact (trans_1p _ @ ap011 trans (ap_refl_l φ) (ap_trans_refl_r ψ @ trans_1p ψ)
+           @ ap011 trans (trans_1p φ)^ (trans_1p ψ)^).
+  Defined.
+
+  (** [lem:grpHomOK], the core: [p ↦ Ω(α_p)] sends path composition to
+      pointwise composition. *)
+  Definition grpHom_fun_mult (p q : c = c) (l : x0 = x0)
+    : grpHom_fun (q ⋅ p) l = grpHom_fun q l ⋅ grpHom_fun p l.
+  Proof.
+    unfold grpHom_fun. rewrite (con_ptd_homotopy_compo p q).
+    destruct (ptw_star_ind p) as [a u], (ptw_star_ind q) as [b v].
+    change (forall x : utype X, y0 = y0) in a, b.
+    change (a x0 ⋅ refl = refl) in u. change (b x0 ⋅ refl = refl) in v.
+    unfold loops_fun, hpt_loops, ptw_comp. cbn [fst snd].
+    refine (ap (fun z => _ ⋅ (z ⋅ _)) (ap_ptw_mul a b l) @ _).
+    exact (grpHom_alg (a x0) u (b x0) v (ap a l) (ap b l)).
+  Defined.
+
+  (** Postcomposing with a pointed map [e : ΩY →* B] (for the lemma,
+      the pointed equivalence [ΩB²G ≃* BG]) keeps this property. *)
+  Definition grpHom_fun_post {B : Ustar} (e : loops Y →* B) (p q : c = c) (l : x0 = x0)
+    : loops_fun e (grpHom_fun (q ⋅ p) l)
+      = loops_fun e (grpHom_fun q l) ⋅ loops_fun e (grpHom_fun p l).
+  Proof.
+    refine (ap (loops_fun e) (grpHom_fun_mult p q l) @ _).
+    destruct e as [e0 ep]. exact (loops_fun_comp _ e0 _ ep _ _).
+  Defined.
+
+End GrpHomOK.
 
 (** *** Fields (the unlabeled definitions at the end of Section 13.1),
     for abstract commutative rings *)
