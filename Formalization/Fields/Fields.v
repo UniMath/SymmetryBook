@@ -12,8 +12,10 @@
     ([m_k_first], [m_k_second], via the core of [lem:grpHomOK]);
     [TBD2]: swapping the arguments of a function of two variables
     inverts the 2-loop of its square, so [swap(m_k) = m_{-k}]
-    ([swap_m_k], with [swap] on [M] defined directly, [swapM]); the
-    exclusion step of Avenue 3, [swap(m_1) ≠ m_1] ([swapM_m_1_ne]).  The
+    ([swap_m_k]); the
+    same via Avenue 3 ([swap_m_k_av3]: [swap] is natural and an
+    involution, so [swap(m_k) = m_{±k}], and the squares exclude
+    [swap(m_1) = m_1], [swapM_m_1_ne]).  The
     chapter is still in flux; the other results are not formalized
     yet.  It builds on Chapters 2 - 10
     ([FinGroups.FinGroups]).  Everything compiles with nothing
