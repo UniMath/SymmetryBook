@@ -167,8 +167,19 @@
       a loop at [pt] in [B²ℤ], which changes nothing since [B²ℤ] is simply
       connected ([B2Z_loop_merely_refl], [omega2_trp]); then
       [loops_reading_swap], [reading_m_k] and [kloop(-k) = (kloop k)⁻¹]
-      ([kloop_neg], from [loopexp_neg]).
-    - [swap_m_k]: since [M_eqv_Z] is an equivalence ([M_inj]). *)
+      ([kloop_neg], from [loopexp_neg]); the part after [reading_lc] is
+      [reading_swap_F_k].
+    - [swap_m_k]: since [M_eqv_Z] is an equivalence ([M_inj]).
+
+    [TBD2], Avenue 3, the exclusion step: [swap(m_1) ≠ m_1]
+    ([swapM_m_1_ne]), even for the underlying functions of two variables
+    ([swap2_F_1_ne]).  More generally, [swap2(F_k) = F_k] implies
+    [k = -k] ([swap2_F_k_fixed], [swapM_m_k_fixed]): the filler [kloop k]
+    of the square of [F_k] would be identified with its inverse, up to
+    transport ([reading_swap_F_k]); and [1 ≠ -1] ([one_ne_minus_one]).
+    The other steps of Avenue 3 (naturality and involution of [swap],
+    so [swap(m_k) = m_{±k}]) are not formalized: [swap_m_k] makes them
+    unnecessary. *)
 
 From HoTT Require Import
   Basics Types.Sigma Types.Prod Types.Equiv Types.Bool Types.Universe
@@ -1429,11 +1440,24 @@ Section MEqvZ.
     exact (ap inverse (Psi_kloop k))^.
   Defined.
 
+  (** The reading of [swap2(F_k)], transported along any loop at [pt],
+      is [-k]: the transport does not change it ([omega2_trp]), and the
+      reading of [swap2(F_k)] is the inverse of that of [F_k]
+      ([loops_reading_swap]), i.e. of [kloop k] ([reading_m_k]). *)
+  Definition reading_swap_F_k (k : ℤ) (δ : pt B2Z = pt B2Z)
+    : fst omega2_B2Z_eqv (transport (fun c => refl c = refl c) δ
+        (loops_reading (swap2 (F_k k)) loop loop (eQ_k k) (eP_k k))) = zneg k.
+  Proof.
+    refine (omega2_trp _ _ @ _).
+    refine (ap (fst omega2_B2Z_eqv) (loops_reading_swap (F_k k) loop loop (eP_k k) (eQ_k k)) @ _).
+    refine (ap (fun x => fst omega2_B2Z_eqv x^) (reading_m_k k) @ _).
+    exact (ap (fst omega2_B2Z_eqv) (kloop_neg k)^ @ omega2_kloop (zneg k)).
+  Defined.
+
   (** [M_eqv_Z(swap(m_k)) = -k]: [M_eqv_Z] reads off the w-outer
       reading ([reading_lc], after the identification
-      [swap(m_k) = evp⁻¹(evp(swap(m_k)))]); the w-outer reading of
-      [swap(m_k)] is that of [swap2(F_k)], which is the inverse of that of
-      [F_k] ([loops_reading_swap]), i.e. of [kloop k] ([reading_m_k]). *)
+      [swap(m_k) = evp⁻¹(evp(swap(m_k)))]), and the underlying function
+      of two variables of [swap(m_k)] is [swap2(F_k)]. *)
   Definition M_eqv_Z_swap (k : ℤ) : fst M_eqv_Z (swapM (m_k k)) = zneg k.
   Proof.
     pose (l' := evp _ (swapM (m_k k))).
@@ -1443,10 +1467,7 @@ Section MEqvZ.
     refine (ap (fst omega2_B2Z_eqv) (reading_lc B2Z l')^ @ _).
     refine (ap (fst omega2_B2Z_eqv)
               (loops_reading_trp ρ loop loop (eQ_k k) (eP_k k) (eP_of B2Z l') (eQ_of B2Z l')) @ _).
-    refine (omega2_trp _ _ @ _).
-    refine (ap (fst omega2_B2Z_eqv) (loops_reading_swap (F_k k) loop loop (eP_k k) (eQ_k k)) @ _).
-    refine (ap (fun x => fst omega2_B2Z_eqv x^) (reading_m_k k) @ _).
-    exact (ap (fst omega2_B2Z_eqv) (kloop_neg k)^ @ omega2_kloop (zneg k)).
+    exact (reading_swap_F_k k _).
   Defined.
 
   (** [M_eqv_Z] is injective. *)
@@ -1456,6 +1477,31 @@ Section MEqvZ.
   (** [TBD2]: [swap(m_k) = m_{-k}] in [M]. *)
   Definition swap_m_k (k : ℤ) : swapM (m_k k) = m_k (zneg k)
     := M_inj (M_eqv_Z_swap k @ (M_eqv_Z_m (zneg k))^).
+
+  (** *** [TBD2], Avenue 3: the exclusion of [swap(m_1) = m_1]
+
+      Only the squares are used, not [M ≃ ℤ] beyond reading off the
+      fillers: if the square of [F_k] were its own transpose, its filler
+      [kloop k] would be identified with its inverse, up to transport
+      along a loop at [pt]; so [k = -k].  This already holds for the
+      underlying functions of two variables, without the pointings. *)
+  Definition swap2_F_k_fixed (k : ℤ) (ρ : swap2 (F_k k) = F_k k) : k = zneg k
+    := (omega2_kloop k)^ @ ap (fst omega2_B2Z_eqv) (reading_m_k k)^
+       @ ap (fst omega2_B2Z_eqv) (loops_reading_trp ρ loop loop (eQ_k k) (eP_k k) (eP_k k) (eQ_k k))
+       @ reading_swap_F_k k _.
+
+  Definition swapM_m_k_fixed (k : ℤ) (e : swapM (m_k k) = m_k k) : k = zneg k
+    := swap2_F_k_fixed k (ap (fun X : M => fun z w => fst (fst X z) w) e).
+
+  Definition one_ne_minus_one : ¬ (iplus 1 = zneg (iplus 1))
+    := fun e => transport (fun x : Int => match x with posS _ => Unit | _ => Empty end)
+                  (ap toInt e) tt.
+
+  Definition swap2_F_1_ne : ¬ (swap2 (F_k (iplus 1)) = F_k (iplus 1))
+    := fun ρ => one_ne_minus_one (swap2_F_k_fixed _ ρ).
+
+  Definition swapM_m_1_ne : ¬ (swapM (m_k (iplus 1)) = m_k (iplus 1))
+    := fun e => one_ne_minus_one (swapM_m_k_fixed _ e).
 
 End MEqvZ.
 
