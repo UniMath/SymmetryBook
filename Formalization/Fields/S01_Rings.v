@@ -1837,11 +1837,13 @@ Section Avenue3.
        @ m_k_second swap_j k.
 
   (** Involution: [j² = 1]. *)
+  Definition m_k_inj {a b : ℤ} (r : m_k a = m_k b) : a = b
+    := (M_eqv_Z_m a)^ @ ap (fst M_eqv_Z) r @ M_eqv_Z_m b.
+
+  Definition swapM_swapM (m : M) : swapM (swapM m) = m := swap_swap B2Z S1star S1star m.
+
   Definition swap_j_sq : iplus 1 = zmul swap_j swap_j
-    := (M_eqv_Z_m (iplus 1))^
-       @ ap (fst M_eqv_Z) ((swap_swap B2Z S1star S1star (m_k (iplus 1)))^
-                           @ ap swapM swap_m_1 @ swap_lin swap_j)
-       @ M_eqv_Z_m _.
+    := m_k_inj ((swapM_swapM (m_k (iplus 1)))^ @ ap swapM swap_m_1 @ swap_lin swap_j).
 
   Definition swap_j_pm : (swap_j = iplus 1) + (swap_j = zneg (iplus 1))
     := match int_mul_eq_one (toInt swap_j) (toInt swap_j)
