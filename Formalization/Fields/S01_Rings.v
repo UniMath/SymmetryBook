@@ -802,15 +802,14 @@ Section SwapPtdDoms.
         ptw_star_inv (f := pt (pmap_ptd Y Z)) (g := ((fst d (pt X); fst (snd d) (pt X)) : Y →* Z))
           (fst (snd (snd d)); trans_1p _ @ snd (snd (snd d)))).
 
-  Definition sd_retr {X Y : Ustar} (f : X →* pmap_ptd Y Z) : sd_bw (sd_fw f) = f.
-  Proof.
-    destruct f as [g gp]. unfold sd_fw, sd_bw.
-    apply (ap (fun q => ((g; q) : X →* pmap_ptd Y Z))).
-    refine (_ @ ptw_star_inv_ind gp).
-    apply (ap ptw_star_inv).
-    refine (ap (fun c => (fst (ptw_star_ind gp); c)) _).
-    exact (concat_p_Vp _ _).
-  Defined.
+  Local Definition hpt_cancel {Y : Ustar} {g : Y →* Z} (v : Hpt (pt (pmap_ptd Y Z)) g)
+    : ((fst v; trans_1p (fst v (pt Y)) @ ((trans_1p (fst v (pt Y)))^ @ snd v))
+       : Hpt (pt (pmap_ptd Y Z)) g) = v
+    := ap (fun c => (fst v; c) : Hpt (pt (pmap_ptd Y Z)) g) (concat_p_Vp _ _).
+
+  Definition sd_retr {X Y : Ustar} (f : X →* pmap_ptd Y Z) : sd_bw (sd_fw f) = f
+    := ap (fun q => ((fst f; q) : X →* pmap_ptd Y Z))
+          (ap ptw_star_inv (hpt_cancel (ptw_star_ind (snd f))) @ ptw_star_inv_ind (snd f)).
 
   Definition sd_sec {X Y : Ustar} (d : SwapData X Y) : sd_fw (sd_bw d) = d.
   Proof.
