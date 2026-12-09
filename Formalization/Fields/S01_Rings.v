@@ -142,8 +142,8 @@
 
     [TBD2] (Avenue 3): [swap(m_k) = m_{-k}] ([swap_m_k], Section
     Avenue3).  With [swap(m_1) = m_j] ([swap_j], [swap_m_1]): [swap] is
-    natural ([swapM_nat], via [pre_eqinv]: [ptw_*] commutes with
-    precomposition), so by [TBD1] [swap(m_k) = m_{jk}] ([swap_lin]);
+    natural ([swapM_nat], via [sd_bw_pre] and [pre_eqinv]: [ptw_*]
+    commutes with precomposition), so by [TBD1] [swap(m_k) = m_{jk}] ([swap_lin]);
     [swap] is an involution ([swap_swap] of [con:swap-ptd-doms]), so
     [j² = 1] ([swap_j_sq]) and [j = ±1] ([swap_j_pm]); the squares
     exclude [j = 1] ([swap_j_neg]).  [M_eqv_Z] is computed only on the
@@ -1796,19 +1796,27 @@ Section Avenue3.
     := (ptw_star_inv_ind _)^ @ ap ptw_star_inv (pre_hpt k _ v (ptw_star_ind_inv v)).
 
   (** Naturality of [swap]: [swap(m ∘ dg_k) = dg_k^* ∘ swap(m)].  The
-      underlying maps agree by definition; so do the pointings, up to
-      [pre_eqinv]. *)
-  Definition swapM_nat (m : M) (k : ℤ)
-    : swapM (pcomp m (dgZ_ptd k)) = pcomp (pre_dg k) (swapM m).
+      swap data of [m ∘ dg_k] are those of [m] with the second argument
+      precomposed ([pre_sd]), by definition; for [sd_bw] on such data the
+      underlying maps agree by definition, and so do the pointings, up to
+      [pre_eqinv] ([sd_bw_pre], on abstract swap data). *)
+  Definition pre_sd (k : ℤ) (d : SwapData B2Z S1star S1star) : SwapData B2Z S1star S1star
+    := ((fun y x => fst d y (dgZ k x));
+        (fst (snd d); ((fun x => fst (snd (snd d)) (dgZ k x)); snd (snd (snd d))))).
+
+  Definition sd_bw_pre (k : ℤ) (d : SwapData B2Z S1star S1star)
+    : sd_bw B2Z (pre_sd k d) = pcomp (pre_dg k) (sd_bw B2Z d).
   Proof.
-    pose (d := sd_sigma B2Z (sd_fw B2Z m)).
-    pose (v := (fst (snd (snd d)); trans_1p (fst (snd (snd d)) base) @ snd (snd (snd d)))
-               : Hpt (pt (pmap_ptd S1star B2Z)) ((fst d base; fst (snd d) base) : S1star →* B2Z)).
-    refine (ap (fun q => ((fst (swapM (pcomp m (dgZ_ptd k))); q) : M)) _).
-    refine (_ @ (trans_1p (ap (fst (pre_dg k)) (snd (swapM m))))^).
-    exact (pre_eqinv k (f := pt (pmap_ptd S1star B2Z))
-             (g := (fst d base; fst (snd d) base)) v)^.
+    destruct d as [F [e2 [e1 c]]].
+    exact (ap (fun q => (((fun y => ((fun x => F y (dgZ k x)); e2 y) : S1star →* B2Z)); q) : M)
+             ((pre_eqinv k (f := pt (pmap_ptd S1star B2Z)) (g := (F base; e2 base))
+                 (e1; trans_1p (e1 base) @ c))^
+              @ (trans_1p _)^)).
   Defined.
+
+  Definition swapM_nat (m : M) (k : ℤ)
+    : swapM (pcomp m (dgZ_ptd k)) = pcomp (pre_dg k) (swapM m)
+    := sd_bw_pre k (sd_sigma B2Z (sd_fw B2Z m)).
 
   Definition zmul_1_l (k : ℤ) : zmul (iplus 1) k = k
     := toInt_inj (toInt_zmul (iplus 1) k @ int_mul_1_l (toInt k)).
