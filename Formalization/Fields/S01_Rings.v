@@ -36,7 +36,7 @@
     - [Hpt f g] is the type [H(f,g)] of [con:identity-ptd-maps]; we use
       [ptw_*] in the form of [xca:identity-ptd-maps] ([ptw_star_ind],
       which computes on [refl]) and show it is an equivalence
-      ([ptw_ind_eqv]: [Σ_g H(f,g)] is contractible by [ptw_star]);
+      ([ptw_ind_eqv], with an explicit inverse [ptw_star_inv]);
       [pmap_path] identifies pointed maps by a pointed homotopy.
     - Definition [def:ptd-homotopy-compo] ([ptw_comp]) and construction
       [con:ptd-homotopy-compo] ([con_ptd_homotopy_compo]).
@@ -439,17 +439,56 @@ Section PtdHomotopies.
     := {h : forall x, fst f x = fst g x & h (pt X) ⋅ snd f = snd g}.
 
   (** [ptw_*], as in exercise [xca:identity-ptd-maps], by induction
-      ([ptw_star_ind]).  It is an equivalence: on total spaces it is a
-      map between contractible types, [Σ_g H(f,g)] being contractible
-      since [ptw_star] (the book's chain of equivalences) is a fiberwise
-      equivalence.  We use this version since it computes on [refl]. *)
-  Definition Hpt_tot_isContr (f : X →* Y) : isContr {g : X →* Y & Hpt f g}
-    := isContr_Eqv (tot (fun g => fst (ptw_star f g)); tot_isEquiv _ (fun g => snd (ptw_star f g)))
-         (singleton_contr f).
+      ([ptw_star_ind]), computes on [refl].  It is an equivalence, with
+      the explicit inverse [ptw_star_inv] (function extensionality, then
+      induction on the identification of the functions and on the
+      coherence); both round trips are by induction.  With the explicit
+      inverse, [eqinv] of this equivalence reduces in a few steps. *)
+  Local Definition ptw_inv_aux {f0 g0 : utype X -> utype Y} {fp : pt Y = f0 (pt X)}
+    {gp : pt Y = g0 (pt X)} (p : f0 = g0) (c : apD10 p (pt X) ⋅ fp = gp)
+    : ((f0; fp) : X →* Y) = (g0; gp).
+  Proof. destruct p. destruct c. exact refl. Defined.
+
+  Local Definition ptw_coh_fun (f g : X →* Y) (H : forall x, fst f x = fst g x)
+    : pt Y = fst g (pt X)
+    := H (pt X) ⋅ snd f.
+
+  Definition ptw_star_inv {f g : X →* Y} (v : Hpt f g) : f = g
+    := ptw_inv_aux (fp := snd f) (gp := snd g) (path_forall _ _ (fst v))
+         (ap (ptw_coh_fun f g) (eisretr apD10 (fst v)) @ snd v).
+
+  Local Definition ptw_inv_aux_shift {f0 g0 : utype X -> utype Y} {fp : pt Y = f0 (pt X)}
+    {gp : pt Y = g0 (pt X)} {p p' : f0 = g0} (s : p' = p) (c : apD10 p (pt X) ⋅ fp = gp)
+    : ptw_inv_aux (fp := fp) p' (ap (fun H : forall x, f0 x = g0 x => H (pt X) ⋅ fp) (ap apD10 s) @ c)
+      = ptw_inv_aux p c.
+  Proof. destruct s. exact (ap (ptw_inv_aux _) (concat_1p c)). Defined.
+
+  Definition ptw_star_inv_ind {f g : X →* Y} (e : f = g) : ptw_star_inv (ptw_star_ind e) = e.
+  Proof.
+    destruct e. destruct f as [f0 fp].
+    unfold ptw_star_inv, ptw_star_ind. cbn [fst snd].
+    refine (_ @ ptw_inv_aux_shift (fp := fp) (eissect apD10 (refl f0)) refl @ _).
+    - apply (ap (fun r => ptw_inv_aux (fp := fp) (path_forall f0 f0 (fun x => refl)) (r @ refl))).
+      exact (ap (ap (fun H : forall x, f0 x = f0 x => H (pt X) ⋅ fp)) (eisadj apD10 (refl f0))).
+    - exact refl.
+  Defined.
+
+  Local Definition ptw_ind_aux {f0 g0 : utype X -> utype Y} {fp : pt Y = f0 (pt X)}
+    {gp : pt Y = g0 (pt X)} (p : f0 = g0) (c : apD10 p (pt X) ⋅ fp = gp)
+    : ptw_star_ind (ptw_inv_aux p c) = ((apD10 p; c) : Hpt (f0; fp) (g0; gp)).
+  Proof. destruct p. destruct c. exact refl. Defined.
+
+  Local Definition hpt_shift {f g : X →* Y} {h h' : forall x, fst f x = fst g x}
+    (s : h' = h) (c : h (pt X) ⋅ snd f = snd g)
+    : ((h'; ap (ptw_coh_fun f g) s @ c) : Hpt f g) = (h; c).
+  Proof. destruct s. exact (ap (fun c' => (h'; c') : Hpt f g) (concat_1p c)). Defined.
+
+  Definition ptw_star_ind_inv {f g : X →* Y} (v : Hpt f g) : ptw_star_ind (ptw_star_inv v) = v
+    := ptw_ind_aux (fp := snd f) (gp := snd g) _ _
+       @ hpt_shift (eisretr apD10 (fst v)) (snd v).
 
   Definition ptw_star_ind_isEquiv (f g : X →* Y) : isEquiv (@ptw_star_ind X Y f g)
-    := isEquiv_from_tot (fun g => @ptw_star_ind X Y f g)
-         (contr_map_isEquiv (singleton_contr f) (Hpt_tot_isContr f) _) g.
+    := iso_to_isEquiv ptw_star_ind ptw_star_inv ptw_star_inv_ind ptw_star_ind_inv.
 
   Definition ptw_ind_eqv (f g : X →* Y) : (f = g) ≃ Hpt f g
     := (ptw_star_ind; ptw_star_ind_isEquiv f g).
@@ -1787,26 +1826,16 @@ Section Avenue3.
       = (((fun x => fst v (dgZ k x)); snd v) : Hpt (pcomp f (dgZ_ptd k)) (pcomp g (dgZ_ptd k))).
   Proof. destruct r. exact (ptw_pre k e). Defined.
 
-  (** [ptw_*] is injective, and its inverse is a section, stated with
-      [ptw_star_ind] explicit (so that unification does not compute
-      [eqinv]). *)
-  Local Definition ptw_r {X Y : Ustar} {f g : X →* Y} (v : Hpt f g)
-    : ptw_star_ind (eqinv (snd (ptw_ind_eqv f g)) v) = v
-    := @eqinv_r _ _ (@ptw_star_ind X Y f g) (ptw_star_ind_isEquiv f g) v.
-
-  Local Definition ptw_l {X Y : Ustar} {f g : X →* Y} (e : f = g)
-    : eqinv (snd (ptw_ind_eqv f g)) (ptw_star_ind e) = e
-    := @eqinv_l _ _ (@ptw_star_ind X Y f g) (ptw_star_ind_isEquiv f g) e.
-
-  Local Definition ptw_inj {X Y : Ustar} {f g : X →* Y} {e e' : f = g}
-    (r : ptw_star_ind e = ptw_star_ind e') : e = e'
-    := (ptw_l e)^ @ ap (eqinv (snd (ptw_ind_eqv f g))) r @ ptw_l e'.
+  Local Definition eqv_inj {A B : Type} (E : A ≃ B) {x y : A} (r : fst E x = fst E y) : x = y
+    := (eqinv_l (snd E) x)^ @ ap (eqinv (snd E)) r @ eqinv_l (snd E) y.
 
   Definition pre_eqinv (k : ℤ) {f g : S1star →* B2Z} (v : Hpt f g)
     : ap (fst (pre_dg k)) (eqinv (snd (ptw_ind_eqv f g)) v)
       = eqinv (snd (ptw_ind_eqv (pcomp f (dgZ_ptd k)) (pcomp g (dgZ_ptd k))))
           (((fun x => fst v (dgZ k x)); snd v) : Hpt (pcomp f (dgZ_ptd k)) (pcomp g (dgZ_ptd k)))
-    := ptw_inj (pre_hpt k _ v (ptw_r v) @ (ptw_r _)^).
+    := eqv_inj (ptw_ind_eqv (pcomp f (dgZ_ptd k)) (pcomp g (dgZ_ptd k)))
+         (pre_hpt k _ v (eqinv_r (snd (ptw_ind_eqv f g)) v)
+          @ (eqinv_r (snd (ptw_ind_eqv (pcomp f (dgZ_ptd k)) (pcomp g (dgZ_ptd k)))) _)^).
 
   (** Naturality of [swap]: [swap(m ∘ dg_k) = dg_k^* ∘ swap(m)].  The
       underlying maps agree by definition; so do the pointings, up to
@@ -1830,15 +1859,10 @@ Section Avenue3.
     := toInt_inj (toInt_zmul (zneg (iplus 1)) k @ int_mul_neg_l (toInt (iplus 1)) (toInt k)
                   @ ap int_neg (int_mul_1_l (toInt k)) @ (toInt_zneg k)^).
 
-  (** [j :≡ M_eqv_Z(swap(m_1))], with its defining identification;
-      opaque, so that type checking never computes [M_eqv_Z]. *)
-  Definition swap_j_pair : {j : ℤ & fst M_eqv_Z (swapM (m_k (iplus 1))) = j}.
-  Proof. exact (_; refl). Qed.
-
-  Definition swap_j : ℤ := fst swap_j_pair.
+  Definition swap_j : ℤ := fst M_eqv_Z (swapM (m_k (iplus 1))).
 
   Definition swap_m_1 : swapM (m_k (iplus 1)) = m_k swap_j
-    := M_inj (snd swap_j_pair @ (M_eqv_Z_m swap_j)^).
+    := M_inj (M_eqv_Z_m swap_j)^.
 
   (** Linearity: [swap(m_k) = m_{jk}]. *)
   Definition swap_lin (k : ℤ) : swapM (m_k k) = m_k (zmul swap_j k)
