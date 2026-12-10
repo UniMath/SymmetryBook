@@ -649,14 +649,16 @@ Another is to recall from the proof of
 between $\pt\eqto\pt$ and the component of $\Sc\eqto\Sc$ at $\id_\Sc$.%
 \footnote{We use $\refl{\pt}$ and $\id_\Sc$ interchangeably.}
 The latter component is equivalent to $\Sc$ by \cref{xca:(S1->S1)_(f)-eqv-S1}.
-A third way is to prove that the following map, which we will use below,
+A third way is \cref{xca:BZ-BZ-BBZ} in which you are asked to prove that the following map
 is an equivalence, which we point by reflexivity:
 \[
 \dg{\id}: \Sc\ptdto\loops(\BB\ZZ): ~\dg{\id}(\base)\defeq\id_\Sc,
 \quad \dg{\id}(\Sloop)\defis {\Sloop}_{\id},
 \]
 where $\Sloop_{\id} : \prod_{z:\Sc}(z\eqto z)$ is the loop around $\id_\Sc$ 
-given by function extensionality and $\Sloop:\base\eqto\base$ (the loop case is a true proposition).
+given by function extensionality and 
+$\Sloop_{\id}(\base)\defeq\Sloop:\base\eqto\base$,
+$\Sloop_{\id}(\Sloop) \defis {!}$.
 Using $\ev$ from \cref{rem:pointing-ev}, it follows that $M$ is 
 equivalent to $\loops\loops(\BB\ZZ)$ and hence to $\zet$.
 
@@ -681,27 +683,71 @@ gives the $ijk$-loop around $\id_\Sc$.
 \MB{TBD1}: clarify the relation between $m_k$ and multiplication of
 its arguments by $k$ ($m_1$ is useful for the concrete ring of the integers).
 
-\begin{figure}[h]
+\wip{New: }\cref{fig:BZ-BZ-BBZ} captures the essence of why $\swap(m_k)$ is 
+equal to $m_{-k}$. By induction on $p:z\eqto z'$ one easily identifies 
+$(\ptw(m(p))(w)$ with $\ap{m\blank w}p$, for all $w:\Sc$. Application
+of the dependent function $w\mapsto\ap{m\blank w}p$ to $q:w\eqto w'$ yields
+a path from $\ap{m\blank w}p$ to $\ap{m\blank w'}p$ over $q$. Transporting
+this pathover with $\po$ from \cref{def:pathover-trp}, and using
+\cref{lem:trp-in-fx=Ygx}, gives a filler of the left diagram in 
+\cref{fig:BZ-BZ-BBZ}, indicated by the double arrow. With some abuse
+of notation we denote this filled by $mpq$. In the diagram on the right
+we have carried out the same procedure to $m^t$ obtained from $m$ by
+swapping the two arguments, expressing $m^t$ values in the corresponding
+$m$ values for comparison. 
+We thus obtain a filler which we denote by $m^t pq$.
+
+The fillers $mpq$ and $m^t pq$ are in general difficult to compare,
+but if $m$ is the totally unpointed map underlying $m_k$, and in
+the special case that $p\jdeq q\jdeq \Sloop$, the squares become
+mirror images, \emph{except for the double arrow, which is reversed}.
+This shows $m^t\Sloop\Sloop = \inv{(m \Sloop\Sloop)}$ in the 
+type $\pt\eqto\pt$.
+Since $m_k^t$ is the totally unpointed map undelying $\swap(m_k)$,
+we get that $\swap(m_k)$ is equal to $m_{-k}$.
+\end{example}
+
+\begin{figure}
 \[
 \begin{tikzcd}[ampersand replacement=\&]
-  \ar[r,dotted,no head]\ar[d,dotted,no head] 
-  \&z\ar[r,eqr,"{p}"]
-  \&z'\ar[r,dotted,no head]\& \,\\
-  w\ar[d,eql,"{q}"']
-  \&mzw\ar[r,eqr,"{\ap{m\blank w}p}"]\ar[d,eql,"{\ap{mz}q}"']
-  \&mz'w\ar[d,eqr,"{\ap{mz'}q}"]\\
-w'\ar[d,dotted, no head]\&mzw'\ar[r,eql,"{\ap{m\blank w'}p}"']\&mz'w'\\
-\,
+%  \ar[d,dotted,no head] 
+\ar[r,dotted,no head] 
+\&z\ar[r,eqr,"{p}"]
+\&z'\ar[r,dotted,no head]
+\&\ar[r,dotted,no head]\ar[d,dotted,no head] 
+\&z\ar[r,eqr,"{p}"]
+\&z'
+\&\ar[l,dotted,no head]
+\\
+%  w\ar[d,eql,"{q}"']
+\&mzw\ar[r,eqr,"{\ap{m\blank w}p}"]\ar[d,eql,"{\ap{mz\blank}q}"']
+\&mz'w\ar[d,eqr,"{\ap{mz'\blank }q}"]\ar[ld,Rightarrow]
+\&w\ar[d,eql,"{q}"']
+\&mwz\ar[r,eqr,"{\ap{mw\blank}p}"]\ar[d,eql,"{\ap{m\blank z}q}"']
+\&mwz'\ar[d,eqr,"{\ap{m\blank z'}q}"]\ar[ld,Rightarrow]
+\\
+%w'\ar[d,dotted, no head]
+\&mzw'\ar[r,eql,"{\ap{m\blank w'}p}"']
+\&mz'w'
+\&w'
+\&mw'z\ar[r,eql,"{\ap{mw'\blank }p}"']
+\&mw'z'\\
+\&
+\&
+\&\ar[u,dotted, no head]
 \end{tikzcd}
 \]
 \caption{\label{fig:BZ-BZ-BBZ}
-Axes are $\Sc$, $mxy$ is $\protect\fst(\protect\fst m_1 x) y$, 
-interior is $\protect\BB\ZZ$.}
+Axes are $\Sc$, interior is $\protect\BB\ZZ$.
+On the right the two arguments of $m: \Sc\to(\Sc\to\protect\BB\ZZ)$
+are swapped. The double arrows depict fillers of the respective diagrams.}
 \end{figure}
 
 
-\MB{TBD2}: Find out if $\swap(m_k)$ is equal to $m_k$ or to $m_{-k}$.
-\end{example}
+\begin{xca}\label{xca:BZ-BZ-BBZ}
+Show that $\dg{\id}:\Sc\ptdto\loops(\BB\ZZ)$ defined above in 
+\cref{exa:BZ-BZ-BBZ} is an equivalence.
+\end{xca}
 
 Swapping the arguments
 of an untyped (curried) function of two arguments has
