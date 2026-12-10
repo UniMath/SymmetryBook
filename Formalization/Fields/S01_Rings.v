@@ -140,19 +140,13 @@
       [ptw_*] commutes with precomposition ([ptw_pre], [Theta_pre]);
       finally [kloop(j)^k = kloop(jk)] ([kloop_mul]).
 
-    [TBD2] (Avenue 3): [swap(m_k) = m_{-k}] ([swap_m_k], Section
-    Avenue3).  With [swap(m_1) = m_j] ([swap_j], [swap_m_1]): [swap] is
-    natural ([swapM_nat], via [sd_bw_pre] and [pre_eqinv]: [ptw_*]
-    commutes with precomposition), so by [TBD1] [swap(m_k) = m_{jk}] ([swap_lin]);
-    [swap] is an involution ([swap_swap] of [con:swap-ptd-doms]), so
-    [j² = 1] ([swap_j_sq]) and [j = ±1] ([swap_j_pm]); the squares
-    exclude [j = 1] ([swap_j_neg]).  [M_eqv_Z] is computed only on the
-    [m_k].  The exclusion, [swap(m_1) ≠ m_1] ([swapM_m_1_ne]), holds
-    even for the underlying functions of two variables
-    ([swap2_F_1_ne]): [swap2(F_k) = F_k] implies [k = -k]
-    ([swap2_F_k_fixed], [swapM_m_k_fixed]), and [1 ≠ -1]
-    ([one_ne_minus_one]).  It reads off the square of [F(z,w) :≡ m(z)(w)]
-    at [(loop,loop)]:
+    [TBD2]: [swap(m_k) = m_{-k}] ([swap_m_k]), as in the book: the
+    squares of a function of two variables and of its transpose have
+    inverse fillers.  [swap(m_k)] is some [m_{k'}] ([swap_m_k_to], by
+    [M ≃ ℤ]), and [swap2(F_k) = F_{k'}] implies [k' = -k]
+    ([swapM_m_k_m], [swap2_F_k_F]); this holds already for the
+    underlying functions of two variables, without the pointings.  It
+    reads off the square of [F(z,w) :≡ m(z)(w)] at [(loop,loop)]:
     - The square [F(p,q)] can be read in two ways, as a path over [p]
       ([reading_z], [apd] of [z ↦ ap_{F(z,-)}(q)]) or over [q]
       ([reading_w], [apd] of [w ↦ ap_{F(-,w)}(p)]), turned into squares
@@ -1470,30 +1464,34 @@ Section MEqvZ.
   Definition M_inj {m m' : M} (e : fst M_eqv_Z m = fst M_eqv_Z m') : m = m'
     := (eqinv_l (snd M_eqv_Z) m)^ @ ap (eqinv (snd M_eqv_Z)) e @ eqinv_l (snd M_eqv_Z) m'.
 
-  (** *** [TBD2], Avenue 3: the exclusion of [swap(m_1) = m_1]
+  (** *** [TBD2]: [swap(m_k) = m_{-k}]
 
-      Only the squares are used, not [M ≃ ℤ] beyond reading off the
-      fillers: if the square of [F_k] were its own transpose, its filler
-      [kloop k] would be identified with its inverse, up to transport
-      along a loop at [pt]; so [k = -k].  This already holds for the
-      underlying functions of two variables, without the pointings. *)
-  Definition swap2_F_k_fixed (k : ℤ) (ρ : swap2 (F_k k) = F_k k) : k = zneg k
-    := (omega2_kloop k)^ @ ap (fst omega2_B2Z_eqv) (reading_m_k k)^
-       @ ap (fst omega2_B2Z_eqv) (loops_reading_trp ρ loop loop (eQ_k k) (eP_k k) (eP_k k) (eQ_k k))
+      As in the book (Figure [fig:BZ-BZ-BBZ]): the square of a function
+      of two variables and the square of its transpose have inverse
+      fillers.  If [swap2(F_k) = F_{k'}], the filler of [F_{k'}],
+      [kloop k'], is that of [swap2(F_k)], [(kloop k)⁻¹], up to transport
+      along a loop at [pt]; so [k' = -k] ([swap2_F_k_F]).  This holds
+      for the underlying functions of two variables, without the
+      pointings.  Every element of [M], in particular [swap(m_k)], is
+      some [m_{k'}] ([swap_m_k_to], by [M ≃ ℤ]); comparing the
+      underlying functions ([swapM_m_k_m]) gives [k' = -k]. *)
+  Definition swap2_F_k_F (k k' : ℤ) (ρ : swap2 (F_k k) = F_k k') : k' = zneg k
+    := (omega2_kloop k')^ @ ap (fst omega2_B2Z_eqv) (reading_m_k k')^
+       @ ap (fst omega2_B2Z_eqv)
+            (loops_reading_trp ρ loop loop (eQ_k k) (eP_k k) (eP_k k') (eQ_k k'))
        @ reading_swap_F_k k _.
 
-  Definition swapM_m_k_fixed (k : ℤ) (e : swapM (m_k k) = m_k k) : k = zneg k
-    := swap2_F_k_fixed k (ap (fun X : M => fun z w => fst (fst X z) w) e).
+  Definition swapM_m_k_m (k k' : ℤ) (e : swapM (m_k k) = m_k k') : k' = zneg k
+    := swap2_F_k_F k k' (ap (fun X : M => fun z w => fst (fst X z) w) e).
 
-  Definition one_ne_minus_one : ¬ (iplus 1 = zneg (iplus 1))
-    := fun e => transport (fun x : Int => match x with posS _ => Unit | _ => Empty end)
-                  (ap toInt e) tt.
+  (** [k'] must stay abstract in [swapM_m_k_m]: unifying against
+      [fst M_eqv_Z (swapM (m_k k))] computes it, which takes very long. *)
+  Definition swap_m_k_to (k : ℤ) : swapM (m_k k) = m_k (fst M_eqv_Z (swapM (m_k k)))
+    := M_inj (M_eqv_Z_m _)^.
 
-  Definition swap2_F_1_ne : ¬ (swap2 (F_k (iplus 1)) = F_k (iplus 1))
-    := fun ρ => one_ne_minus_one (swap2_F_k_fixed _ ρ).
-
-  Definition swapM_m_1_ne : ¬ (swapM (m_k (iplus 1)) = m_k (iplus 1))
-    := fun e => one_ne_minus_one (swapM_m_k_fixed _ e).
+  (** [TBD2]: [swap(m_k) = m_{-k}] in [M]. *)
+  Definition swap_m_k (k : ℤ) : swapM (m_k k) = m_k (zneg k)
+    := swap_m_k_to k @ ap m_k (swapM_m_k_m k _ (swap_m_k_to k)).
 
 End MEqvZ.
 
@@ -1765,106 +1763,6 @@ Section MBilinear.
     := M_inj (M_eqv_Z_second j k @ (M_eqv_Z_m _)^).
 
 End MBilinear.
-
-(** *** [TBD2], Avenue 3: [swap(m_k) = m_{-k}] from naturality and
-    involution
-
-    Let [swap(m_1) = m_j] ([swap_j], [swap_m_1]; [M ≃ ℤ]).  [swap] is
-    natural ([swapM_nat]: [swap(m ∘ dg_k) = dg_k^* ∘ swap(m)]: the
-    swap data of [m ∘ dg_k] are those of [m] precomposed, and [ptw_*]
-    commutes with precomposition, [pre_eqinv]); with [TBD1] this gives
-    [swap(m_k) = m_{jk}] ([swap_lin]).  [swap] is an involution
-    ([swap_swap]), so [m_1 = m_{j²}], [j² = 1] ([swap_j_sq]) and [j = ±1]
-    ([swap_j_pm], [int_mul_eq_one]).  The squares exclude [j = 1]
-    ([swapM_m_1_ne]), so [j = -1] ([swap_j_neg]) and
-    [swap(m_k) = m_{-k}] ([swap_m_k]).  [M_eqv_Z] is computed only on
-    the [m_k], never on [swap(m_k)]. *)
-Section Avenue3.
-
-  Context `{Univalence}.
-
-  Local Definition pre_hpt (k : ℤ) {f g : S1star →* B2Z} (e : f = g) (v : Hpt f g)
-    (r : ptw_star_ind e = v)
-    : ptw_star_ind (ap (fst (pre_dg k)) e)
-      = (((fun x => fst v (dgZ k x)); snd v) : Hpt (pcomp f (dgZ_ptd k)) (pcomp g (dgZ_ptd k))).
-  Proof. destruct r. exact (ptw_pre k e). Defined.
-
-  Definition pre_eqinv (k : ℤ) {f g : S1star →* B2Z} (v : Hpt f g)
-    : ap (fst (pre_dg k)) (ptw_star_inv v)
-      = ptw_star_inv (f := pcomp f (dgZ_ptd k)) (g := pcomp g (dgZ_ptd k))
-          ((fun x => fst v (dgZ k x)); snd v)
-    := (ptw_star_inv_ind _)^ @ ap ptw_star_inv (pre_hpt k _ v (ptw_star_ind_inv v)).
-
-  (** Naturality of [swap]: [swap(m ∘ dg_k) = dg_k^* ∘ swap(m)].  The
-      swap data of [m ∘ dg_k] are those of [m] with the second argument
-      precomposed ([pre_sd]), by definition; for [sd_bw] on such data the
-      underlying maps agree by definition, and so do the pointings, up to
-      [pre_eqinv] ([sd_bw_pre], on abstract swap data). *)
-  Definition pre_sd (k : ℤ) (d : SwapData B2Z S1star S1star) : SwapData B2Z S1star S1star
-    := ((fun y x => fst d y (dgZ k x));
-        (fst (snd d); ((fun x => fst (snd (snd d)) (dgZ k x)); snd (snd (snd d))))).
-
-  Definition sd_bw_pre (k : ℤ) (d : SwapData B2Z S1star S1star)
-    : sd_bw B2Z (pre_sd k d) = pcomp (pre_dg k) (sd_bw B2Z d).
-  Proof.
-    destruct d as [F [e2 [e1 c]]].
-    exact (ap (fun q => (((fun y => ((fun x => F y (dgZ k x)); e2 y) : S1star →* B2Z)); q) : M)
-             ((pre_eqinv k (f := pt (pmap_ptd S1star B2Z)) (g := (F base; e2 base))
-                 (e1; trans_1p (e1 base) @ c))^
-              @ (trans_1p _)^)).
-  Defined.
-
-  Definition swapM_nat (m : M) (k : ℤ)
-    : swapM (pcomp m (dgZ_ptd k)) = pcomp (pre_dg k) (swapM m)
-    := sd_bw_pre k (sd_sigma B2Z (sd_fw B2Z m)).
-
-  Definition zmul_1_l (k : ℤ) : zmul (iplus 1) k = k
-    := toInt_inj (toInt_zmul (iplus 1) k @ int_mul_1_l (toInt k)).
-
-  Definition zmul_m1_l (k : ℤ) : zmul (zneg (iplus 1)) k = zneg k
-    := toInt_inj (toInt_zmul (zneg (iplus 1)) k @ int_mul_neg_l (toInt (iplus 1)) (toInt k)
-                  @ ap int_neg (int_mul_1_l (toInt k)) @ (toInt_zneg k)^).
-
-  Definition swap_j : ℤ := fst M_eqv_Z (swapM (m_k (iplus 1))).
-
-  Definition swap_m_1 : swapM (m_k (iplus 1)) = m_k swap_j
-    := M_inj (M_eqv_Z_m swap_j)^.
-
-  (** Linearity: [swap(m_k) = m_{jk}]. *)
-  Definition swap_lin (k : ℤ) : swapM (m_k k) = m_k (zmul swap_j k)
-    := ap swapM (m_k_first (iplus 1) k @ ap m_k (zmul_1_l k))^
-       @ swapM_nat (m_k (iplus 1)) k @ ap (pcomp (pre_dg k)) swap_m_1
-       @ m_k_second swap_j k.
-
-  (** Involution: [j² = 1]. *)
-  Definition m_k_inj {a b : ℤ} (r : m_k a = m_k b) : a = b
-    := (M_eqv_Z_m a)^ @ ap (fst M_eqv_Z) r @ M_eqv_Z_m b.
-
-  Definition swapM_swapM (m : M) : swapM (swapM m) = m := swap_swap B2Z S1star S1star m.
-
-  Definition swap_j_sq : iplus 1 = zmul swap_j swap_j
-    := m_k_inj ((swapM_swapM (m_k (iplus 1)))^ @ ap swapM swap_m_1 @ swap_lin swap_j).
-
-  Definition swap_j_pm : (swap_j = iplus 1) + (swap_j = zneg (iplus 1))
-    := match int_mul_eq_one (toInt swap_j) (toInt swap_j)
-               ((toInt_zmul _ _)^ @ ap toInt swap_j_sq^) with
-       | inl e => inl (toInt_inj (y := iplus 1) e)
-       | inr e => inr (toInt_inj (y := zneg (iplus 1)) e)
-       end.
-
-  (** The squares exclude [j = 1]. *)
-  Definition swap_j_neg : swap_j = zneg (iplus 1)
-    := match swap_j_pm with
-       | inl e => match swapM_m_1_ne (swap_m_1 @ ap m_k e) with end
-       | inr e => e
-       end.
-
-  (** [TBD2]: [swap(m_k) = m_{-k}] in [M]. *)
-  Definition swap_m_k (k : ℤ) : swapM (m_k k) = m_k (zneg k)
-    := swap_lin k @ ap m_k (ap (fun j => zmul j k) swap_j_neg @ zmul_m1_l k).
-
-End Avenue3.
-
 
 (** *** Fields (the unlabeled definitions at the end of Section 13.1),
     for abstract commutative rings *)

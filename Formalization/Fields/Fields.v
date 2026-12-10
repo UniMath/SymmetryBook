@@ -10,10 +10,9 @@
     questions of Example [exa:BZ-BZ-BBZ]: the equivalence [M ≃ ℤ]
     sends [m_k] to [k]; [TBD1]: [m_j ∘ dg_k = m_{jk} = dg_k^* ∘ m_j]
     ([m_k_first], [m_k_second], via the core of [lem:grpHomOK]);
-    [TBD2]: [swap(m_k) = m_{-k}] ([swap_m_k]): [swap] is natural and an
-    involution, so [swap(m_k) = m_{±k}], and since swapping the
+    [TBD2]: [swap(m_k) = m_{-k}] ([swap_m_k]): swapping the
     arguments of a function of two variables inverts the 2-loop of its
-    square, [swap(m_1) ≠ m_1] ([swapM_m_1_ne]).  The
+    square, and [swap(m_k)] is some [m_{k'}].  The
     chapter is still in flux; the other results are not formalized
     yet.  It builds on Chapters 2 - 10
     ([FinGroups.FinGroups]).  Everything compiles with nothing
