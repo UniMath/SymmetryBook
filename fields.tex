@@ -610,22 +610,24 @@ $\loops(X\ptdto Y) \to \loops(\loops X\ptdto \loops Y)$.}
 \]
 
 \begin{construction}\label{con:swap-ptd-doms}
-Let $X$, $Y$ and $Z$ be pointed types. We use $T_\div$ to
-denote the underlying type of a pointed type $T$.
+Let $X$, $Y$ and $Z$ be pointed types. Recall that $T_\div$
+denotes the underlying type of a pointed type $T$.
 Then we have a pointed equivalence 
 \[
 \swap: (X\ptdto (Y\ptdto Z)) \ptdto (Y\ptdto (X\ptdto Z))
 \] 
-such that the totally unpointed map $\swap_{\div\div}$, defined by
-\begin{align*}
-\swap_{\div\div}&\defeq (f\mapsto(y\mapsto (x\mapsto f(x)(y)))) \\
- &:~(X_\div\to (Y_\div\to Z_\div))\to(Y_\div\to (X_\div\to Z_\div))
-\end{align*}
-can be identified with the map swapping the two arguments of any input map. 
+such that for all $f:(X\ptdto (Y\ptdto Z))$, $x:X$ and $y:Y$, we have\footnote{\label{ft:depointed_map}\wip{New: }
+This means that, when we disregard all pointing data, 
+$\swap(f)$ behaves like $f$ with the two arguments swapped.
+We may call the map $x\mapsto(y\mapsto\fst(\fst f x) y)$
+the \emph{depointed} map of $f$.}
+\[
+\fst(\fst (\swap f) y) x \quad\eqto\quad \fst(\fst f x) y.
+\] 
 \end{construction}
 \begin{implementation}{con:swap-ptd-doms}
 \MB{TBD} (Do first the equivalence of $(X\ptdto (Y\ptdto Z))$
-with the sum type of totally unpointed maps with additional structure,
+with the sum type of depointed maps with additional structure,
 including coherence.)
 \end{implementation}
 
@@ -636,45 +638,56 @@ Show that $X\ptdto(Y\ptdto Z)$ is contractible.
 \end{xca}
 
 \begin{example}\label{exa:BZ-BZ-BBZ}
-In this example we will explore the type $$M\defeq(\Sc\ptdto(\Sc\ptdto\BB\ZZ)),$$
+The goal of this example is to explore $\swap$ in a non-trivial case.
+This case will later turn out to be useful for defining multiplication
+in the concrete ring of the integers, see \cref{sec:concrings}. 
+
+Define the type 
+$$M\defeq(\Sc\ptdto(\Sc\ptdto\BB\ZZ)),$$
 where $\BB\ZZ$ is the simply connected $2$-type $\sum_{X:\UU}\setTrunc{\Sc\eqto X}$
 from \cref{sec:abelian-groups}, pointed at 
-$\pt\defeq(\Sc,\settrunc{\refl{\Sc}})$. 
+$\pt\defeq(\Sc,\settrunc{\refl{\Sc}})$.
+Using two instances of $\ev$ from \cref{rem:pointing-ev},
+followed by \cref{thm:abelian-groups-weq-sc2types}, we get the 
+the following chain of equivalences:
+$$M
+\equivto\loops(\Sc\ptdto\BB\ZZ))
+\equivto\loops(\loops\BB\ZZ))
+\equivto\loops(\B\ZZ))
+\equivto\zet,
+$$
+as $\ZZ$ is abelian, giving an equivalence from $M$ to $\zet$. 
 
-There are several ways to see that $\loops(\BB\ZZ) \jdeq (\pt=\pt,\refl{\pt})$
-can be identified with $\B\ZZ \jdeq (\Sc,\base)$. One is to use
-\cref{thm:abelian-groups-weq-sc2types}, as $\ZZ$ is abelian.
-Another is to recall from the proof of
+There are other ways to see that $\loops(\BB\ZZ) \jdeq (\pt=\pt,\refl{\pt})$
+can be identified with $\B\ZZ \jdeq (\Sc,\base)$.
+One is to recall from the proof of
 \cref{lemma:universal-cover-simply-connected} the equivalence
 between $\pt\eqto\pt$ and the component of $\Sc\eqto\Sc$ at $\id_\Sc$.%
 \footnote{We use $\refl{\pt}$ and $\id_\Sc$ interchangeably.}
 The latter component is equivalent to $\Sc$ by \cref{xca:(S1->S1)_(f)-eqv-S1}.
-A third way is \cref{xca:BZ-BZ-BBZ} in which you are asked to prove that the following map
-is an equivalence, which we point by reflexivity:
+Another way is \cref{xca:BZ-BZ-BBZ}, in which you are asked to prove that the following map is an equivalence, pointed by reflexivity:
 \[
-\dg{\id}: \Sc\ptdto\loops(\BB\ZZ): ~\dg{\id}(\base)\defeq\id_\Sc,
-\quad \dg{\id}(\Sloop)\defis {\Sloop}_{\id},
+\dg{1}^{\id}: \Sc\ptdto\loops(\BB\ZZ): ~\dg{1}^{\id}(\base)\defeq\id_\Sc,
+\quad \dg{1}^{\id}(\Sloop)\defis {\Sloop}_{\id},
 \]
 where $\Sloop_{\id} : \prod_{z:\Sc}(z\eqto z)$ is the loop around $\id_\Sc$ 
 given by function extensionality and 
 $\Sloop_{\id}(\base)\defeq\Sloop:\base\eqto\base$,
 $\Sloop_{\id}(\Sloop) \defis {!}$.
-Using $\ev$ from \cref{rem:pointing-ev}, it follows that $M$ is 
-equivalent to $\loops\loops(\BB\ZZ)$ and hence to $\zet$.
 
 We also need the degree $k$ map $\dg{k}$ from \cref{def:dgm-map} for 
 all $k:\zet$ and define $\dg{k}\defeq\ve_\Sc(\base,\Sloop^k)$,
-pointed by reflexivity. Thus $\dg{\id}\dg{k}$ is a pointed map
+pointed by reflexivity. Thus $\dg{1}^{\id}\dg{k}$ is a pointed map
 $\Sc\ptdto\loops(\BB\ZZ)$.
 
 
 Now let $k:\zet$ and define $m_k:M$ as follows:
 \begin{align*}
 m_k(\base) &\defeq\pt_{\Sc\ptdto\BB\ZZ}\jdeq(\cst{\pt},\refl{\pt}) \\
-m_k(\Sloop) &\defis\ptw_*^{-1} (\dg{\id}\dg{k}) :\loops(\Sc\ptdto\BB\ZZ)\\
+m_k(\Sloop) &\defis\ptw_*^{-1} (\dg{1}^{\id}\dg{k}) :\loops(\Sc\ptdto\BB\ZZ)\\
 (m_k)_\pt &\defeq\refl{\pt_{\Sc\ptdto\BB\ZZ}}
 \end{align*}
-We see that applying $\ptw_*(m_k(\Sloop))=\dg{\id}\dg{k}$ to $\Sloop^j$ 
+We see that applying $\ptw_*(m_k(\Sloop))=\dg{1}^{\id}\dg{k}$ to $\Sloop^j$ 
 gives the $jk$-loop around $\id_\Sc$.
 Also, using \cref{con:ptd-homotopy-compo}, 
 applying $\ptw_*(m_k(\Sloop^i))$ to $\Sloop^j$ 
@@ -683,28 +696,31 @@ gives the $ijk$-loop around $\id_\Sc$.
 \MB{TBD1}: clarify the relation between $m_k$ and multiplication of
 its arguments by $k$ ($m_1$ is useful for the concrete ring of the integers).
 
-\wip{New: }\cref{fig:BZ-BZ-BBZ} captures the essence of why $\swap(m_k)$ is 
-equal to $m_{-k}$. By induction on $p:z\eqto z'$ one easily identifies 
-$(\ptw(m(p))(w)$ with $\ap{m\blank w}p$, for all $w:\Sc$. Application
+\wip{New: } We want to understand why $\swap(m_k)$ is equal to $m_{-k}$.
+Since $\ZZ$ is abelian, we disregard the pointing information.
+Let $m: \Sc\to(\Sc\to\protect\BB\ZZ)$. \cref{fig:BZ-BZ-BBZ} captures the essence of the effect of swapping the arguments of $m$ on the application
+to paths $p$ and $q$.
+By induction on $p:z\eqto z'$ one easily identifies 
+$\ptw(m(p))(w)$ with $\ap{m\blank w}p$, for all $w:\Sc$. Application
 of the dependent function $w\mapsto\ap{m\blank w}p$ to $q:w\eqto w'$ yields
 a path from $\ap{m\blank w}p$ to $\ap{m\blank w'}p$ over $q$. Transporting
 this pathover with $\po$ from \cref{def:pathover-trp}, and using
 \cref{lem:trp-in-fx=Ygx}, gives a filler of the left diagram in 
 \cref{fig:BZ-BZ-BBZ}, indicated by the double arrow. With some abuse
-of notation we denote this filled by $mpq$. In the diagram on the right
-we have carried out the same procedure to $m^t$ obtained from $m$ by
+of notation we denote this filler by $mpq$. In the diagram on the right
+we have carried out the same procedure with $m^t$ obtained from $m$ by
 swapping the two arguments, expressing $m^t$ values in the corresponding
 $m$ values for comparison. 
 We thus obtain a filler which we denote by $m^t pq$.
 
-The fillers $mpq$ and $m^t pq$ are in general difficult to compare,
-but if $m$ is the totally unpointed map underlying $m_k$, and in
+The two fillers $mpq$ and $m^t pq$ have different types,
+but if $m$ is the depointed map of $m_k$, and in
 the special case that $p\jdeq q\jdeq \Sloop$, the squares become
 mirror images, \emph{except for the double arrow, which is reversed}.
 This shows $m^t\Sloop\Sloop = \inv{(m \Sloop\Sloop)}$ in the 
 type $\pt\eqto\pt$.
-Since $m_k^t$ is the totally unpointed map undelying $\swap(m_k)$,
-we get that $\swap(m_k)$ is equal to $m_{-k}$.
+Since $m_k^t$ is the depointed map of $\swap(m_k)$,
+we see that $\swap(m_k)$ is equal to $m_{-k}$.
 \end{example}
 
 \begin{figure}
@@ -745,7 +761,7 @@ are swapped. The double arrows depict fillers of the respective diagrams.}
 
 
 \begin{xca}\label{xca:BZ-BZ-BBZ}
-Show that $\dg{\id}:\Sc\ptdto\loops(\BB\ZZ)$ defined above in 
+Show that $\dg{1}^{\id}:\Sc\ptdto\loops(\BB\ZZ)$ defined above in 
 \cref{exa:BZ-BZ-BBZ} is an equivalence.
 \end{xca}
 
