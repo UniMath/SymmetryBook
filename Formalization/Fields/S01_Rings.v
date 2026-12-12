@@ -124,6 +124,10 @@
       for [k : ℤ].
     - [m_k] with [m_k(base) :≡ pt], [m_k(loop) := ptw_*⁻¹(dg'_k)] and
       [(m_k)_pt :≡ refl]; [M_eqv_Z_m]: [M_eqv_Z(m_k) = k].
+    - The book's chain ([ev], then [Ω(ev)], at 77cdfa7) differs from
+      [M_eqv_Z] by [swap] ([ev_Omega_ev_M], via [con:Omega-O],
+      [con:ptw-swap-ptd-doms] and [swap_swap]), so it sends [m_k] to
+      [-k] ([ev_Omega_ev_m_k]).
 
     [TBD1] (Avenue 1, Section MBilinear): [M] is the type of concrete
     homomorphisms from [ℤ] to [grpHom(ℤ,ℤ)], and multiplying an
@@ -1492,6 +1496,57 @@ Section MEqvZ.
   (** [TBD2]: [swap(m_k) = m_{-k}] in [M]. *)
   Definition swap_m_k (k : ℤ) : swapM (m_k k) = m_k (zneg k)
     := swap_m_k_to k @ ap m_k (swapM_m_k_m k _ (swap_m_k_to k)).
+
+  (** *** The chain [M ≃ Ω(S¹ →* B²ℤ) ≃ Ω(ΩB²ℤ)] by [ev] and [Ω(ev)]
+
+      [fields.tex] (77cdfa7) obtains [M ≃ ℤ] by [ev] and then [Ω(ev)].
+      [M_eqv_Z] instead puts [ptw_*] between two uses of [ev]
+      ([rem:loops-at-ptd-cst]), matching the definition of [m_k] by
+      [ptw_*⁻¹].  The two chains differ by [swap]: by [con:Omega-O]
+      (with [f :≡ ev]), [Ω(ev) ∘ ev = ev ∘ O(ev)], and by
+      [con:ptw-swap-ptd-doms] and the involution [swap_swap],
+      [ev ∘ m = ptw_*(ev(swap m))] ([ev_Omega_ev_swap], [ev_Omega_ev_M]).
+      Hence [ev], [Ω(ev)] sends [m_k] to [-k], with the same
+      [Ω²B²ℤ ≃ ℤ] ([ev_Omega_ev_m_k]).  The reason: [ptw_*] followed by
+      [ev] evaluates the inner argument at [loop] first, the other
+      reading of the square. *)
+  Local Definition apD10_pr1 {X Y : Ustar} {f g : X →* Y} (e : f = g) (x : utype X)
+    : apD10 (e ..1) x = ap (fun k : X →* Y => fst k x) e.
+  Proof. destruct e. exact refl. Defined.
+
+  (** [ptwc] and [lc_eqv] agree. *)
+  Definition ptwc_lc (ℓ : pt (pmap_ptd S1star B2Z) = pt (pmap_ptd S1star B2Z))
+    : fst (ptwc S1star B2Z) ℓ = fst (lc_eqv B2Z) ℓ.
+  Proof.
+    apply (cor_Id_ptd_loops B2Z S1star).
+    apply path_forall. intro x.
+    exact (pw_ap ℓ x @ (apD10_pr1 ℓ x)^).
+  Defined.
+
+  Definition ev_Omega_ev (m : M) : refl (pt B2Z) = refl (pt B2Z)
+    := loops_fun (evpt B2Z) (evp _ m).
+
+  Definition ev_Omega_ev_swap (m : M)
+    : ev_Omega_ev m = evp _ (fst (lc_eqv B2Z) (evp _ (swapM m))).
+  Proof.
+    refine (ap (fun f : OO (OO B2Z) →* loops (loops B2Z) => fst f m)
+              (con_Omega_O (evpt B2Z)) @ _).
+    refine (ap (fun m' : M => evp _ (pcomp (evpt B2Z) m')) (swap_swap B2Z S1star S1star m)^ @ _).
+    refine (ap (evp _) (apD10 (con_ptw_swap_ptd_doms S1star B2Z) (swapM m)) @ _).
+    exact (ap (evp _) (ptwc_lc _)).
+  Defined.
+
+  Local Definition M_eqv_Z_unfold (m : M)
+    : fst omega2_B2Z_eqv (evp _ (fst (lc_eqv B2Z) (evp _ m))) = fst M_eqv_Z m
+    := refl.
+
+  Definition ev_Omega_ev_M (m : M)
+    : fst omega2_B2Z_eqv (ev_Omega_ev m) = fst M_eqv_Z (swapM m)
+    := ap (fst omega2_B2Z_eqv) (ev_Omega_ev_swap m) @ M_eqv_Z_unfold (swapM m).
+
+  Definition ev_Omega_ev_m_k (k : ℤ)
+    : fst omega2_B2Z_eqv (ev_Omega_ev (m_k k)) = zneg k
+    := ev_Omega_ev_M (m_k k) @ ap (fst M_eqv_Z) (swap_m_k k) @ M_eqv_Z_m (zneg k).
 
 End MEqvZ.
 
