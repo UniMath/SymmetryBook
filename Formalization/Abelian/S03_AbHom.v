@@ -13,7 +13,10 @@
       determined by its value at the point, [conn_dep_eq]).
     - Definition of [grpHom(G,H) :≡ Aut_{BG →* BBH}(cst)] ([grpHom],
       with [cst_BBH]), for the large [BBH] of Section 12.2 ([BBG]), so
-      [grpHom(G,H)] lives one universe up.
+      [grpHom(G,H)] lives one universe up.  With the [U]-small copy of
+      [BBH] obtained by replacement (footnote in 12.2.3, [BBab]), the
+      type [BG →* BBH] is [U]-small, and so is [grpHom_small] (checked
+      by [grpHom_same]).
     - The construction [US grpHom(G,H) ≃ absHom(G,H)]: stated
       ([con_grpHom_absHom_stmt]).
     - The lemma that this equivalence is a homomorphism to the pointwise
@@ -107,6 +110,16 @@ Section GrpHom.
   Definition grpHom : Group
     := AutG (pmap_isGrpd (BG G) (BBG (fst K)) (BG_isConn G) (BBG_is2Type (fst K))) cst_BBH.
 
+  (** With [BBH] replaced by its [U]-small copy (footnote to
+      [thm:abelian-groups-weq-sc2types]), [BG →* BBH] is [U]-small and so
+      is [grpHom(G,H)]; no further use of replacement is needed. *)
+  Definition cst_BBH_small (rep : Replacement) : BG G →* fst (BBab rep K)
+    := ((fun _ => pt (fst (BBab rep K))); refl).
+
+  Definition grpHom_small (rep : Replacement) : Group
+    := AutG (pmap_isGrpd (BG G) (fst (BBab rep K)) (BG_isConn G) (BBab_is2Type rep K))
+         (cst_BBH_small rep).
+
   (** The construction (unlabelled). *)
   Definition con_grpHom_absHom_stmt : Type
     := USym grpHom ≃ absHom (abstr G) (abstr (fst K)).
@@ -118,6 +131,11 @@ Section GrpHom.
          forall (p q : USym grpHom) (g : USym G),
            fst (fst e (q ⋅ p)) g = fst (fst e q) g ⋅ fst (fst e p) g}.
 End GrpHom.
+
+(** [grpHom_small] stays in the universe of [G] and [H]. *)
+Definition grpHom_same@{a b +} `{Univalence} (rep : Replacement)
+  : Group@{a a b} -> AbGroup@{a a b} -> Group@{a a b}
+  := fun G K => grpHom_small G K rep.
 
 (** The proof of that lemma (Cagne), for arbitrary pointed [X], [Y]. *)
 Section CagneCore.

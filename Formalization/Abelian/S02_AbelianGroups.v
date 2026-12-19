@@ -65,8 +65,14 @@
     - Theorem [thm:abelian-groups-weq-sc2types]: stated
       ([thm_abelian_groups_weq_sc2types_stmt]); the converse pointed
       equivalence [Φ : (A,a) ≃* BB(Ω(A,a))] is stated
-      ([BB_loops_converse_stmt]).  The equivalence of types needs
-      [BB G] to be [U]-small, by replacement (footnote).
+      ([BB_loops_converse_stmt]).
+    - The footnote: [BB G] is locally [U]-small ([BBG_locSmall], via
+      [eq:] and univalence) and connected, so replacement
+      ([replacement_component]) gives a [U]-small copy [BBG_small], a
+      pointed simply connected 2-type with [BBG_small_pEqv].  The map
+      [BBab : AbGroup → UUsc2] of the theorem uses it; [BBab_same] checks
+      that it stays in one universe.  The theorem is stated as
+      [isEquiv (BBab rep)] for every replacement instance [rep].
 
     12.2.4 Higher deloopings:
     - Definition (Wärn) of [X]-torsors [TX] and [TXast]; lemma (Wärn)
@@ -469,8 +475,66 @@ Section LoopspaceAbelian.
                           oE comp_idtoeqv (a = a))).
 End LoopspaceAbelian.
 
-(** Theorem [thm:abelian-groups-weq-sc2types]. *)
-Definition thm_abelian_groups_weq_sc2types_stmt : Type := AbGroup ≃ UUsc2.
+(** The footnote to [thm:abelian-groups-weq-sc2types]: [BB G] is locally
+    [U]-small and connected, hence the image of [pt : 1 → BB G], hence
+    essentially [U]-small by replacement ([pri:replacement], via
+    [replacement_component]).  [BBG_small] is the [U]-small copy, a pointed
+    simply connected 2-type in the universe of [G] ([BBG_small_pEqv]). *)
+Definition ap_Eqv {A B : Type} (e : A ≃ B) (x y : A) : (x = y) ≃ (fst e x = fst e y)
+  := (ap (fst e); isEquiv_of_IsEquiv _ (H := @isequiv_ap _ _ _ (IsEquiv_of_isEquiv (snd e)) x y)).
+
+Section BBsmall.
+  Context `{Univalence} (G : Group).
+  Local Notation BGd := (utype (BG G)).
+  Local Notation UC := (univcover (A := Type) BGd).
+
+  Definition strunc_BG_essSmall (Y : Type) : essSmall (strunc (BGd = Y))
+    := (strunc (BGd ≃ Y); Eqv_of_Equiv (Trunc_functor_equiv 0 (Equiv_of_Eqv (idtoeqv; ua BGd Y)))).
+
+  Definition BBG_locSmall : locSmall UC.
+  Proof.
+    intros u v. refine (essSmall_Eqv (univcover_paths_eqv u v) _).
+    refine (essSmall_Sigma (U_locSmall (fst u) (fst v)) (fun p => _)).
+    exact (essSmall_locSmall (strunc_BG_essSmall (fst v)) _ _).
+  Defined.
+
+  Definition BBG_essSmall (rep : Replacement) : essSmall UC
+    := essSmall_Eqv (Eqv_inv (fst; component_fst_isEquiv (univcover_isConn BGd) (pt (BBG G))))
+         (replacement_component rep BBG_locSmall (pt (BBG G))).
+
+  Definition BBG_small (rep : Replacement) : UUsc2
+    := let s := BBG_essSmall rep in
+       let e := snd s in
+       ((fst s; fst e (pt (BBG G)));
+        (isConn_Eqv e (univcover_isConn BGd);
+         (isConn_Eqv (ap_Eqv e _ _) (snd (univcover_isSimplyConn BGd));
+          is_ntype_Eqv 1 (ap_Eqv e _ _) (BBG_is2Type G _ _)))).
+
+  Definition BBG_small_pEqv (rep : Replacement) : BBG G ≃* fst (BBG_small rep)
+    := ((fst (snd (BBG_essSmall rep)); refl); snd (snd (BBG_essSmall rep))).
+
+End BBsmall.
+
+(** The map [BB : AbGroup → UUsc2] of the theorem, in one universe. *)
+Definition BBab `{Univalence} (rep : Replacement) (G : AbGroup) : UUsc2
+  := BBG_small (fst G) rep.
+
+Definition is2Type_Eqv {A B : Type} (e : A ≃ B) (tA : is2Type A) : is2Type B
+  := fun x y => is_ntype_Eqv 1 (Eqv_inv (ap_Eqv (Eqv_inv e) x y)) (tA _ _).
+
+Definition BBab_is2Type `{Univalence} (rep : Replacement) (G : AbGroup)
+  : is2Type (utype (fst (BBab rep G)))
+  := is2Type_Eqv (snd (BBG_essSmall (fst G) rep)) (BBG_is2Type (fst G)).
+
+(** With a replacement instance whose small universe is that of [G], [BB]
+    stays in that universe: *)
+Definition BBab_same@{a b +} `{Univalence} (rep : Replacement)
+  : AbGroup@{a a b} -> UUsc2@{a a b}
+  := BBab rep.
+
+(** Theorem [thm:abelian-groups-weq-sc2types], with the book's map [BB]. *)
+Definition thm_abelian_groups_weq_sc2types_stmt `{Univalence} : Type
+  := forall rep : Replacement, isEquiv (BBab rep).
 
 (** The converse in the proof of [thm:abelian-groups-weq-sc2types]. *)
 Definition BB_loops_converse_stmt `{Univalence} : Type
