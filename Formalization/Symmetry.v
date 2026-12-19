@@ -17,9 +17,10 @@
       7.2 - 7.7), [ConGroups/ConGroups.v] (Chapter 8, [congp.tex],
       Sections 8.2 - 8.4, 8.6, 8.7), [Subgroups/Subgroups.v] (Chapter 9,
       [subgroups.tex], Sections 9.2 - 9.8), [FinGroups/FinGroups.v]
-      (Chapter 10, [fingp.tex], Sections 10.2 - 10.4) and
-      [Fields/Fields.v] (Chapter 13, [fields.tex], started: Section
-      13.1).
+      (Chapter 10, [fingp.tex], Sections 10.2 - 10.4),
+      [Abelian/Abelian.v] (Chapter 12, [abelian.tex], Sections 12.2,
+      12.3) and [Fields/Fields.v] (Chapter 13, [fields.tex], started:
+      Section 13.1).
     - Results that are left out are stated without proof, as definitions
       of their statements (named [..._stmt]) at their proper place, and
       listed in the summary of their file.
@@ -56,4 +57,5 @@ From SymmetryBook Require Export
   ConGroups.ConGroups
   Subgroups.Subgroups
   FinGroups.FinGroups
+  Abelian.Abelian
   Fields.Fields.

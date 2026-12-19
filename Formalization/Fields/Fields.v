@@ -14,8 +14,8 @@
     arguments of a function of two variables inverts the 2-loop of its
     square, and [swap(m_k)] is some [m_{k'}].  The
     chapter is still in flux; the other results are not formalized
-    yet.  It builds on Chapters 2 - 10
-    ([FinGroups.FinGroups]).  Everything compiles with nothing
+    yet.  It builds on Chapters 2 - 10 and 12
+    ([Abelian.Abelian]).  Everything compiles with nothing
     admitted. *)
 
 From SymmetryBook Require Export

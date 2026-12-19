@@ -184,7 +184,7 @@ From HoTT Require Import
   Spaces.Nat.Core Spaces.Nat.Factorial Spaces.Nat.Division
   Spaces.Finite.Fin Spaces.Finite.FinNat Spaces.Finite.Finite
   Spaces.List.Core Spaces.Int Spaces.Circle.
-From SymmetryBook Require Export FinGroups.FinGroups.
+From SymmetryBook Require Export Abelian.Abelian.
 
 Local Open Scope uf_scope.
 
