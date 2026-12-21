@@ -16,7 +16,10 @@
       contractible (using univalence).
     - [con:identity-ptd-maps] ([ptw_*]), following the book's chain of
       equivalences, and exercise [xca:identity-ptd-maps] ([ptw_*] by
-      induction).
+      induction, [ptw_star_ind], which computes on [refl]); the latter
+      is an equivalence ([ptw_ind_eqv], with an explicit inverse
+      [ptw_star_inv]; moved here from Chapter 13), with [Hpt f g] the
+      type [H(f,g)] of [con:identity-ptd-maps].
     - Exercise [xca:filler-ptd-sum-of-fibers], with the equivalence
       [(∑_y f⁻¹(y)) ≃ X] constructed here.
     - Exercise [xca:ptd-equiv-inv]: the pointed inverse, and
@@ -170,6 +173,71 @@ Defined.
 Definition ptw_star_ind {X Y : Ustar} {f g : X →* Y} (e : f = g)
   : {h : forall x, fst f x = fst g x & h (pt X) ⋅ snd f = snd g}
   := match e with refl => ((fun x => refl); refl) end.
+
+Section PtdHomotopyEqv.
+
+  Context `{Funext} {X Y : Ustar}.
+
+  (** The type [H(f,g)] of [con:identity-ptd-maps]. *)
+  Definition Hpt (f g : X →* Y) : Type
+    := {h : forall x, fst f x = fst g x & h (pt X) ⋅ snd f = snd g}.
+
+  (** [ptw_*], as in exercise [xca:identity-ptd-maps], by induction
+      ([ptw_star_ind]), computes on [refl].  It is an equivalence, with
+      the explicit inverse [ptw_star_inv] (function extensionality, then
+      induction on the identification of the functions and on the
+      coherence); both round trips are by induction.  With the explicit
+      inverse, [eqinv] of this equivalence reduces in a few steps. *)
+  Local Definition ptw_inv_aux {f0 g0 : utype X -> utype Y} {fp : pt Y = f0 (pt X)}
+    {gp : pt Y = g0 (pt X)} (p : f0 = g0) (c : apD10 p (pt X) ⋅ fp = gp)
+    : ((f0; fp) : X →* Y) = (g0; gp).
+  Proof. destruct p. destruct c. exact refl. Defined.
+
+  Local Definition ptw_coh_fun (f g : X →* Y) (H : forall x, fst f x = fst g x)
+    : pt Y = fst g (pt X)
+    := H (pt X) ⋅ snd f.
+
+  Definition ptw_star_inv {f g : X →* Y} (v : Hpt f g) : f = g
+    := ptw_inv_aux (fp := snd f) (gp := snd g) (path_forall _ _ (fst v))
+         (ap (ptw_coh_fun f g) (eisretr apD10 (fst v)) @ snd v).
+
+  Local Definition ptw_inv_aux_shift {f0 g0 : utype X -> utype Y} {fp : pt Y = f0 (pt X)}
+    {gp : pt Y = g0 (pt X)} {p p' : f0 = g0} (s : p' = p) (c : apD10 p (pt X) ⋅ fp = gp)
+    : ptw_inv_aux (fp := fp) p' (ap (fun H : forall x, f0 x = g0 x => H (pt X) ⋅ fp) (ap apD10 s) @ c)
+      = ptw_inv_aux p c.
+  Proof. destruct s. exact (ap (ptw_inv_aux _) (concat_1p c)). Defined.
+
+  Definition ptw_star_inv_ind {f g : X →* Y} (e : f = g) : ptw_star_inv (ptw_star_ind e) = e.
+  Proof.
+    destruct e. destruct f as [f0 fp].
+    unfold ptw_star_inv, ptw_star_ind. cbn [fst snd].
+    refine (_ @ ptw_inv_aux_shift (fp := fp) (eissect apD10 (refl f0)) refl @ _).
+    - apply (ap (fun r => ptw_inv_aux (fp := fp) (path_forall f0 f0 (fun x => refl)) (r @ refl))).
+      exact (ap (ap (fun H : forall x, f0 x = f0 x => H (pt X) ⋅ fp)) (eisadj apD10 (refl f0))).
+    - exact refl.
+  Defined.
+
+  Local Definition ptw_ind_aux {f0 g0 : utype X -> utype Y} {fp : pt Y = f0 (pt X)}
+    {gp : pt Y = g0 (pt X)} (p : f0 = g0) (c : apD10 p (pt X) ⋅ fp = gp)
+    : ptw_star_ind (ptw_inv_aux p c) = ((apD10 p; c) : Hpt (f0; fp) (g0; gp)).
+  Proof. destruct p. destruct c. exact refl. Defined.
+
+  Local Definition hpt_shift {f g : X →* Y} {h h' : forall x, fst f x = fst g x}
+    (s : h' = h) (c : h (pt X) ⋅ snd f = snd g)
+    : ((h'; ap (ptw_coh_fun f g) s @ c) : Hpt f g) = (h; c).
+  Proof. destruct s. exact (ap (fun c' => (h'; c') : Hpt f g) (concat_1p c)). Defined.
+
+  Definition ptw_star_ind_inv {f g : X →* Y} (v : Hpt f g) : ptw_star_ind (ptw_star_inv v) = v
+    := ptw_ind_aux (fp := snd f) (gp := snd g) _ _
+       @ hpt_shift (eisretr apD10 (fst v)) (snd v).
+
+  Definition ptw_star_ind_isEquiv (f g : X →* Y) : isEquiv (@ptw_star_ind X Y f g)
+    := iso_to_isEquiv ptw_star_ind ptw_star_inv ptw_star_inv_ind ptw_star_ind_inv.
+
+  Definition ptw_ind_eqv (f g : X →* Y) : (f = g) ≃ Hpt f g
+    := (ptw_star_ind; ptw_star_ind_isEquiv f g).
+
+End PtdHomotopyEqv.
 
 (** Exercise [xca:filler-ptd-sum-of-fibers]. *)
 Section SumOfFibers.

@@ -28,8 +28,9 @@
         multiplication (the pasting, [eq:dependent-loopspace-comp], the
         quick induction and the constant case: [cagne_mult_rev],
         [cagne_mult]).
-      Stated only: [con:set-bij-enriched-hom-to-abs] and the two lemmas
-      (the first is about that construction).
+      - [con:set-bij-enriched-hom-to-abs] and the lemma after it, for
+        any [H] with [Z(H)] in place of [H] ([grpHom_center_eqv]).
+      Stated only: the last lemma of the section.
     - Size: [BB G] and [grpHom(G,H)] have [U]-small copies by
       replacement ([BBG_small], [grpHom_small]). *)
 

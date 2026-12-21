@@ -18,10 +18,17 @@
       type [BG →* BBH] is [U]-small, and so is [grpHom_small] (checked
       by [grpHom_same]).
     - Construction [con:set-bij-enriched-hom-to-abs]
-      [US grpHom(G,H) ≃ absHom(G,H)]: stated ([con_grpHom_absHom_stmt]).
+      [US grpHom(G,H) ≃ absHom(G,H)] ([con_grpHom_absHom]), following
+      the book's chain ([grpHom_chain]): [USym_AutG_eqv], [ptw_*] by
+      induction ([ptw_ind_eqv]), [Pm_eqv], postcomposition with a pointed
+      equivalence [E : Ω(BB H) ≃* BK] ([pcomp_eqv]), [Hom ≃ absHom]
+      ([abstr_hom_eqv]).  The chain makes sense for any group [H]
+      ([grpHomG]): [Ω(BB H)] is [BZ(H)] ([BBloops_center_pEqv]), so
+      [US grpHom(G,H) ≃ absHom(G, Z(H))] ([grpHom_center_eqv]);
+      abelianness of [H] is used only for [Z(H) = H] ([BBloops_pEqv]).
     - The lemma that this equivalence is a homomorphism to the pointwise
-      group structure: stated ([lem_grpHom_ptw_stmt]), since it is about
-      the construction.  Its proof (Cagne's, generalizing the constant
+      group structure ([lem_grpHom_ptw], via [grpHom_chain_mult], for
+      any [H] and [E]).  Its proof (Cagne's, generalizing the constant
       pointed map) is formalized for arbitrary pointed [X], [Y]:
       - the pasting [β ◁ α ▷ β'] of the footnote ([paste], by path
         induction), and [apd e (l)] seen as a square ([natsq]);
@@ -41,13 +48,17 @@
         ϑ(p)·ϑ(q)] ([cagne_mult_rev], [ap Ω] preserving and [⁻¹]
         reversing concatenation), and [ϑ(q·p) = ϑ(q)·ϑ(p)] by
         Eckmann-Hilton in [Ω²Y] ([cagne_mult]; the book: "[H] is
-        abelian").
+        abelian"; here the values are in [Ω²(BB H) = Z(H)]).
       The other proof of this fact is that of [lem:grpHomOK] in Chapter
       13 ([grpHom_fun_mult], Section GrpHomOK of [Fields/S01_Rings.v]).
     - The final lemma [US grpHom(G,H) ≃ (BBG →* BBH)] (no proof in the
       book): stated ([lem_grpHom_BB_stmt]).
 
     NOTEs for the book text:
+    - The construction holds for any group [H], with [Z(H)] in place of
+      [H] ([grpHom_center_eqv]): [Ω(BB H)] is [BZ(H)].  The lemma after
+      it then needs no hypothesis either: in Cagne's proof the
+      concluding commutativity is that of [Z(H) = Ω²(BB H)].
     - "since [BBH] is a 2-type, [BG →* BBH] is a 1-type" also needs [BG]
       to be connected ([pmap_isGrpd]).
     - In the constant case, the horizontal sides [ap_{cst}(g)] are
@@ -295,6 +306,105 @@ Section CagneCore.
       = loops_fun (Pm (ptw_star_ind q)) l ⋅ loops_fun (Pm (ptw_star_ind p)) l
     := cagne_mult_rev p q l @ eckmann_hilton_trans _ _.
 End CagneCore.
+
+(** *** Construction [con:set-bij-enriched-hom-to-abs] *)
+
+(** Postcomposition with a pointed equivalence is an equivalence: on
+    [∑_f pt = f(pt)] it is postcomposition on the functions and
+    [q ↦ e_pt · ap_e(q)] on the fibers.  (No univalence, so that [Y] and
+    [Z] may live in different universes.) *)
+Definition pcomp_isEquiv `{Funext} {X Y Z : Ustar} (e : Y ≃* Z)
+  : isEquiv (fun f : X →* Y => pcomp (fst e) f).
+Proof.
+  destruct e as [[e0 ep] ee].
+  assert (E : IsEquiv e0) by exact (IsEquiv_of_isEquiv ee).
+  refine (isEquiv_of_IsEquiv _
+            (H := isequiv_functor_sigma
+                    (P := fun f : utype X -> utype Y => pt Y = f (pt X))
+                    (Q := fun g : utype X -> utype Z => pt Z = g (pt X))
+                    (f := fun f => e0 o f)
+                    (g := fun f q => trans ep (ap e0 q)))).
+  intro f. pose proof (@isequiv_ap _ _ e0 E (pt Y) (f (pt X))).
+  change (IsEquiv ((fun t => trans ep t) o ap e0 (x := pt Y) (y := f (pt X)))). exact _.
+Defined.
+
+Definition pcomp_eqv `{Funext} {X Y Z : Ustar} (e : Y ≃* Z) : (X →* Y) ≃ (X →* Z)
+  := (fun f => pcomp (fst e) f; pcomp_isEquiv e).
+
+(** [Ω(BB L) ≃* B Z(L)] for any group [H]: [Ω(BB L)] is the component of
+    [refl] in [BH = BH], and [Z(L) :≡ Aut_{BH ≃ BH}(id)]. *)
+Definition BBloops_center_pEqv `{Univalence} (L : Group)
+  : loops (BBG L) ≃* BG (grpcenter L)
+  := ((fun l => comp_idtoeqv (utype (BG L)) (fst (univcover_loops_eqv (utype (BG L))) l); refl);
+      snd (Eqv_of_Equiv (comp_idtoeqv (utype (BG L))
+                           oE Equiv_of_Eqv (univcover_loops_eqv (utype (BG L)))))).
+
+Section ConGrpHom.
+  Context `{Univalence} (G L : Group).
+  Local Notation c := (((fun _ => pt (BBG L)); refl) : BG G →* BBG L).
+
+  (** [grpHom(G,L)] makes sense for any group [H]. *)
+  Definition grpHomG : Group
+    := AutG (pmap_isGrpd (BG G) (BBG L) (BG_isConn G) (BBG_is2Type L)) c.
+
+  (** The third step of the chain: [Hpt(cst,cst) ≃ (BG →* Ω BB L)]. *)
+  Definition Pm_eqv : Hpt c c ≃ (BG G →* loops (BBG L)).
+  Proof.
+    refine (mkEqv (Pm (BG G) (BBG L)) (fun f => (fst f; trans_1p _ @ (snd f)^)) _ _).
+    - intros [e e0]. exact (ap (fun z => (e; z) : Hpt c c)
+                              (ap (concat _) (inv_V _) @ concat_p_Vp _ _)).
+    - intros [e e0]. exact (ap (fun z => (e; z) : BG G →* loops (BBG L))
+                              (ap inverse (concat_V_pp _ _) @ inv_V _)).
+  Defined.
+
+  (** The chain, for any pointed equivalence [E : Ω(BB L) ≃* BK]. *)
+  Definition grpHom_chain {K : Group} (E : loops (BBG L) ≃* BG K)
+    : USym grpHomG ≃ absHom (abstr G) (abstr K)
+    := Eqv_comp (USym_AutG_eqv _ c)
+       (Eqv_comp (ptw_ind_eqv c c)
+       (Eqv_comp Pm_eqv
+       (Eqv_comp (pcomp_eqv E)
+       (Eqv_comp (mkEqv (fun k => mkhom k) (fun f => Bf f) (fun k => refl)
+                          (fun f => match f with inc k => refl end))
+                 (abstr_hom_eqv G K))))).
+
+  (** For any [H]: [US grpHom(G,L) ≃ absHom(G, Z(L))]. *)
+  Definition grpHom_center_eqv : USym grpHomG ≃ absHom (abstr G) (abstr (grpcenter L))
+    := grpHom_chain (BBloops_center_pEqv L).
+
+End ConGrpHom.
+
+(** [Ω] of any pointed map preserves concatenation. *)
+Definition loops_fun_trans {X Y : Ustar} (k : X →* Y) (g g' : pt X = pt X)
+  : loops_fun k (g' ⋅ g) = loops_fun k g' ⋅ loops_fun k g.
+Proof. destruct X as [A x], Y as [B y], k as [k0 kp]. exact (loops_fun_comp x k0 y kp g g'). Defined.
+
+(** The lemma after the construction: the chain sends concatenation to
+    the pointwise multiplication, by Cagne's proof ([cagne_mult]). *)
+Definition grpHom_chain_mult `{Univalence} (G L : Group) {K : Group}
+  (E : loops (BBG L) ≃* BG K) (p q : USym (grpHomG G L)) (g : USym G)
+  : fst (fst (grpHom_chain G L E) (q ⋅ p)) g
+    = fst (fst (grpHom_chain G L E) q) g ⋅ fst (fst (grpHom_chain G L E) p) g.
+Proof.
+  change (loops_fun (pcomp (fst E) (Pm _ _ (ptw_star_ind (ap fst (q ⋅ p))))) g
+          = loops_fun (pcomp (fst E) (Pm _ _ (ptw_star_ind (ap fst q)))) g
+            ⋅ loops_fun (pcomp (fst E) (Pm _ _ (ptw_star_ind (ap fst p)))) g).
+  refine (ap (fun r => loops_fun (pcomp (fst E) (Pm _ _ (ptw_star_ind r))) g) (ap_trans fst p q) @ _).
+  refine (loops_fun_pcomp _ _ g @ _).
+  refine (ap (loops_fun (fst E)) (cagne_mult (BG G) (BBG L) (ap fst p) (ap fst q) g) @ _).
+  refine (loops_fun_trans (fst E) _ _ @ _).
+  exact (ap011 (fun a b => a ⋅ b) (loops_fun_pcomp _ _ g)^ (loops_fun_pcomp _ _ g)^).
+Defined.
+
+(** Construction [con:set-bij-enriched-hom-to-abs] for abelian [H], with
+    [Ω(BB H) ≃* BH] ([BBloops_pEqv]), and the lemma after it. *)
+Definition con_grpHom_absHom `{Univalence} (G : Group) (K : AbGroup)
+  : con_grpHom_absHom_stmt G K
+  := grpHom_chain G (fst K) (BBloops_pEqv (fst K) (snd K)).
+
+Definition lem_grpHom_ptw `{Univalence} (G : Group) (K : AbGroup)
+  : lem_grpHom_ptw_stmt G K
+  := (con_grpHom_absHom G K; grpHom_chain_mult G (fst K) (BBloops_pEqv (fst K) (snd K))).
 
 (** The last lemma of the section (unlabelled, no proof in the book). *)
 Definition lem_grpHom_BB_stmt `{Univalence} : Type
