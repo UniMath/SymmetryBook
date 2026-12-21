@@ -422,7 +422,7 @@ identity type $x\eqto y$ is a groupoid for every $x,y:A$.
     by the Replacement~\cref{pri:replacement}.  So really, $\BB G$
     should be the $\UU$-small type equivalent to
     $\univcover{\UU}{\BG_\div}$.
-    
+
     \MB{MB: It seems that a large part of the proof doesn't use that
     $G$ is abelian. Remark?}}  Proving that $\BB G$ is a $2$-type
   is equivalent to proving the proposition $\isset(p\eqto q$) for all
@@ -695,7 +695,7 @@ from the following proposition.
   contracting away (\cref{lem:contract-away}) in two different ways,
   we obtained a composition of equivalences:
   \begin{displaymath}
-    (t \eqto t) \equivto \sum_{u : TX}\fst u \times (t \eqto u) \equivto \fst t 
+    (t \eqto t) \equivto \sum_{u : TX}\fst u \times (t \eqto u) \equivto \fst t
   \end{displaymath}
   that maps $\refl t$ to $y$. In other words, this equivalence,
   trivially pointed, presents $(TX, t)$ as a delooping of
@@ -796,16 +796,18 @@ maps all $x:X$ to $y$. If $X$ and $Y$ are pointed, then the function $\cst
   \end{displaymath}
 \end{definition}
 
-Notice that, since $\BB H$ is a 2-type, the type $\BG \ptdto \BB H$ a is 1-type
+Notice that, since $\BB H$ is a 2-type, the type $\BG \ptdto \BB H$ is a 1-type
 and thus $\grpHom(G,H)$ is well-defined.
 
 \begin{construction}
-  Let $G$ and $H$ be abelian groups. There is a bijection of sets of type
+  \label{con:set-bij-enriched-hom-to-abs}
+  Let $G$ and $H$ be concrete groups. Assume $H$ is abelian. There is a
+  bijection of sets of type
   \begin{displaymath}
     \US{\grpHom(G,H)} \equivto \absHom(G,H).
   \end{displaymath}
-\end{construction} 
-\begin{proof}
+\end{construction}
+\begin{implementation}{con:set-bij-enriched-hom-to-abs}
   We simply follow the chain of equivalences:
   \begin{align*}
     \US{\grpHom(G,H)}
@@ -813,16 +815,16 @@ and thus $\grpHom(G,H)$ is well-defined.
     \\
     &\equivto \sum_{e : \prod_{x:\BG} \pt_{\BB H} \eqto \pt_{\BB H}} \refl{\pt_{\BB H}} = e ({\pt_{\BG}})
     \\
-    &\equivto \sum_{e : \BG \to \BH} \sh_H = e ({\sh_G}) 
+    &\equivto \sum_{e : \BG \to \BH} \sh_H = e ({\sh_G})
     \\
     &\equivto \Hom(G,H)
     \\
     &\equivto \absHom(G,H)
   \end{align*}
-\end{proof}
+\end{implementation}
 
 \begin{lemma}
-  The previous equivalence is a homomorphism of abstract group from
+  The previous equivalence is a homomorphism of abstract groups from
   $\abstr{\grpHom(G,H)}$ to the pointwise abstract group structure on
   $\absHom(G,H)$.
 \end{lemma}
@@ -832,38 +834,117 @@ and thus $\grpHom(G,H)$ is well-defined.
   is sent by the previous equivalence to the pointwise multiplication of
   $\absHom(G,H)$. Recall that the pointwise multiplication
   $\varphi\cdot_{\ptw}\psi:\USymG \to \USymH$ of $\varphi,\psi:\absHom(G,H)$ is
-  defined as $\varphi\cdot_{\ptw}\psi (g) \defequi \varphi (g) \cdot \psi (g)$.
-  
+  defined as $(\varphi\cdot_{\ptw}\psi)(g) \defequi \varphi (g) \cdot \psi (g)$.
+
   We now generalize the goal. Consider two pointed functions
-  $s,t : \BG \ptdto \BB H$, pointed by $s_0$ and $t_0$ repectively. Then
+  $s,t : \BG \ptdto \BB H$, pointed by $s_0$ and $t_0$ respectively. Then
   consider the following composition:
-  \begin{align*}
-    (s \eqto t)
-    &\equivto \sum_{e : \prod_{x:\BG} s(x) \eqto t(x)} t_0 = e ({\pt_{\BG}}) \cdot s_0
-    \\
-    &\overset{\Omega_g}\to \prod_{g:\USymG} \Omega(s)(g) \eqto \Omega(t)(g)
-  \end{align*}
-  where $\Omega_g(e,e_0)(g) \defequi e_0 \triangleleft \apd e (g) \triangleright e_0$ is
-  the pasting:
+  \begin{equation}
+    \label{eq:dependent-loopspace-comp}
+    \begin{aligned}
+      (s \eqto t)
+      &\equivto \sum_{e : \prod_{x:\BG} s(x) \eqto t(x)} t_0 = e ({\sh_G}) \cdot s_0
+      \\
+      &\overset{\Omega_d}\to \prod_{g:\USymG} \Omega(t)(g) \eqto \Omega(s)(g)
+    \end{aligned}
+  \end{equation}
+  where $\Omega_d$ is the {\em dependent} loopspace operation, and it is defined
+  on $(e,e_0)$ as the map that sends $g$ to the pasting\footnote{%
+    The pasting
+    $\beta\triangleleft\alpha\triangleright\beta':\inv{b'}\cdot\tau\cdot
+    b\eqto\inv{a'}\cdot\sigma\cdot a$, represented below, is defined by
+    path-induction as
+    $\refl{} \triangleleft \refl{} \triangleright \refl{} \defequi \refl{}$.
+    \[
+      \begin{tikzcd}[ampersand replacement=\&,column sep=2.2em,row sep=1.3em]
+        \& u \ar[r,"\sigma"]
+          \ar[dd,"k"',""{name=L,inner sep=0pt,anchor=center}]
+        \& u'
+          \ar[dd,"k'",""{name=R,inner sep=0pt,anchor=center}]
+        \& \\
+        y
+          \urar["a",""{name=A,inner sep=0pt,anchor=center}]
+          \drar["b"',""{name=B,inner sep=0pt,anchor=center}]
+        \& \& \&
+        y'
+          \ular["a'"',""{name=AA,inner sep=0pt,anchor=center}]
+          \dlar["b'",""{name=BB,inner sep=0pt,anchor=center}] \\
+        \& v \ar[r,"\tau"'] \& v' \&
+        \ar[Rightarrow,from=B,to=A,shorten=0.6em,"\beta",
+          to path={(\tikztostart) -- (\tikztostart |- \tikztotarget) \tikztonodes}]
+        \ar[Rightarrow,from=BB,to=AA,shorten=0.6em,"\beta'"',
+          to path={(\tikztostart) -- (\tikztostart |- \tikztotarget) \tikztonodes}]
+        \ar[Rightarrow,from=L,to=R,shorten=0.5em,"\alpha"]
+      \end{tikzcd}
+    \]%
+  }
+  $e_0 \triangleleft \apd e (g) \triangleright e_0$:
   \begin{displaymath}
-    \begin{tikzcd}
-      {} & {s(\sh_G)} \rar["\ap s (g)"] \ar[dd,"e(\sh_G)"{name=A}]
-      & {s(\sh_G)} \ar[dd,"e(\sh_G)"swap] & {} \\
-      {\pt_{\BB H}} \urar["s_0"] \drar["t_0"]
-      & {} & {} & {\pt_{\BB H}} \ular["s_0"] \dlar["t_0"] \\
-      {} & {t(\sh_G)} \rar["\ap t (g)"] & {t(\sh_G)} & {}
-      \ar[from=2-1,to=A]
+    \begin{tikzcd}[column sep=2.4em,row sep=1.6em]
+      & s(\sh_G) \ar[r,"\ap s(g)"]
+      \ar[dd,"e(\sh_G)"',""{name=L,inner sep=0pt,anchor=center}]
+      & s(\sh_G)
+      \ar[dd,"e(\sh_G)",""{name=R,inner sep=0pt,anchor=center}]
+      & \\
+      \pt_{\BB H}
+      \urar["s_0",""{name=SA,inner sep=0pt,anchor=center}]
+      \drar["t_0"',""{name=TA,inner sep=0pt,anchor=center}]
+      & & &
+      \pt_{\BB H}
+      \ular["s_0"',""{name=SB,inner sep=0pt,anchor=center}]
+      \dlar["t_0",""{name=TB,inner sep=0pt,anchor=center}] \\
+      & t(\sh_G) \ar[r,"\ap t(g)"'] & t(\sh_G) &
+      \ar[Rightarrow,from=TA,to=SA,shorten=0.7em,"e_0",
+      to path={(\tikztostart) -- (\tikztostart |- \tikztotarget) \tikztonodes}]
+      \ar[Rightarrow,from=TB,to=SB,shorten=0.7em,"e_0"',
+      to path={(\tikztostart) -- (\tikztostart |- \tikztotarget) \tikztonodes}]
+      \ar[Rightarrow,from=L,to=R,shorten=1em,"\apd e(g)"]
     \end{tikzcd}
   \end{displaymath}
+  We make a slight abuse above: $\apd e (g)$ is formally a path over $g$ in the
+  family $x \mapsto s(x) \eqto t(x)$. Here it is seen through transport as a
+  filler for the square above. Notice also that the pasting must be read from
+  bottom to top.
 
-  [TODO: defn of pasting triangles on both sides of a square]
+  When both $s$ and $t$ are $\cst {\pt_{\BB H}}$, the composition
+  \eqref{eq:dependent-loopspace-comp} identifies with the (forward direction of
+  the) previous equivalence: This is immediate once we notice that $\Omega_d$
+  identifies with $\Omega$ (modulo path algebra) when both $s$ and $t$ are
+  $\cst {\pt_{\BB H}}$. Indeed, the pasting then becomes:
+  \begin{displaymath}
+    \begin{tikzcd}[column sep=4.2em,row sep=1.8em]
+      & \pt_{\BB H} \ar[r,"\refl{\pt_{\BB H}}"]
+      \ar[dd,"e(\sh_G)"',""{name=L,inner sep=0pt,anchor=center}]
+      & \pt_{\BB H}
+      \ar[dd,"e(\sh_G)",""{name=R,inner sep=0pt,anchor=center}]
+      & \\
+      \pt_{\BB H}
+      \urar["\refl{\pt_{\BB H}}",""{name=SA,inner sep=0pt,anchor=center}]
+      \drar["\refl{\pt_{\BB H}}"',""{name=TA,inner sep=0pt,anchor=center}]
+      & & &
+      \pt_{\BB H}
+      \ular["\refl{\pt_{\BB H}}"',""{name=SB,inner sep=0pt,anchor=center}]
+      \dlar["\refl{\pt_{\BB H}}",""{name=TB,inner sep=0pt,anchor=center}] \\
+      & \pt_{\BB H} \ar[r,"\refl{\pt_{\BB H}}"'] & \pt_{\BB H} &
+      \ar[Rightarrow,from=TA,to=SA,shorten=0.7em,"e_0",
+      to path={(\tikztostart) -- (\tikztostart |- \tikztotarget) \tikztonodes}]
+      \ar[Rightarrow,from=TB,to=SB,shorten=0.7em,"e_0"',
+      to path={(\tikztostart) -- (\tikztostart |- \tikztotarget) \tikztonodes}]
+      \ar[Rightarrow,from=L,to=R,shorten=1.6em,"\ap e(g)"']
+    \end{tikzcd}
+  \end{displaymath}
+  This defines the path $\inv{e_0} \cdot \ap e (g) \cdot e_0$, or in other words
+  $\Omega(e)(g)$. So the dependent loopspace operation reduces to the classical
+  one on non-dependent functions.
 
-  By induction, we prove easily that the composition above identifies with
-  $\ap {\Omega}$. Since $\ap \Omega$ preserves concatenation, we only need to
-  see that, when both $s$ and $t$ are $\cst {\pt_{\BB H}}$, the above
-  composition identifies with the (forward direction of the) previous
-  equivalence. This is immediate when noticing that $\Omega_g$ identifies to
-  $\Omega$ by path algebra when both $s$ and $t$ are $\cst {\pt_{\BB H}}$.
+  Moreover, a quick induction shows that the composition
+  \eqref{eq:dependent-loopspace-comp} also identifies with
+  $\inv{\blank}\circ\ap {\Omega}$. The first part $\ap {\Omega}$ respects
+  composition (like any application) and the second part $\inv{\blank}$ inverts
+  composition. So the equivalence
+  $\vartheta : \US{\grpHom(G,H)} \equivto \absHom(G,H)$ from
+  \cref{con:set-bij-enriched-hom-to-abs} sends a product $f_1f_2$ to
+  $\vartheta(f_2)\cdot_{\ptw}\vartheta(f_1)$. We conclude by using that $H$ is abelian.
 \end{proof}
 
 %   is equivalently given by a dependent function
@@ -871,8 +952,8 @@ and thus $\grpHom(G,H)$ is well-defined.
 %   $e_*: t_* \eqto e(\sh_G) \cdot s_*$ where $s_*$ and $t_*$ are the pointing
 %   idendifications of $s$ and $t$, respectively. We can then consider
 %   $\Omega e : \prod_{g:\UG}\Omega s(g) \eqto \Omega t(g)$
-  
-  
+
+
 %   First, recall that for any pointed maps $f,g : A \ptdto \loops B$ between a
 %   pointed type $A$ and the pointed type $\loops B$, we can define
 %   $f \cdot_{\ptw} g: A \ptdto \loops B$ as the pointed map defined on any $a:A$
@@ -880,7 +961,7 @@ and thus $\grpHom(G,H)$ is well-defined.
 %   paths of $f$ and $g$. Since $\BH$ is identified with the loopspace of $\BB H$,
 %   this defines a binary operation on $\Hom(G,H)$ that we abusively also write
 %   $\blank \cdot_{\ptw} \blank$.
-  
+
 %   Then, we simply have to prove that:
 %   \begin{enumerate}
 %   \item The bijection from $\US{\grpHom(H,G)}$ to $\Hom(G,H)$ sends the
@@ -890,7 +971,7 @@ and thus $\grpHom(G,H)$ is well-defined.
 %     words, $\loops$ respects pointwise concatenation.
 %   \end{enumerate}
 
-%   Both steps become fairly easy once we generalize the statements, as in ???. 
+%   Both steps become fairly easy once we generalize the statements, as in ???.
 % \end{proof}
 
 % \marginnote{A $\bn 1$-path in any pointed type $B$ with source and target
@@ -904,7 +985,7 @@ and thus $\grpHom(G,H)$ is well-defined.
 
 % \begin{construction}
 %   Let $A$ and $B$ be pointed types. Let $x,y,z : A \ptdto B$. For any paths
-%   $p : x \eqto y$ and $q : y \eqto z$, then 
+%   $p : x \eqto y$ and $q : y \eqto z$, then
 % \end{construction}
 
 % Notice that the previous equivalence equips $\Hom(G,H)$ with the structure of an
