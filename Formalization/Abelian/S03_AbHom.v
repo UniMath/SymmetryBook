@@ -1,8 +1,8 @@
 (** * Section 12.3 Homomorphisms of abelian groups
 
     Part of Chapter 12 ([abelian.tex]); see [Abelian.v] for an overview
-    of the chapter and [Symmetry.v] for the conventions.  The section has
-    no labels; items are anchored by their content.
+    of the chapter and [Symmetry.v] for the conventions.  Unlabelled items
+    are anchored by their content.
 
     ** Summary of this formalization
 
@@ -17,37 +17,43 @@
       [BBH] obtained by replacement (footnote in 12.2.3, [BBab]), the
       type [BG →* BBH] is [U]-small, and so is [grpHom_small] (checked
       by [grpHom_same]).
-    - The construction [US grpHom(G,H) ≃ absHom(G,H)]: stated
-      ([con_grpHom_absHom_stmt]).
+    - Construction [con:set-bij-enriched-hom-to-abs]
+      [US grpHom(G,H) ≃ absHom(G,H)]: stated ([con_grpHom_absHom_stmt]).
     - The lemma that this equivalence is a homomorphism to the pointwise
-      group structure: stated ([lem_grpHom_ptw_stmt]).  Its proof (Pierre
-      Cagne's) is formalized for arbitrary pointed [X], [Y], up to one
-      step:
-      - [Lam p l :≡ ap_{k ↦ Ω(k)(l)}(p) : Ω(s)(l) = Ω(t)(l)] for
-        [p : s = t] (the book's "[ap Ω]"), which preserves concatenation
-        for free ([Lam_comp]);
-      - at [s ≡ t ≡ cst] it is conjugated by [κ_l : Ω(cst)(l) = refl]
-        ([kappa], [LamC]), and still preserves concatenation
-        ([LamC_comp]);
-      - the remaining step identifies [LamC p l] with [Ω(α_p)(l)], where
-        [α_p : X →* ΩY] corresponds to [p] by [ptw_*] ([Pm]).  It is the
-        book's "by induction ... identifies with [ap Ω]" together with
-        "[Ω_g] identifies to [Ω] by path algebra": stated
-        ([cagne_core_stmt]); from it the multiplicativity of
-        [p ↦ Ω(α_p)] follows ([cagne_mult]).  The other route to that
-        multiplicativity is the proof of [lem:grpHomOK] in Chapter 13
-        ([grpHom_fun_mult], Section GrpHomOK of [Fields/S01_Rings.v]).
+      group structure: stated ([lem_grpHom_ptw_stmt]), since it is about
+      the construction.  Its proof (Cagne's, generalizing the constant
+      pointed map) is formalized for arbitrary pointed [X], [Y]:
+      - the pasting [β ◁ α ▷ β'] of the footnote ([paste], by path
+        induction), and [apd e (l)] seen as a square ([natsq]);
+      - equation [eq:dependent-loopspace-comp]: the dependent loop space
+        operation [Ω_d] ([Omd], via [OmdG] for paths with free endpoints),
+        with [ptw_*] by induction ([ptw_star_ind]);
+      - the "quick induction": [Ω_d(ptw_*(p)) = (ap Ω p)⁻¹] ([Omd_ptw]);
+        it needs the generalization to paths [l : x0 = x1] with
+        separate pointings at both ends ([OmdG_refl]), since [l] is a
+        loop;
+      - at [s ≡ t ≡ cst], [Ω_d] is [Ω] of the corresponding map
+        [X →* ΩY] ([Pm]), up to [κ_l : Ω(cst)(l) = refl] ([Omd_cst]).
+        "Immediate modulo path algebra": the algebra ([paste_beta],
+        [paste_k], [paste_cst_alg]) ends in a 2-loop, which cannot be
+        eliminated by induction, but only [ap_idmap] is needed;
+      - so [ϑ(p)(l) = κ·(ap Ω p)(l)⁻¹·κ⁻¹] ([cagne_core]), [ϑ(q·p) =
+        ϑ(p)·ϑ(q)] ([cagne_mult_rev], [ap Ω] preserving and [⁻¹]
+        reversing concatenation), and [ϑ(q·p) = ϑ(q)·ϑ(p)] by
+        Eckmann-Hilton in [Ω²Y] ([cagne_mult]; the book: "[H] is
+        abelian").
+      The other proof of this fact is that of [lem:grpHomOK] in Chapter
+      13 ([grpHom_fun_mult], Section GrpHomOK of [Fields/S01_Rings.v]).
     - The final lemma [US grpHom(G,H) ≃ (BBG →* BBH)] (no proof in the
       book): stated ([lem_grpHom_BB_stmt]).
 
     NOTEs for the book text:
-    - The construction says "Let [G] and [H] be abelian groups", but
-      only [H] needs to be abelian, as in the definition.
-    - The pasting [Ω_g] is not defined ("[TODO: defn of pasting
-      triangles on both sides of a square]").
+    - "since [BBH] is a 2-type, [BG →* BBH] is a 1-type" also needs [BG]
+      to be connected ([pmap_isGrpd]).
+    - In the constant case, the horizontal sides [ap_{cst}(g)] are
+      identified with [refl] only up to the path [κ_g].
     - Lemma 12.3.3 and the [lem:grpHomOK] of Chapter 13 state the same
-      fact (with [G], [H] swapped); one proof could refer to the other.
-    - Typo: "the type [BG →* BBH] a is 1-type". *)
+      fact (with [G], [H] swapped); one proof could refer to the other. *)
 
 From HoTT Require Import
   Basics Types.Sigma Types.Prod Types.Equiv Types.Bool Types.Universe
@@ -120,7 +126,7 @@ Section GrpHom.
     := AutG (pmap_isGrpd (BG G) (fst (BBab rep K)) (BG_isConn G) (BBab_is2Type rep K))
          (cst_BBH_small rep).
 
-  (** The construction (unlabelled). *)
+  (** Construction [con:set-bij-enriched-hom-to-abs]. *)
   Definition con_grpHom_absHom_stmt : Type
     := USym grpHom ≃ absHom (abstr G) (abstr (fst K)).
 
@@ -137,10 +143,94 @@ Definition grpHom_same@{a b +} `{Univalence} (rep : Replacement)
   : Group@{a a b} -> AbGroup@{a a b} -> Group@{a a b}
   := fun G K => grpHom_small G K rep.
 
-(** The proof of that lemma (Cagne), for arbitrary pointed [X], [Y]. *)
+(** The proof of that lemma (Cagne), for arbitrary pointed [X], [Y].
+
+    The pasting [β ◁ α ▷ β'] of the footnote, by path induction, in the
+    orientation [β : k·a = b], [α : τ·k = k'·σ], [β' : k'·a' = b'] (the
+    book's [t_0 = e(sh)·s_0]). *)
+Definition paste {Y : Type} {y y' u u' v v' : Y} {σ : u = u'} {τ : v = v'}
+  {k : u = v} {k' : u' = v'} {a : y = u} {b : y = v} {a' : y' = u'} {b' : y' = v'}
+  (β : k ⋅ a = b) (α : τ ⋅ k = k' ⋅ σ) (β' : k' ⋅ a' = b')
+  : b'⁻¹ ⋅ (τ ⋅ b) = a'⁻¹ ⋅ (σ ⋅ a).
+Proof.
+  destruct β, β', a, a', k, k'. change (τ ⋅ refl = σ) in α. destruct α, τ. exact refl.
+Defined.
+
+(** The square [apd e (l)], seen through transport (the book's "slight
+    abuse"); by induction on [l]. *)
+Definition natsq {X Y : Type} {f g : X -> Y} (e : forall x, f x = g x) {x0 x1 : X}
+  (l : x0 = x1) : ap g l ⋅ e x0 = e x1 ⋅ ap f l
+  := match l with refl => (trans_1p (e x0))⁻¹ end.
+
+(** The dependent loop space operation [Ω_d], for a path [l] with free
+    endpoints and pointings at both ends. *)
+Definition OmdG {X Y : Type} {s t : X -> Y} (e : forall x, s x = t x) {x0 x1 : X}
+  (l : x0 = x1) {y y' : Y} {a : y = s x0} {b : y = t x0} {a' : y' = s x1} {b' : y' = t x1}
+  (β : e x0 ⋅ a = b) (β' : e x1 ⋅ a' = b')
+  : b'⁻¹ ⋅ (ap t l ⋅ b) = a'⁻¹ ⋅ (ap s l ⋅ a)
+  := paste β (natsq e l) β'.
+
+(** For the "quick induction". *)
+Definition paste_refl {Y : Type} {y y' u : Y} (a : y = u) (a' : y' = u)
+  : paste (σ := refl) (τ := refl) (k := refl) (k' := refl) (a := a) (a' := a')
+      refl refl refl = refl.
+Proof. destruct a, a'. exact refl. Defined.
+
+Definition OmdG_refl {X Y : Type} (f : X -> Y) {x0 x1 : X} (l : x0 = x1) {y y' : Y}
+  (a : y = f x0) (a' : y' = f x1)
+  : OmdG (fun x => refl (f x)) l (a := a) (a' := a') refl refl = refl.
+Proof. destruct l. exact (paste_refl a a'). Defined.
+
+(** For the constant case: [Ω_d] identifies with [Ω] ("modulo path
+    algebra"). *)
+Definition paste_beta {Y : Type} {y y' u u' v v' : Y} {σ : u = u'} {τ : v = v'}
+  {k : u = v} {k' : u' = v'} {a : y = u} {b : y = v} {a' : y' = u'} {b' : y' = v'}
+  (β : k ⋅ a = b) (α : τ ⋅ k = k' ⋅ σ) (β' : k' ⋅ a' = b')
+  : paste β α β'
+    = paste refl α refl
+      ⋅ ((ap (fun z => (k' ⋅ a')⁻¹ ⋅ (τ ⋅ z)) β)⁻¹ ⋅ (ap (fun z => z⁻¹ ⋅ (τ ⋅ b)) β')⁻¹).
+Proof. destruct β, β'. exact (trans_1p _)⁻¹. Defined.
+
+Definition paste_k {Y : Type} {y v : Y} (k : y = v)
+  : paste (σ := refl) (τ := refl) (a := refl) (a' := refl) refl (trans_1p k)⁻¹ refl
+    = trans_pV (k ⋅ refl).
+Proof. destruct k. exact refl. Defined.
+
+Definition paste_cst_alg {Y : Type} {y : Y} (k : y = y) (β β' : k ⋅ refl = refl)
+  : trans_pV (k ⋅ refl)
+      ⋅ ((ap (fun z => (k ⋅ refl)⁻¹ ⋅ (refl ⋅ z)) β)⁻¹
+         ⋅ (ap (fun z : y = y => z⁻¹ ⋅ (refl ⋅ refl)) β')⁻¹)
+    = (((trans_1p k)^ @ β')^)⁻¹ ⋅ ((trans_1p k)^ @ β)^.
+Proof.
+  revert β β'. generalize (trans_1p k). generalize (k ⋅ refl). intros w γ. destruct γ.
+  intros β β'. revert β. revert w β'. refine (paths_ind_r _ _ _). intro β.
+  exact (trans_1p _ @ ap symm (ap_idmap β) @ ap inverse (concat_1p β)^).
+Defined.
+
+Definition kappaG {X Y : Type} {x0 x1 : X} (l : x0 = x1) (y : Y)
+  : refl⁻¹ ⋅ (ap (fun _ => y) l ⋅ refl) = refl
+  := trans_1p _ @ ap_const l y.
+
+Definition OmdG_cst {X Y : Type} {y : Y} (e : X -> y = y) {x0 x1 : X} (l : x0 = x1)
+  (β : e x0 ⋅ refl = refl) (β' : e x1 ⋅ refl = refl)
+  : kappaG l y ⋅ (OmdG (s := fun _ => y) (t := fun _ => y) e l β β' ⋅ (kappaG l y)⁻¹)
+    = (((trans_1p _)^ @ β')^)⁻¹ ⋅ (ap e l ⋅ ((trans_1p _)^ @ β)^).
+Proof.
+  destruct l. refine (trans_1p _ @ _).
+  change (paste (σ := refl) (τ := refl) (a := refl) (a' := refl) β (trans_1p (e x0))⁻¹ β' = (((trans_1p (e x0))^ @ β')^)⁻¹ ⋅ ((trans_1p (e x0))^ @ β)^).
+  refine (paste_beta β _ β' @ _).
+  refine (ap (fun z => z ⋅ _) (paste_k (e x0)) @ _).
+  exact (paste_cst_alg (e x0) β β').
+Defined.
+
+Local Definition symm_trans' {Z : Type} {a b c : Z} (p : a = b) (q : b = c)
+  : (q ⋅ p)⁻¹ = p⁻¹ ⋅ q⁻¹.
+Proof. destruct p, q. exact refl. Defined.
+
 Section CagneCore.
   Context `{Funext} (X Y : Ustar).
   Local Notation c := (((fun _ => pt Y); refl) : X →* Y).
+  Local Notation Hpt s t := {e : forall x, fst s x = fst t x & e (pt X) ⋅ snd s = snd t}.
 
   (** The book's [ap Ω], at a loop [l]. *)
   Definition Lam {s t : X →* Y} (p : s = t) (l : pt X = pt X)
@@ -151,11 +241,30 @@ Section CagneCore.
     : Lam (q ⋅ p) l = Lam q l ⋅ Lam p l.
   Proof. destruct q. exact refl. Defined.
 
-  Definition kappa (l : pt X = pt X) : loops_fun c l = refl
-    := trans_1p _ @ ap_const l (pt Y).
+  (** Equation [eq:dependent-loopspace-comp]: [(s = t) ≃ Hpt s t → ∏_l Ω(t)(l) = Ω(s)(l)],
+      with [ptw_*] by induction ([ptw_star_ind]). *)
+  Definition Omd {s t : X →* Y} (w : Hpt s t) (l : pt X = pt X)
+    : loops_fun t l = loops_fun s l
+    := OmdG (fst w) l (snd w) (snd w).
 
-  Definition LamC (p : c = c) (l : pt X = pt X) : refl (pt Y) = refl (pt Y)
-    := kappa l ⋅ (Lam p l ⋅ (kappa l)⁻¹).
+  (** The "quick induction": the composition is [(ap Ω)⁻¹]. *)
+  Definition Omd_ptw {s t : X →* Y} (p : s = t) (l : pt X = pt X)
+    : Omd (ptw_star_ind p) l = (Lam p l)⁻¹.
+  Proof. destruct p. exact (OmdG_refl _ l (snd s) (snd s)). Defined.
+
+  Definition kappa (l : pt X = pt X) : loops_fun c l = refl := kappaG l (pt Y).
+
+  (** The pointed map [X →* ΩY] corresponding to [w : Hpt cst cst]. *)
+  Definition Pm (w : Hpt c c) : X →* loops Y := (fst w; ((trans_1p _)^ @ snd w)^).
+
+  (** At [s ≡ t ≡ cst], [Ω_d] is [Ω], up to [κ]. *)
+  Definition Omd_cst (w : Hpt c c) (l : pt X = pt X)
+    : kappa l ⋅ (Omd w l ⋅ (kappa l)⁻¹) = loops_fun (Pm w) l
+    := OmdG_cst (fst w) l (snd w) (snd w).
+
+  Definition conj_kappa (l : pt X = pt X) (z : loops_fun c l = loops_fun c l)
+    : refl (pt Y) = refl (pt Y)
+    := kappa l ⋅ (z ⋅ (kappa l)⁻¹).
 
   Local Definition conj_comp {Z : Type} {a b : Z} (k : a = b) (x y : a = a)
     : k ⋅ ((y ⋅ x) ⋅ k⁻¹) = (k ⋅ (y ⋅ k⁻¹)) ⋅ (k ⋅ (x ⋅ k⁻¹)).
@@ -164,22 +273,27 @@ Section CagneCore.
     exact refl.
   Defined.
 
-  Definition LamC_comp (p q : c = c) (l : pt X = pt X)
-    : LamC (q ⋅ p) l = LamC q l ⋅ LamC p l
-    := ap (fun z => kappa l ⋅ (z ⋅ (kappa l)⁻¹)) (Lam_comp p q l)
-       @ conj_comp (kappa l) (Lam p l) (Lam q l).
+  (** Combining both: [ϑ(p)(l) = κ·(ap Ω p)(l)⁻¹·κ⁻¹]. *)
+  Definition cagne_core (p : c = c) (l : pt X = pt X)
+    : conj_kappa l (Lam p l)⁻¹ = loops_fun (Pm (ptw_star_ind p)) l
+    := ap (conj_kappa l) (Omd_ptw p l)^ @ Omd_cst _ l.
 
-  (** The pointed map [α_p : X →* ΩY] corresponding to [p : cst = cst]. *)
-  Definition Pm (p : c = c) : X →* loops Y
-    := (fst (fst (ptw_star c c) p); ((trans_1p _)^ @ snd (fst (ptw_star c c) p))^).
+  (** Hence [ϑ(q·p) = ϑ(p)·ϑ(q)], order reversed... *)
+  Definition cagne_mult_rev (p q : c = c) (l : pt X = pt X)
+    : loops_fun (Pm (ptw_star_ind (q ⋅ p))) l
+      = loops_fun (Pm (ptw_star_ind p)) l ⋅ loops_fun (Pm (ptw_star_ind q)) l
+    := (cagne_core (q ⋅ p) l)^
+       @ ap (fun z => conj_kappa l z⁻¹) (Lam_comp p q l)
+       @ ap (conj_kappa l) (symm_trans' (Lam p l) (Lam q l))
+       @ conj_comp (kappa l) (Lam q l)⁻¹ (Lam p l)⁻¹
+       @ ap011 (fun u v => u ⋅ v) (cagne_core p l) (cagne_core q l).
 
-  (** The remaining step. *)
-  Definition cagne_core_stmt : Type
-    := forall (p : c = c) (l : pt X = pt X), LamC p l = loops_fun (Pm p) l.
-
-  Definition cagne_mult (core : cagne_core_stmt) (p q : c = c) (l : pt X = pt X)
-    : loops_fun (Pm (q ⋅ p)) l = loops_fun (Pm q) l ⋅ loops_fun (Pm p) l
-    := (core _ l)^ @ LamC_comp p q l @ ap011 (fun u v => u ⋅ v) (core q l) (core p l).
+  (** ... and, the values being in [Ω²Y], which is abelian
+      ([eckmann_hilton_trans]; the book: "[H] is abelian"), [ϑ(q·p) = ϑ(q)·ϑ(p)]. *)
+  Definition cagne_mult (p q : c = c) (l : pt X = pt X)
+    : loops_fun (Pm (ptw_star_ind (q ⋅ p))) l
+      = loops_fun (Pm (ptw_star_ind q)) l ⋅ loops_fun (Pm (ptw_star_ind p)) l
+    := cagne_mult_rev p q l @ eckmann_hilton_trans _ _.
 End CagneCore.
 
 (** The last lemma of the section (unlabelled, no proof in the book). *)

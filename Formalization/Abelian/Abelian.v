@@ -21,14 +21,17 @@
         [xca:sections-as-dependent-functions].
       Stated only: [lemma:universal-cover-is-universal] (its core is
       proved), [thm:abelian-groups-weq-sc2types] (its pieces are
-      proved, except the converse [(A,a) ≃* BB(Ω(A,a))] and the
-      resizing) and [lem:warn-abelian-group].
+      proved, except the converse [(A,a) ≃* BB(Ω(A,a))]) and [lem:warn-abelian-group].
     - Section 12.3 ([S03_AbHom.v]):
       - [grpHom(G,H)], after showing that [BG →* BBH] is a groupoid;
       - Cagne's proof that composition goes to pointwise
-        multiplication, up to one path-algebra step
-        ([cagne_core_stmt]).
-      Stated only: the construction and the two lemmas. *)
+        multiplication (the pasting, [eq:dependent-loopspace-comp], the
+        quick induction and the constant case: [cagne_mult_rev],
+        [cagne_mult]).
+      Stated only: [con:set-bij-enriched-hom-to-abs] and the two lemmas
+      (the first is about that construction).
+    - Size: [BB G] and [grpHom(G,H)] have [U]-small copies by
+      replacement ([BBG_small], [grpHom_small]). *)
 
 From SymmetryBook Require Export
   Abelian.S02_AbelianGroups

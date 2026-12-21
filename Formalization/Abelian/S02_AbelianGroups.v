@@ -439,14 +439,17 @@ Proof. destruct ψ. exact (trans_pV (trans_1p s))⁻¹. Defined.
 Definition loopsG (X : UUsc2) : Group
   := mkgroup ((pt (fst X) = pt (fst X)); (refl; (fst (snd (snd X)); snd (snd (snd X))))).
 
-Definition loopsG_isAb (X : UUsc2) : isAb (loopsG X).
+(** Eckmann-Hilton for [Ω²(A,a)], for any type [A], with [⋅] (the
+    library's [eckmann_hilton] uses [@]), by [eq:horizontal-comp]. *)
+Definition eckmann_hilton_trans {A : Type} {a : A} (g h : refl a = refl a) : g ⋅ h = h ⋅ g.
 Proof.
-  intros g h.
   pose (Ll := ap_idmap g : ap (fun t => refl ⋅ t) g = g).
   pose (Rr := ap_trans_refl_r' h @ trans_1p h : ap (fun t => t ⋅ refl) h = h).
   exact ((ap011 (fun u v => u ⋅ v) Rr Ll)^ @ horizontal_comp g h
          @ ap011 (fun u v => u ⋅ v) Ll Rr)^.
 Defined.
+
+Definition loopsG_isAb (X : UUsc2) : isAb (loopsG X) := fun g h => eckmann_hilton_trans g h.
 
 Section LoopsBB.
   Context `{Univalence} (G : Group) (ab : isAb G).
